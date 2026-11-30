@@ -16,19 +16,34 @@ demo:
 * TOC
 {:toc}
 
-## 1. Problem
+## 1. Problem Statement from Client (aka Myself)
 
-> Why a Tamagotchi-style tracker? What doesn't work for you about ordinary fitness apps?
-{: .todo }
+I have multiple apps and sources that I store health and diet data. 
+1. Randox full body health reports yearly
+2. InBody tests from the machines in the gym
+3. My gym app to tell me what classes I did on what day during the week
+4. My Google Fit steps tracker
+5. MyFitnessPal to count calories and check nutritional values of food
+6. Hevy to track my weights workouts
+7. Flo to track my hormones during the month
+9. Generally asking Gemini and Claude about what to eat, or what to cook, recipes and nutrition of recipes
+
+My general goal for the next 3 months is to lose fat percentage, a bit of weight and maintain my muscle mass. 
+I'm flicking between lots of different apps constantly, and I'd really like something that has a holistic view of me, and my goal, and able to guide me to reach my goal with an inevitably changing life.
+
+I'd consider my problem solved if:
+- I have one holistic app, which knows my goals, tailors me a routine for exercise and diet, and tracks my daily progress towards both, tailored to me specifically (knowing information from my various sources)
+- And... I'm able to reach my goal in 3 months using this app :) 
+
 
 ## 2. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | Get nutrition information for what I eat | Functional | *TODO* |
-| R-02 | Get a health plan tailored to me | Functional | *TODO* |
-| R-03 | AI advice stays safe and sensible | Non-functional | Must |
-| R-04 | *TODO* | | Won't |
+| R-01 | AI that can answer all my food related questions, and logs my food if I tell it what I ate | Functional | MUST |
+| R-02 | AI that can answer all my fitness and exercise related questions, and logs my exercises if I tell it what exercise I did | Functional | MUST |
+| R-03 | AI can update my food and fitness according to my social plans and hormones, and adjust as needed based on what has been logged so far during the day and week | Non-functional | MUST |
+| R-04 | AI must provide safe and useful advice. It must not provide medical advice | | MUST |
 
 ## 3. Architecture
 ## 4. Solution design
