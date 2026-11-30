@@ -21,12 +21,30 @@ demo:
 * TOC
 {:toc}
 
-## 1. Problem
+## 1. Problem statement from client (aka. Myself)
 
-I want to make better use of the clothes I already own: put together better outfits, and stop buying things I don't need. That cuts down on fashion waste and saves money.
+I have to confess - my wardrove gives me quite of bit of anxiety. Brain dumping problems that I have:
+1. I buy clothes that I end up never wearing. I do like the item when I buy it, but just doesn't seem to match with what I already have in the wardrobe.
+2. On the point above - I don't really know what is in my wardrobe.
+3. For clothes that I do wear for a while - a good number of them look like a shadow of their former self after a few wears. There are some where they were nice in the shop, but as I wear the item longer, I find it itchy, or it makes me sweat and is generally uncomfortable. I suspect it's the materials, but I don't know very much about materials to know what is good or not (except to avoid polyester). 
+4. I think I'm spending a lot of money on clothes I don't wear, can I save up that money to buy pieces that I will wear all the time?
+5. On the point above - I don't really know how much I am spending on clothes each year. Or how much I've wasted.
+6. I find it hard to judge whether my outfit is good or not. And sometimes it feels like it's just lacking something, which I don't know what it could be. Could it be I'm missing certain pieces that could bind together lots of existing items into good outfits?
 
-> Make it concrete. What happened that made you build this? (e.g. buying something similar to what you already had, or forgetting what's in the wardrobe.) If you can, say what "solved" looks like in a way you could measure, like fewer purchases per month.
-{: .todo }
+I would say my wardrobe woes are solved if:
+- Buying new clothes
+-- New clothes I buy match with existing clothes I have in my wardrobe
+-- New clothes I buy get worn more than a few times, and lasts multiple seasons
+-- I buy less clothes, but higher quality, and used more often
+
+- Existing clothes
+-- I get help on finding good outfit combos that I think look good to me
+-- I get help on identifying what is missing from my wardrobe or my outfits
+
+- Overall wardrobe health
+-- I know what is in my wardrobe
+-- I know how much I am spending on clothes each year
+-- I know how much I am wasting on unused clothes each year
 
 ## 2. Requirements
 
@@ -34,13 +52,13 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | Photograph a garment and have it tagged automatically (category, colour, season) | Functional | Must |
-| R-02 | Ask for an outfit suggestion for an occasion | Functional | Must |
-| R-03 | AI running costs stay predictable | Non-functional | Must |
-| R-04 | No secret API keys stored on the device | Non-functional | Must |
-| R-05 | *TODO: e.g. flag when a planned purchase duplicates something I own* | Functional | Should |
-| R-06 | *TODO* | | Could |
-| R-07 | *TODO: what did you deliberately leave out? e.g. sharing, a shopping integration* | | Won't |
+| R-01 | Able to take photograph of clothes to load into a virtual wardrobe | Functional | Must |
+| R-02 | AI can give good outfits made from clothes from the virtual wardrobe | Functional | Must |
+| R-03 | AI can assess whether new item of clothing that is considered being purchased can form outfits with existing wardrobe| Non-functional | Must |
+| R-04 | AI can give daily outfit ratings, and give suggestions of how to improve the outfit | Non-functional | Must |
+| R-05 | AI can hold stats of wardrobes : spend on clothes, number of times item is used, spend on unworn clothes | Functional | Should |
+| R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | | Could |
+| R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | | Should |
 
 ## 3. Architecture
 
