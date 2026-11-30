@@ -207,6 +207,6 @@ blockquote.todo::before { content: "✎ To fill in — delete this box when done
 .intro-flourish span { font-size: 1.15rem; line-height: 1; }
 .intro-flourish::after { content: ""; width: 72px; height: 1px; background: #e0c9bb; }
 
-/* ── Book page intro: serif body with a drop cap ───── */
-.intro .hero-story p.lede { font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; color: #2f2c28; }
-.intro .hero-story .dropcap { float: left; font-family: var(--serif); font-weight: 600; font-size: 3.4em; line-height: .82; padding: 6px 3px 0 0; color: var(--accent); }
+/* ── Footer text: upright, matching the intro (signature stays script) ── */
+.signoff-yours, .find-me .signoff-yours { font-family: var(--sans); font-style: normal; font-size: .9rem; }
+.signoff-titles { font-family: var(--sans); font-style: normal; font-size: .85rem; line-height: 1.75; }
