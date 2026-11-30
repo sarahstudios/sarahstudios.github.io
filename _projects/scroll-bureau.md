@@ -17,12 +17,20 @@ demo:
 * TOC
 {:toc}
 
-## 1. Problem
+## 1. Problem Statement from Client (aka Myself)
 
+I really struggle with doomscrolling on Instagram. I have tried various methods to kick the habit:
+1. I place my phone outside my bedroom so I don't scroll late at night/ when I wake up during the night/ first thing when I wake up. Unfortunately it doesn't stop me from scrolling during the day
+2. I tried to use the google pixel digital wellness, where it locks me out the app after a certain amount of time. I soon got used to extending the time limit even though the route to do it was long. I then started using the browser to access instagram
+3. I set a time limit of chrome on instagram to cut access to the page after 30 minutes. Sometimes this browser restriction doesn't work and I end up browsing for a long time
+
+I seem to be able to bypass restrictions, so I need another option to try and stop me. 
+I really want to stop wasting my time. I don't have that many hours to myself outside of work, and I feel like I'm throwing all my spare time away in an extremely unhealthy way!
+
+**1b. Design idea thought process**
 Time is money and money is time. An hour spent scrolling is an hour of wages thrown away. Screen-time reports show minutes, and people ignore them. Putting a price on that time is meant to make people stop and think before opening the feed again.
 
-> Why does a money figure work better than a minutes figure? Add any research or your own experience that backs this up.
-{: .todo }
+In the same way that a gym membership guilt trips people to go to the gym because it pulls them by the purse strings - this app will show the price of the doomscrolling to guilt trip myself into reducing my doomscrolling time.
 
 ## 2. Requirements
 
