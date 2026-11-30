@@ -200,3 +200,9 @@ blockquote.todo::before { content: "✎ To fill in — delete this box when done
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 20px; } .find-me { padding-top: 0; } }
 .footer-grid .signoff-rule { grid-column: 1 / -1; margin-bottom: -18px; }
 .find-me { padding-top: 22px; }
+
+/* ── Small flourish under "Hi, I'm Sarah." ────────── */
+.intro h1 { margin-bottom: 0; }
+.intro-flourish { display: flex; align-items: center; gap: 10px; color: var(--accent); margin: 18px 0 22px; }
+.intro-flourish span { font-size: 1.15rem; line-height: 1; }
+.intro-flourish::after { content: ""; width: 72px; height: 1px; background: #e0c9bb; }
