@@ -1,40 +1,37 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div class="wrap hero-split">
-    <div class="hero-name">
-      <h1>Hi, I'm Sarah.</h1>
-       <p class="hero-role">Architect of Solutions.<br>Seeker of Everyday Gaps, Niggles and Inefficiencies.<br>Designer, Builder, and Fixer of Life's Papercuts.<br>Manager of an Extremely High-Performing Engineering Team of One (Claude).</p>
-    </div>
-    <div class="hero-story">
-    <p class="lede">I've spent the last ten-plus years helping companies get the most out of enterprise software.</p>
-    <p class="lede">Mostly that means sitting with clients, working out what their business actually needs, and figuring out how to make the software do it. When it really can't, I design the new feature and work with the engineers to get it built. I started out as one of those engineers, so I've seen it from both sides.</p>
-    <p class="lede">Lately I've been having fun seeing how fast I can go from idea to working app with AI. Claude Code is my top engineer and inhumanly fast at building, so my time goes on the parts I enjoy most: working out the requirements and features, designing the solution, and sculpting how it looks and feels.</p>
-    <p class="lede">I'm exploring how AI can change the way we work, live and build, so I'm starting with the problems in my own day.</p>
-    <p class="lede">Each project comes with a short write-up of how I thought it through: the problem, what it needed to do, the design, and where I think AI earns its place.</p>
-    </div>
-  </div>
-</section>
+<div class="wrap home-split">
+  <aside class="intro">
+        <div class="hero-name">
+          <h1>Hi, I'm Sarah.</h1>
+           <p class="hero-role">Architect of Solutions.<br>Seeker of Everyday Gaps, Niggles and Inefficiencies.<br>Designer, Builder, and Fixer of Life's Papercuts.<br>Manager of an Extremely High-Performing Engineering Team of One (Claude).</p>
+        </div>
+        <div class="hero-story">
+        <p class="lede">I've spent the last ten-plus years helping companies get the most out of enterprise software.</p>
+        <p class="lede">Mostly that means sitting with clients, working out what their business actually needs, and figuring out how to make the software do it. When it really can't, I design the new feature and work with the engineers to get it built. I started out as one of those engineers, so I've seen it from both sides.</p>
+        <p class="lede">Lately I've been having fun seeing how fast I can go from idea to working app with AI. Claude Code is my top engineer and inhumanly fast at building, so my time goes on the parts I enjoy most: working out the requirements and features, designing the solution, and sculpting how it looks and feels.</p>
+        <p class="lede">I'm exploring how AI can change the way we work, live and build, so I'm starting with the problems in my own day.</p>
+        <p class="lede">Each project comes with a short write-up of how I thought it through: the problem, what it needed to do, the design, and where I think AI earns its place.</p>
+        </div>
+  </aside>
 
-<section id="projects">
-  <div class="wrap">
+  <section id="projects" class="home-projects">
     <div class="rows">
-      {% assign projects = site.projects | sort: "order" %}
-      {% for p in projects %}
-      <a class="row" href="{{ p.url | relative_url }}">
-        <div class="row-media">
-          {% assign thumb = site.static_files | where: "path", p.thumbnail | first %}
-          {% if thumb %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ p.platform }}</span>{% endif %}
+          {% assign projects = site.projects | sort: "order" %}
+          {% for p in projects %}
+          <a class="row" href="{{ p.url | relative_url }}">
+            <div class="row-media">
+              {% assign thumb = site.static_files | where: "path", p.thumbnail | first %}
+              {% if thumb %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ p.platform }}</span>{% endif %}
+            </div>
+            <div class="row-body">
+              <h3>{{ p.title }}{% if p.ai_used %} <span class="ai-pill">AI</span>{% endif %}</h3>
+              <p>{{ p.tagline }}</p>
+              {% if p.ai_used %}<p class="row-ai">{{ p.ai_summary }}</p>{% endif %}
+            </div>
+          </a>
+          {% endfor %}
         </div>
-        <div class="row-body">
-          <h3>{{ p.title }}{% if p.ai_used %} <span class="ai-pill">AI</span>{% endif %}</h3>
-          <p>{{ p.tagline }}</p>
-          {% if p.ai_used %}<p class="row-ai">{{ p.ai_summary }}</p>{% endif %}
-        </div>
-        <span class="row-arrow" aria-hidden="true">→</span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+  </section>
+</div>
