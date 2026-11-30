@@ -7,7 +7,7 @@ platform: "Web (PWA)"
 revised: 2026-11-30
 stack: ["React", "Vite", "TypeScript", "Supabase", "Vercel", "Google APIs"]
 ai_used: false
-thumbnail: /assets/media/bark/thumb.png
+thumbnail: /assets/media/bark/thumb.svg
 demo:
   gif: /assets/media/bark/demo.gif
   live: ""

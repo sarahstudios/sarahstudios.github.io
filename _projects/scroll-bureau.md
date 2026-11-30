@@ -7,7 +7,7 @@ platform: "Android"
 revised: 2026-11-30
 stack: ["TODO: framework", "Google Play", "GitHub Pages (privacy policy)"]
 ai_used: false
-thumbnail: /assets/media/scroll-bureau/thumb.png
+thumbnail: /assets/media/scroll-bureau/thumb.svg
 demo:
   video: /assets/media/scroll-bureau/demo.mp4
   apk: ""

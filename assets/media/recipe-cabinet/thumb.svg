@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#efe6d6"/>
+  <rect x="58" y="44" width="120" height="132" rx="6" fill="#fff" stroke="#d8cdb9" stroke-width="2" transform="rotate(-6 118 110)"/>
+  <g transform="rotate(-6 118 110)" fill="#d8cdb9"><rect x="72" y="62" width="70" height="8" rx="2" fill="#5b4636"/><rect x="72" y="82" width="92" height="5" rx="2"/><rect x="72" y="94" width="80" height="5" rx="2"/><rect x="72" y="106" width="88" height="5" rx="2"/><rect x="72" y="126" width="92" height="5" rx="2"/><rect x="72" y="138" width="60" height="5" rx="2"/></g>
+  <rect x="146" y="34" width="124" height="140" rx="6" fill="#fdf8ef" stroke="#b4532a" stroke-width="2" transform="rotate(5 208 104)"/>
+  <g transform="rotate(5 208 104)">
+    <rect x="152" y="40" width="112" height="128" rx="3" fill="none" stroke="#e3a77f" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="208" y="70" font-family="Georgia,serif" font-style="italic" font-size="17" text-anchor="middle" fill="#b4532a">Grandma's</text>
+    <text x="208" y="88" font-family="Georgia,serif" font-style="italic" font-size="17" text-anchor="middle" fill="#b4532a">Lemon Cake</text>
+    <circle cx="208" cy="122" r="18" fill="#f2cf5b"/><path d="M194 122h28M208 108v28M198 112l20 20M218 112l-20 20" stroke="#fdf8ef" stroke-width="2"/>
+  </g>
+  <path d="M252 150c10 4 18 14 18 24" fill="none" stroke="#2f5d62" stroke-width="4" stroke-linecap="round"/>
+  <path d="M244 142c-8 8-18 6-22 0 6-2 14-10 22 0zM244 142c8-8 18-6 22 0-6 2-14 10-22 0z" fill="#2f5d62"/>
+</svg>
