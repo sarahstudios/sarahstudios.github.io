@@ -25,9 +25,9 @@
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="wrap">
+    <div class="wrap footer-grid">
+      <div class="signoff-rule" aria-hidden="true"><span>❦</span></div>
       <div class="signoff">
-        <div class="signoff-rule" aria-hidden="true"><span>❦</span></div>
         <p class="signoff-yours">Yours, in service of fewer papercuts,</p>
         <p class="signoff-name">{{ site.author }}</p>
         <p class="signoff-titles">
@@ -36,12 +36,13 @@
           Designer, Builder, and Fixer of Life's Papercuts.<br>
           Manager of an Extremely High-Performing Engineering Team of One (Claude).
         </p>
-        <p class="signoff-links">
-          {% if site.email %}<a href="mailto:{{ site.email }}">Email</a><span>·</span>{% endif %}
-          {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a><span>·</span>{% endif %}
-          <a href="https://github.com/{{ site.github }}">GitHub</a>
-        </p>
       </div>
+      <nav class="find-me" aria-label="Find me">
+        <p class="signoff-yours">Find me at</p>
+        {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
+        <a href="https://github.com/{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a>
+        {% if site.email %}<a href="mailto:{{ site.email }}">Email <span aria-hidden="true">↗</span></a>{% endif %}
+      </nav>
     </div>
   </footer>
 
