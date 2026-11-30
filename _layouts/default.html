@@ -13,7 +13,6 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.author }}</a>
       <nav>
         <a href="{{ '/' | relative_url }}#projects">Projects</a>
         <a class="nav-cta" href="#contact">Get in touch</a>
@@ -27,12 +26,22 @@
 
   <footer class="site-footer" id="contact">
     <div class="wrap">
-      <p>{{ site.author }}</p>
-      <p>
-        {% if site.email %}<a href="mailto:{{ site.email }}">Email</a> · {% endif %}
-        {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a> · {% endif %}
-        <a href="https://github.com/{{ site.github }}">GitHub</a>
-      </p>
+      <div class="signoff">
+        <div class="signoff-rule" aria-hidden="true"><span>❦</span></div>
+        <p class="signoff-yours">Yours, in service of fewer papercuts,</p>
+        <p class="signoff-name">{{ site.author }}</p>
+        <p class="signoff-titles">
+          Architect of Solutions.<br>
+          Seeker of Everyday Gaps, Niggles and Inefficiencies.<br>
+          Designer, Builder, and Fixer of Life's Papercuts.<br>
+          Manager of an Extremely High-Performing Engineering Team of One (Claude).
+        </p>
+        <p class="signoff-links">
+          {% if site.email %}<a href="mailto:{{ site.email }}">Email</a><span>·</span>{% endif %}
+          {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a><span>·</span>{% endif %}
+          <a href="https://github.com/{{ site.github }}">GitHub</a>
+        </p>
+      </div>
     </div>
   </footer>
 
