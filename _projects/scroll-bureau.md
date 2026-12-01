@@ -27,10 +27,15 @@ I really struggle with doomscrolling on Instagram. I have tried various methods 
 I seem to be able to bypass restrictions, so I need another option to try and stop me. 
 I really want to stop wasting my time. I don't have that many hours to myself outside of work, and I feel like I'm throwing all my spare time away in an extremely unhealthy way!
 
-**1b. Design idea thought process**
-Time is money and money is time. An hour spent scrolling is an hour of wages thrown away. Screen-time reports show minutes, and people ignore them. Putting a price on that time is meant to make people stop and think before opening the feed again.
+### Design thinking
 
-In the same way that a gym membership guilt trips people to go to the gym because it pulls them by the purse strings - this app will show the price of the doomscrolling to guilt trip myself into reducing my doomscrolling time.
+Everything I'd tried so far was a **block**: the phone in another room, the app timer, the browser limit. And every block had a workaround, so I found it. Making scrolling harder doesn't work for me, because I just put the effort into getting round it.
+
+So rather than stopping me, the app should make me **want** to stop. It's a nudge, not a wall.
+
+The nudge is money. Time is money and money is time: an hour spent scrolling is an hour of wages I'll never get back. Screen-time reports already tell me "2h 14m", and I scroll straight past it. Minutes feel free. **£40** doesn't.
+
+It's the same trick as a gym membership. Paying for it is what gets you through the door, because nobody likes wasting money. Scroll Bureau shows me what my scrolling has cost so I feel that same pinch, and there's no setting to switch off or workaround to find, because it isn't stopping me from doing anything.
 
 ## 2. Requirements
 
