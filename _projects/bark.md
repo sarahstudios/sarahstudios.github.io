@@ -19,8 +19,16 @@ demo:
 
 ## 1. Problem
 
-> What's wrong with just using a group chat for spontaneous meet-ups? Who is the user: you, or your friend group?
-{: .todo }
+Last year, I was visiting a client's office in Holborn over multiple weeks for a new project kick off. During lunchtimes, I ate solo in the nearby wasabi. It was only much later during a catch up with a university friend (that I really don't see enough, and would love to see more) that I find out his office was right next to my clients. I lamented over the missed opportunity to catch up with my friend, when I was lunching alone anyway!
+
+I'd love a way for more impromptu meetups, especially in larger cities like London. There are certainly moments where I have had an hour to kill before I catch a train or attend an event, had a solo lunch whilst in the office, had a free evening after work. That is an opportunity to have a quick catch up, if others happened to be free or nearby.
+
+Arranging meetups also requires quite a bit of effort right now. I have to message individual people (unless there is a whatsapp group chat), but not all my friends are in the same friendship group, and I don't want to create a new whatsapp group chat to combine together people who don't know each other just for a small get together. I'd love to be able to send the same invite to different groups of friends, and then see all the responses of who is attending/ not attending. 
+
+I'd consider my problem solved if:
+- I meet up with friends during my free moments, when previously I would have been alone
+- I manage to see friends more frequently in a more spontaneous way
+- It is easier for me to send invites and see who is coming to events where it spans multiple friendship groups who may not know each other
 
 ## 2. Requirements
 
