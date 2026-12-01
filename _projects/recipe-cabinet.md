@@ -17,6 +17,15 @@ demo:
 {:toc}
 
 ## 1. Problem
+
+I love to cook. And I love to cook **for** my friends and family. 
+Sometimes my friends and families ask me for my recipes, but I don't actually have the most up to date version written down. Usually I start with a recipe online, but over time, I've morphed it to tailor it to my tastes.
+
+Recently, my neighbours moved back to Australia. I would make these dark chocolate chip cookies that were inspired by the Fortnum and Mason Dark Chocolate Macadamia Nut biscuits. They're crumbly, and dark enough to almost be bitter but with the most amazing chocolate and cocoa flavour. 
+They had asked about this recipe a few times before, so for their leaving present, I wrote the recipe in calligraphy in their leaving card I gave them - 'Sarah's top secret dark chocolate chip and macadamia cookies'. 
+
+I'd love to be able to have a place to store my recipes, have a versioning control of the recipes, and also be able to print them off in a beautiful style that I choose (like a fancy restaurant, or cosy cottage) depending on how I want it, to then print to gift to friends and families as presents. It'd be great to also print off my recipes so I have a physical copy I can keep in a folder too. 
+
 ## 2. Requirements
 
 | ID | Requirement | Type | Priority |
