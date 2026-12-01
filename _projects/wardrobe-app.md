@@ -33,18 +33,18 @@ I have to confess - my wardrove gives me quite of bit of anxiety. I suffer from 
 
 I would say my wardrobe woes are solved if:
 - Buying new clothes
--- New clothes I buy match with existing clothes I have in my wardrobe
--- New clothes I buy get worn more than a few times, and lasts multiple seasons
--- I buy less clothes, but higher quality, and used more often
+  - New clothes I buy match with existing clothes I have in my wardrobe
+  - New clothes I buy get worn more than a few times, and lasts multiple seasons
+  - I buy less clothes, but higher quality, and used more often
 
 - Existing clothes
--- I get help on finding good outfit combos that I think look good to me
--- I get help on identifying what is missing from my wardrobe or my outfits
+  - I get help on finding good outfit combos that I think look good to me
+  - I get help on identifying what is missing from my wardrobe or my outfits
 
 - Overall wardrobe health
--- I know what is in my wardrobe
--- I know how much I am spending on clothes each year
--- I know how much I am wasting on unused clothes each year
+  - I know what is in my wardrobe
+  - I know how much I am spending on clothes each year
+  - I know how much I am wasting on unused clothes each year
 
 ## 2. Requirements
 
