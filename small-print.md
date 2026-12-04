@@ -50,6 +50,7 @@ flowchart TD
   Q -->|Recent phone| N[On-device model<br/>e.g. Gemini Nano<br/>free, private]
   Q -->|Have your own key| K[Bring your own key<br/>Claude, Gemini or OpenRouter<br/>you pay, or use a free tier]
   Q -->|It's me| P[My own server key<br/>my login only<br/>monthly spend limit]
+  Q -->|Uses Claude already| C[Inside Claude<br/>their own Claude plan<br/>and their own connectors]
 ```
 
 | Option | Who pays | Good for | Trade-offs |
@@ -58,6 +59,13 @@ flowchart TD
 | **On-device model** | Nobody | Private, offline, simple tasks | Only on recent phones; a smaller model gives simpler answers |
 | **Bring your own key** | You (or a free tier) | Using the full app | You need to create a key; free tiers have limits and may use your data for training |
 | **My own key** | Me | Me | Locked to my login, with a spend limit as a safety net |
+| **Inside Claude** | The user's own Claude plan | People who already use Claude | A web version inside Claude, not the phone app; needs a Claude account (a paid plan for saving and connected tools) |
+
+### Or run it inside Claude
+
+Claude can host small AI apps as shareable **artifacts**. Someone opens the link with their own Claude account, and any AI use counts against *their* plan, not mine, with no keys to manage. Artifacts can also use connected apps, and each person connects their own, such as their own Notion.
+
+So an app's structure could live inside Claude, with each person bringing their own model, their own storage and their own tools, while I host nothing. This is an idea I'm exploring for [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}), not built yet.
 
 > **Your key never leaves your phone.** It's kept in Android's encrypted storage and sent only to the provider you chose, never to me. My own key lives only on my server, never inside an app.
 {: .ai-decision }
