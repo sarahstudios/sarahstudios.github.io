@@ -133,8 +133,8 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | | Should |
 | R-08 | AI running costs stay predictable | Non-functional | Must |
 | R-09 | No secret API keys stored on the phone | Non-functional | Must |
-| R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | *TODO* |
-| R-11 | Outfit photos are cropped to remove the face before being sent to the AI | Non-functional | *TODO* |
+| R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | Could |
+| R-11 | Outfit photos are cropped to remove the face before being sent to the AI | Non-functional | Must |
 
 ## 4. Architecture
 
