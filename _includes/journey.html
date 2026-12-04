@@ -25,7 +25,7 @@
       <div class="jf">
         <span class="jlabel">With {{ page.title }}</span>
         {% for s in m.future %}
-        <p><span class="jb jb-{{ s.by }}">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>{{ s.step }}{% if s.req %} <span class="jreq">{{ s.req }}</span>{% endif %}</p>
+        <p><span class="jb jb-{{ s.by }}">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>{{ s.step }}{% if s.req %} <a class="jreq" href="#req-{{ s.req }}" title="Jump to requirement {{ s.req }}">{{ s.req }}</a>{% endif %}</p>
         {% endfor %}
       </div>
     </li>

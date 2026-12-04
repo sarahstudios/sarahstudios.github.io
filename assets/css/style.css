@@ -333,3 +333,11 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
 }
 .jreq { display: inline-block; font-family: var(--mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
 .jreq-legend { margin: 0 0 0 10px !important; }
+
+/* ── Requirement links from the journey ─────────── */
+a.jreq { text-decoration: none; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+a.jreq:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.paper-body tr[id^="req-"] { scroll-margin-top: 110px; }
+@keyframes reqflash { 0%, 30% { background: #fbe3d6; } 100% { background: transparent; } }
+.paper-body tr.req-flash td { animation: reqflash 2.2s ease-out; }
+html { scroll-behavior: smooth; }

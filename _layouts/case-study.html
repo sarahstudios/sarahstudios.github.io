@@ -44,3 +44,25 @@ layout: default
     window.addEventListener('scroll', update, { passive: true });
   })();
 </script>
+
+<script>
+  /* Give each requirement row an anchor (#req-R-01) so journey tags can jump to it, then flash the row. */
+  (function () {
+    document.querySelectorAll('.paper-body table tr').forEach(function (tr) {
+      var cell = tr.querySelector('td');
+      if (!cell) return;
+      var id = cell.textContent.trim();
+      if (/^R-\d+$/.test(id)) tr.id = 'req-' + id;
+    });
+    function flash(hash) {
+      var row = hash && document.getElementById(hash.slice(1));
+      if (!row || row.tagName !== 'TR') return;
+      row.classList.remove('req-flash'); void row.offsetWidth; row.classList.add('req-flash');
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a.jreq');
+      if (a) setTimeout(function () { flash(a.getAttribute('href')); }, 50);
+    });
+    if (location.hash.indexOf('#req-') === 0) flash(location.hash);
+  })();
+</script>
