@@ -18,11 +18,17 @@ demo:
   caption: "Adding a garment, auto-tagging it, then asking for an outfit suggestion."
 journey:
   moments:
+    - moment: "Knowing what I own"
+      today: "I don't really know what's in my wardrobe."
+      future:
+        - { by: ai, step: "I photograph each item and it's tagged automatically on my phone.", req: R-01 }
+        - { by: app, step: "I browse and search my virtual wardrobe." }
     - moment: "Getting dressed"
       today: "I put an outfit together but can't tell if it works, or it feels like something's missing."
       future:
         - { by: ai, step: "The app suggests outfits from what I own.", req: R-02 }
         - { by: me, step: "I choose what to wear." }
+        - { by: app, step: "I photograph the outfit, and a guide on the camera crops my face out before anything is sent.", req: R-11 }
         - { by: ai, step: "The app rates the outfit and suggests how to improve it.", req: R-04 }
         - { by: me, step: "I like or dislike its suggestions, so it learns my style.", req: R-07 }
     - moment: "Tempted in a shop"
@@ -30,15 +36,18 @@ journey:
       future:
         - { by: ai, step: "I snap the item and the app checks what outfits it would make with my wardrobe.", req: R-03 }
         - { by: me, step: "I decide whether to buy it." }
-    - moment: "Knowing what I own"
-      today: "I don't really know what's in my wardrobe."
+    - moment: "Checking the label"
+      today: "Clothes that felt nice in the shop turn itchy, sweaty or tired after a few wears. I don't know which materials to trust, apart from avoiding polyester."
       future:
-        - { by: ai, step: "I photograph each item and it's tagged automatically on my phone.", req: R-01 }
-        - { by: app, step: "I browse and search my virtual wardrobe." }
+        - { by: me, step: "I photograph the care label." }
+        - { by: ai, step: "The app explains the fabric blend: how it'll feel, how it'll wear over time, how to wash it, and whether the price is worth it for the material.", req: R-10 }
+        - { by: me, step: "I decide if it's worth it." }
     - moment: "Money spent"
       today: "I don't know how much I spend on clothes, or how much I waste on clothes I never wear."
       future:
         - { by: app, step: "The app tracks spend, wears per item and money sitting in unworn clothes.", req: R-05 }
+        - { by: app, step: "It shows which clothes I wear least.", req: R-05 }
+        - { by: me, step: "I decide what to give away or throw out." }
     - moment: "Filling the gaps"
       today: "My outfits feel like they're lacking something, but I don't know what."
       future:
@@ -48,6 +57,10 @@ journey:
       why: "Style is personal. The AI suggests and rates; I decide."
     - what: "Shopping itself"
       why: "Browsing and finding something I love is part of the fun. The app only checks an item when I ask."
+    - what: "What to give away or throw out"
+      why: "The app shows what I wear least, but deciding what goes is mine."
+    - what: "My face"
+      why: "Outfit photos are cropped before they're sent, so the AI only ever sees the clothes."
 ---
 
 * TOC
@@ -84,8 +97,6 @@ How the moments behind my wardrobe woes change with the app, and who does each s
 
 {% include journey.html %}
 
-> Check these match how you'd actually use it, especially the "Kept human, on purpose" cards. Are there other things you'd never hand to the AI, e.g. photos of yourself, or deciding what to throw away?
-{: .todo }
 
 ## 3. Requirements
 
@@ -102,6 +113,8 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | | Should |
 | R-08 | AI running costs stay predictable | Non-functional | Must |
 | R-09 | No secret API keys stored on the phone | Non-functional | Must |
+| R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | *TODO* |
+| R-11 | Outfit photos are cropped to remove the face before being sent to the AI | Non-functional | *TODO* |
 
 ## 4. Architecture
 
