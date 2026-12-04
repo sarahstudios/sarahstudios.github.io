@@ -3,20 +3,20 @@
 {% assign gif = site.static_files | where: "path", d.gif | first %}
 {% assign poster = site.static_files | where: "path", d.poster | first %}
 {% assign thumb = site.static_files | where: "path", page.thumbnail | first %}
+{% if video or gif %}{% assign has_demo = true %}{% else %}{% assign has_demo = false %}{% endif %}
 <aside class="cs-side" aria-label="Project overview">
-  <div class="cs-phone">
-    {% if video %}
-      <video src="{{ d.video | relative_url }}" {% if poster %}poster="{{ d.poster | relative_url }}"{% endif %}
-             autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of {{ page.title }}"></video>
-    {% elsif gif %}
-      <img src="{{ d.gif | relative_url }}" alt="Screen recording of {{ page.title }}" loading="lazy">
-    {% else %}
-      <div class="cs-phone-empty">
-        {% if thumb %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}
-        <span>Demo recording<br>coming soon</span>
-      </div>
-    {% endif %}
+
+  {% if has_demo %}
+  <button type="button" class="cs-demo" data-open-demo>
+    <span class="cs-demo-thumb">{% if thumb %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}</span>
+    <span class="cs-demo-text"><strong>▶ Watch the demo</strong><small>Recorded on a real device</small></span>
+  </button>
+  {% else %}
+  <div class="cs-demo cs-demo-soon">
+    <span class="cs-demo-thumb">{% if thumb %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}</span>
+    <span class="cs-demo-text"><strong>Demo coming soon</strong><small>Recording in progress</small></span>
   </div>
+  {% endif %}
 
   {% if d.live != "" and d.live or d.apk != "" and d.apk or d.repo != "" and d.repo %}
   <div class="cs-links">
@@ -34,3 +34,39 @@
     {% if page.ai_used %}<div><dt>AI used for</dt><dd class="cs-ai">{{ page.ai_summary }}</dd></div>{% endif %}
   </dl>
 </aside>
+
+{% if has_demo %}
+<dialog class="demo-modal" aria-label="{{ page.title }} demo">
+  <button type="button" class="demo-close" data-close-demo aria-label="Close demo">×</button>
+  <div class="demo-modal-inner">
+    <div class="cs-phone">
+      {% if video %}
+        <video src="{{ d.video | relative_url }}" {% if poster %}poster="{{ d.poster | relative_url }}"{% endif %}
+               muted loop playsinline controls preload="none" aria-label="Screen recording of {{ page.title }}"></video>
+      {% else %}
+        <img src="{{ d.gif | relative_url }}" alt="Screen recording of {{ page.title }}" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="demo-modal-text">
+      <h2>{{ page.title }}</h2>
+      <p>{{ d.caption | default: "Recorded on a real device. The app isn't on a store yet, so this is the quickest way to see it working." }}</p>
+    </div>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var dlg = document.querySelector('.demo-modal');
+    var open = document.querySelector('[data-open-demo]');
+    if (!dlg || !open) return;
+    var vid = dlg.querySelector('video');
+    function close() { dlg.close(); }
+    open.addEventListener('click', function () {
+      dlg.showModal();
+      if (vid) { vid.currentTime = 0; vid.play().catch(function () {}); }
+    });
+    dlg.querySelector('[data-close-demo]').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', function () { if (vid) vid.pause(); });
+  })();
+</script>
+{% endif %}
