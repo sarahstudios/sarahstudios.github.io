@@ -20,38 +20,50 @@ journey:
   moments:
     - moment: "Knowing what I own"
       today: "I don't really know what's in my wardrobe."
-      future:
-        - { by: ai, step: "I photograph each item and it's tagged automatically on my phone.", req: R-01 }
-        - { by: app, step: "I browse and search my virtual wardrobe." }
-    - moment: "Getting dressed"
-      today: "I put an outfit together but can't tell if it works, or it feels like something's missing."
-      future:
+      steps:
+        - { by: me, step: "I photograph each item." }
+        - { by: ai, step: "It's tagged automatically on my phone: type, colour, season.", req: R-01 }
+        - { by: app, step: "I can browse and search my virtual wardrobe." }
+    - moment: "Picking an outfit"
+      today: "I find it hard to put good outfit combinations together."
+      steps:
         - { by: ai, step: "The app suggests outfits from what I own.", req: R-02 }
-        - { by: me, step: "I choose what to wear." }
-        - { by: app, step: "I photograph the outfit, and a guide on the camera crops my face out before anything is sent.", req: R-11 }
+        - { by: me, step: "I pick one, or mix my own." }
+        - { by: me, step: "I like or dislike its suggestions.", req: R-07 }
+        - { by: ai, step: "It learns my style, so the next suggestions fit me better.", req: R-07 }
+    - moment: "Checking the outfit"
+      today: "I can't tell if my outfit works, or it feels like something's missing."
+      steps:
+        - { by: me, step: "I photograph the outfit." }
+        - { by: app, step: "A guide on the camera crops my face out before anything is sent.", req: R-11 }
         - { by: ai, step: "The app rates the outfit and suggests how to improve it.", req: R-04 }
-        - { by: me, step: "I like or dislike its suggestions, so it learns my style.", req: R-07 }
+        - { by: me, step: "I decide what to change." }
     - moment: "Tempted in a shop"
       today: "I buy something I like, then find it doesn't go with anything I own."
-      future:
-        - { by: ai, step: "I snap the item and the app checks what outfits it would make with my wardrobe.", req: R-03 }
+      steps:
+        - { by: me, step: "I snap the item." }
+        - { by: ai, step: "The app checks what outfits it would make with my wardrobe.", req: R-03 }
         - { by: me, step: "I decide whether to buy it." }
     - moment: "Checking the label"
       today: "Clothes that felt nice in the shop turn itchy, sweaty or tired after a few wears. I don't know which materials to trust, apart from avoiding polyester."
-      future:
+      steps:
         - { by: me, step: "I photograph the care label." }
-        - { by: ai, step: "The app explains the fabric blend: how it'll feel, how it'll wear over time, how to wash it, and whether the price is worth it for the material.", req: R-10 }
+        - { by: ai, step: "The app explains the fabric blend: how it'll feel, how it'll wear over time, how to wash it, and whether the price is worth it.", req: R-10 }
         - { by: me, step: "I decide if it's worth it." }
-    - moment: "Money spent"
+    - moment: "Knowing what I spend"
       today: "I don't know how much I spend on clothes, or how much I waste on clothes I never wear."
-      future:
-        - { by: app, step: "The app tracks spend, wears per item and money sitting in unworn clothes.", req: R-05 }
-        - { by: app, step: "It shows which clothes I wear least.", req: R-05 }
+      steps:
+        - { by: app, step: "The app tracks spend, wears per item and the money sitting in unworn clothes.", req: R-05 }
+    - moment: "Clearing out"
+      today: "I don't know which clothes I hardly ever wear."
+      steps:
+        - { by: app, step: "The app shows which clothes I wear least.", req: R-05 }
         - { by: me, step: "I decide what to give away or throw out." }
     - moment: "Filling the gaps"
       today: "My outfits feel like they're lacking something, but I don't know what."
-      future:
+      steps:
         - { by: ai, step: "The app looks across my wardrobe and suggests the pieces that would tie more outfits together.", req: R-06 }
+        - { by: me, step: "I decide whether to buy them." }
   keep_human:
     - what: "The final say on what I wear"
       why: "Style is personal. The AI suggests and rates; I decide."

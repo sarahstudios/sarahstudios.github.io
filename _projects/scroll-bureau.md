@@ -16,17 +16,17 @@ journey:
   moments:
     - moment: "Reaching for Instagram"
       today: "I open Instagram, in the app or in the browser if the app is locked."
-      future:
+      steps:
         - { by: me, step: "I can still open it. Nothing is blocked." }
         - { by: app, step: "The app shows what today's scrolling has cost me in money.", req: R-02 }
     - moment: "Hitting a limit"
       today: "A timer or lock kicks in, and I extend it or find a way round it."
-      future:
+      steps:
         - { by: app, step: "There's no limit to get round, just a running cost that keeps adding up.", req: R-02 }
         - { by: me, step: "I decide to stop, because money feels real in a way minutes don't." }
     - moment: "Seeing my screen time"
       today: "My phone tells me how many minutes I've spent, and I scroll straight past it."
-      future:
+      steps:
         - { by: me, step: "I set my own hourly value.", req: R-01 }
         - { by: app, step: "My scrolling time is turned into money using that value.", req: R-02 }
   keep_human:

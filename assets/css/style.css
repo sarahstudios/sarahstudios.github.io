@@ -341,3 +341,31 @@ a.jreq:hover { color: var(--accent); border-color: var(--accent); background: va
 @keyframes reqflash { 0%, 30% { background: #fbe3d6; } 100% { background: transparent; } }
 .paper-body tr.req-flash td { animation: reqflash 2.2s ease-out; }
 html { scroll-behavior: smooth; }
+
+/* ── Journey v2: one pain point per card, vertical timeline ── */
+.journey-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: .82rem; color: var(--muted); margin-bottom: 18px; }
+.jl { display: inline-flex; align-items: center; gap: 7px; }
+.journey-legend .jreq-legend { margin: 0 !important; }
+.jdot { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.jdot svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.jdot-ai { background: var(--accent-soft); color: var(--accent); }
+.jdot-ai svg { fill: currentColor; stroke: none; }
+.jdot-app { background: var(--note-soft); color: var(--note); }
+.jdot-me { background: #efe7f0; color: #6b3a6e; }
+.journey-legend .jdot { width: 22px; height: 22px; }
+.journey-legend .jdot svg { width: 12px; height: 12px; }
+.journey-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.jcard { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px 12px; }
+.jtitle { font-size: 1.08rem; margin: 0 0 6px; }
+.jtoday { font-size: .9rem; line-height: 1.5; color: #8a4a35; background: #fbf1ec; border-radius: 8px; padding: 8px 10px; margin: 0 0 14px; }
+.jtoday strong { font-weight: 600; }
+.jtimeline { list-style: none; margin: 0; padding: 0; }
+.jstep { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding-bottom: 14px; }
+.jstep:not(:last-child)::before { content: ""; position: absolute; left: 13.5px; top: 30px; bottom: 2px; width: 1.5px; background: var(--rule); }
+.jtext { font-size: .92rem; line-height: 1.5; padding-top: 3px; }
+.jwho { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1px; }
+.jstep-ai .jwho { color: var(--accent); }
+.jstep-app .jwho { color: var(--note); }
+.jstep-me .jwho { color: #6b3a6e; }
+/* retire the old row layout */
+.journey-head, .journey-rows { display: none; }

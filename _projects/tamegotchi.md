@@ -15,17 +15,17 @@ journey:
   moments:
     - moment: "Logging food"
       today: "I count calories and check nutrition in MyFitnessPal, and ask Gemini or Claude about food separately."
-      future:
+      steps:
         - { by: me, step: "I tell the app what I ate, in my own words." }
         - { by: ai, step: "It logs it and answers my food questions.", req: R-01 }
     - moment: "Logging exercise"
       today: "My workouts are split across Hevy, my gym app and Google Fit."
-      future:
+      steps:
         - { by: me, step: "I tell it what exercise I did." }
         - { by: ai, step: "It logs it and answers my fitness questions.", req: R-02 }
     - moment: "Planning the week"
       today: "No single app knows my goal, my plans and my cycle, so I piece it together myself."
-      future:
+      steps:
         - { by: ai, step: "It adjusts my food and exercise around my social plans, hormones and what I've logged so far.", req: R-03 }
         - { by: ai, step: "Its advice stays safe and general, and never strays into medical advice.", req: R-04 }
         - { by: me, step: "I decide what I actually eat and do." }

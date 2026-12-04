@@ -15,22 +15,22 @@ journey:
   moments:
     - moment: "Writing a recipe down"
       today: "My latest version lives in my head. The online original I started from has drifted."
-      future:
+      steps:
         - { by: me, step: "I write down my version." }
         - { by: app, step: "It's stored, and every change is kept as a new version.", req: R-05 }
     - moment: "Someone asks for a recipe"
       today: "I don't have the most up-to-date version written down."
-      future:
+      steps:
         - { by: app, step: "I pull up the current version straight away.", req: R-01 }
     - moment: "Giving a recipe as a gift"
       today: "For my neighbours' leaving present, I wrote out my cookie recipe by hand in their card."
-      future:
+      steps:
         - { by: me, step: "I pick a style, like fancy restaurant or cosy cottage." }
         - { by: ai, step: "The AI restyles the recipe for printing.", req: R-02 }
         - { by: app, step: "Quantities, temperatures and timings are checked to be exactly as I wrote them.", req: R-03 }
     - moment: "Keeping my own copy"
       today: "There's no physical copy of my recipes."
-      future:
+      steps:
         - { by: app, step: "I print a copy for my own recipe folder.", req: R-06 }
   keep_human:
     - what: "Creating and tweaking recipes"

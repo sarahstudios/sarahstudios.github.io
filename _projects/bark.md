@@ -16,17 +16,17 @@ journey:
   moments:
     - moment: "An hour to kill"
       today: "I eat lunch alone near a client's office, not knowing a friend works next door."
-      future:
+      steps:
         - { by: app, step: "I can see which friends are nearby.", req: R-01 }
         - { by: me, step: "I choose whether to say hi." }
     - moment: "Free and up for it"
       today: "Nobody knows I'm free, so the moment passes."
-      future:
+      steps:
         - { by: app, step: "Friends get a notification that I'm up for meeting.", req: R-02 }
         - { by: me, step: "They decide whether to come." }
     - moment: "Inviting different groups"
       today: "I message people one by one, or start an awkward new group chat for people who don't know each other."
-      future:
+      steps:
         - { by: app, step: "I send one invite across friend groups and see who's coming in one place.", req: R-05 }
   keep_human:
     - what: "Choosing who to meet"

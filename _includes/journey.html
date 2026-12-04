@@ -1,46 +1,47 @@
 {% comment %}
-  Renders the "today vs. with the app" journey from the page's `journey:` front matter.
-  by: ai | app | me   (who does the step in the future state)
+  "Today vs. with the app": one card per moment (one pain point each), with a vertical
+  timeline of the future steps. Fed by the page's `journey:` front matter.
+  by: ai | app | me      req: optional requirement ID, e.g. R-04 (links to the table row)
 {% endcomment %}
-{% capture journey_html %}{% assign j = page.journey %}
+{% capture icon_ai %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>{% endcapture %}
+{% capture icon_app %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>{% endcapture %}
+{% capture icon_me %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/></svg>{% endcapture %}
+{% capture journey_html %}
+{% assign j = page.journey %}
 {% if j %}
 <div class="journey">
-  <div class="journey-legend" aria-hidden="true">
-    <span class="jb jb-ai">AI</span> does it for me
-    <span class="jb jb-app">App</span> plain code, no AI
-    <span class="jb jb-me">Me</span> stays human
-    <span class="jreq jreq-legend">R-01</span> the requirement it delivers
+  <div class="journey-legend">
+    <span class="jl"><span class="jdot jdot-ai">{{ icon_ai }}</span>AI does it</span>
+    <span class="jl"><span class="jdot jdot-app">{{ icon_app }}</span>Plain app code</span>
+    <span class="jl"><span class="jdot jdot-me">{{ icon_me }}</span>Me, stays human</span>
+    <span class="jl"><span class="jreq jreq-legend">R-01</span>Requirement it delivers</span>
   </div>
-
-  <div class="journey-head" aria-hidden="true">
-    <span>Moment</span><span>Today</span><span></span><span>With {{ page.title }}</span>
-  </div>
-
-  <ol class="journey-rows">
+  <div class="journey-cards">
     {% for m in j.moments %}
-    <li class="journey-row">
-      <div class="jm">{{ m.moment }}</div>
-      <div class="jt"><span class="jlabel">Today</span>{{ m.today }}</div>
-      <div class="jarrow" aria-hidden="true">→</div>
-      <div class="jf">
-        <span class="jlabel">With {{ page.title }}</span>
-        {% for s in m.future %}
-        <p><span class="jb jb-{{ s.by }}">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>{{ s.step }}{% if s.req %} <a class="jreq" href="#req-{{ s.req }}" title="Jump to requirement {{ s.req }}">{{ s.req }}</a>{% endif %}</p>
+    {% assign steps = m.steps | default: m.future %}
+    <section class="jcard">
+      <h3 class="jtitle">{{ m.moment }}</h3>
+      <p class="jtoday"><strong>Today:</strong> {{ m.today }}</p>
+      <ol class="jtimeline">
+        {% for s in steps %}
+        <li class="jstep jstep-{{ s.by }}">
+          <span class="jdot jdot-{{ s.by }}">{% if s.by == "ai" %}{{ icon_ai }}{% elsif s.by == "app" %}{{ icon_app }}{% else %}{{ icon_me }}{% endif %}</span>
+          <div class="jtext">
+            <span class="jwho">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>
+            {{ s.step }}{% if s.req %} <a class="jreq" href="#req-{{ s.req }}" title="Jump to requirement {{ s.req }}">{{ s.req }}</a>{% endif %}
+          </div>
+        </li>
         {% endfor %}
-      </div>
-    </li>
+      </ol>
+    </section>
     {% endfor %}
-  </ol>
-
+  </div>
   {% if j.keep_human %}
   <div class="keep-human">
     <h3>Kept human, on purpose</h3>
     <div class="kh-grid">
       {% for k in j.keep_human %}
-      <div class="kh-card">
-        <p class="kh-what">{{ k.what }}</p>
-        <p class="kh-why">{{ k.why }}</p>
-      </div>
+      <div class="kh-card"><p class="kh-what">{{ k.what }}</p><p class="kh-why">{{ k.why }}</p></div>
       {% endfor %}
     </div>
   </div>

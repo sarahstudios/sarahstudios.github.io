@@ -29,7 +29,7 @@ journey:
   moments:
     - moment: "A situation, e.g. Getting dressed"
       today: "What happens now, and what's painful about it."
-      future:
+      steps:
         - { by: me, step: "What I still do myself." }
         - { by: ai, step: "What the AI does for me.", req: R-01 }   # req: the requirement this step delivers
         - { by: app, step: "What the app does with plain code." }
