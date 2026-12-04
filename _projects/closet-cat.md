@@ -1,5 +1,5 @@
 ---
-title: "Wardrobe"
+title: "Closet Cat"
 tagline: "A mobile wardrobe to help improve my outfits, and reduce fashion waste and money from unnecessary purchases."
 order: 1
 status: "Personal build · not on a store"
@@ -8,10 +8,10 @@ revised: 2026-11-30
 stack: ["Claude API", "On-device vision model", "Supabase Edge Functions", "TODO: app framework"]
 ai_used: true
 ai_summary: "A model on the phone tags each garment from a photo; Claude suggests outfits from the whole wardrobe"
-thumbnail: /assets/media/wardrobe/thumb.svg
+thumbnail: /assets/media/closet-cat/thumb.svg
 demo:
-  video: /assets/media/wardrobe/demo.mp4
-  poster: /assets/media/wardrobe/poster.png
+  video: /assets/media/closet-cat/demo.mp4
+  poster: /assets/media/closet-cat/poster.png
   apk: ""   # e.g. https://github.com/YOU/YOU.github.io/releases/download/wardrobe-v0.1/wardrobe.apk
   apk_sha256: ""
   apk_note: "Claude calls go through a server-side proxy, so no Anthropic API key ships in the APK."
@@ -78,7 +78,7 @@ I would say my wardrobe woes are solved if:
   - I know how much I am spending on clothes each year
   - I know how much I am wasting on unused clothes each year
 
-## 2. Today vs. with Wardrobe
+## 2. Today vs. with Closet Cat
 
 How the moments behind my wardrobe woes change with the app, and who does each step: the AI, plain app logic, or me.
 
