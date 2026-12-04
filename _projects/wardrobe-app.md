@@ -23,7 +23,7 @@ demo:
 
 ## 1. Problem statement from client (aka. Myself)
 
-I have to confess - my wardrove gives me quite of bit of anxiety. I suffer from the following problems:
+I have to confess - my wardrobe gives me quite of bit of anxiety. I suffer from the following problems:
 1. I buy clothes that I end up never wearing. I do like the item when I buy it, but just doesn't seem to match with what I already have in the wardrobe.
 2. On the point above - I don't really know what is in my wardrobe.
 3. For clothes that I do wear for a while - a good number of them look like a shadow of their former self after a few wears. There are some where they were nice in the shop, but as I wear the item longer, I find it itchy, or it makes me sweat and is generally uncomfortable. I suspect it's the materials, but I don't know very much about materials to know what is good or not (except to avoid polyester). 
