@@ -129,8 +129,8 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-03 | AI can assess whether new item of clothing that is considered being purchased can form outfits with existing wardrobe| Non-functional | Must |
 | R-04 | AI can give daily outfit ratings, and give suggestions of how to improve the outfit | Non-functional | Must |
 | R-05 | AI can hold stats of wardrobes : spend on clothes, number of times item is used, spend on unworn clothes | Functional | Should |
-| R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | | Could |
-| R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | | Should |
+| R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | Functional | Could |
+| R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | Functional | Should |
 | R-08 | AI running costs stay predictable | Non-functional | Must |
 | R-09 | No secret API keys stored on the phone | Non-functional | Must |
 | R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | Could |
