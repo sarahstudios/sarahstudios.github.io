@@ -1,0 +1,49 @@
+{% comment %}
+  Renders the "today vs. with the app" journey from the page's `journey:` front matter.
+  by: ai | app | me   (who does the step in the future state)
+{% endcomment %}
+{% capture journey_html %}{% assign j = page.journey %}
+{% if j %}
+<div class="journey">
+  <div class="journey-legend" aria-hidden="true">
+    <span class="jb jb-ai">AI</span> does it for me
+    <span class="jb jb-app">App</span> plain code, no AI
+    <span class="jb jb-me">Me</span> stays human
+  </div>
+
+  <div class="journey-head" aria-hidden="true">
+    <span>Moment</span><span>Today</span><span></span><span>With {{ page.title }}</span>
+  </div>
+
+  <ol class="journey-rows">
+    {% for m in j.moments %}
+    <li class="journey-row">
+      <div class="jm">{{ m.moment }}</div>
+      <div class="jt"><span class="jlabel">Today</span>{{ m.today }}</div>
+      <div class="jarrow" aria-hidden="true">→</div>
+      <div class="jf">
+        <span class="jlabel">With {{ page.title }}</span>
+        {% for s in m.future %}
+        <p><span class="jb jb-{{ s.by }}">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>{{ s.step }}</p>
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if j.keep_human %}
+  <div class="keep-human">
+    <h3>Kept human, on purpose</h3>
+    <div class="kh-grid">
+      {% for k in j.keep_human %}
+      <div class="kh-card">
+        <p class="kh-what">{{ k.what }}</p>
+        <p class="kh-why">{{ k.why }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endcapture %}{{ journey_html | strip_newlines }}

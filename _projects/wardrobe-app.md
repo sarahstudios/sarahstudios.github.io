@@ -16,6 +16,36 @@ demo:
   apk_sha256: ""
   apk_note: "Claude calls go through a server-side proxy, so no Anthropic API key ships in the APK."
   caption: "Adding a garment, auto-tagging it, then asking for an outfit suggestion."
+journey:
+  moments:
+    - moment: "Getting dressed"
+      today: "I put an outfit together but can't tell if it works, or it feels like something's missing."
+      future:
+        - { by: me, step: "I choose what to wear." }
+        - { by: ai, step: "The app rates the outfit and suggests how to improve it." }
+    - moment: "Tempted in a shop"
+      today: "I buy something I like, then find it doesn't go with anything I own."
+      future:
+        - { by: ai, step: "I snap the item and the app checks what outfits it would make with my wardrobe." }
+        - { by: me, step: "I decide whether to buy it." }
+    - moment: "Knowing what I own"
+      today: "I don't really know what's in my wardrobe."
+      future:
+        - { by: ai, step: "I photograph each item and it's tagged automatically on my phone." }
+        - { by: app, step: "I browse and search my virtual wardrobe." }
+    - moment: "Money spent"
+      today: "I don't know how much I spend on clothes, or how much I waste on clothes I never wear."
+      future:
+        - { by: app, step: "The app tracks spend, wears per item and money sitting in unworn clothes." }
+    - moment: "Filling the gaps"
+      today: "My outfits feel like they're lacking something, but I don't know what."
+      future:
+        - { by: ai, step: "The app looks across my wardrobe and suggests the pieces that would tie more outfits together." }
+  keep_human:
+    - what: "The final say on what I wear"
+      why: "Style is personal. The AI suggests and rates; I decide."
+    - what: "Shopping itself"
+      why: "Browsing and finding something I love is part of the fun. The app only checks an item when I ask."
 ---
 
 * TOC
@@ -46,7 +76,16 @@ I would say my wardrobe woes are solved if:
   - I know how much I am spending on clothes each year
   - I know how much I am wasting on unused clothes each year
 
-## 2. Requirements
+## 2. Today vs. with Wardrobe
+
+How the moments behind my wardrobe woes change with the app, and who does each step: the AI, plain app logic, or me.
+
+{% include journey.html %}
+
+> Check these match how you'd actually use it, especially the "Kept human, on purpose" cards. Are there other things you'd never hand to the AI, e.g. photos of yourself, or deciding what to throw away?
+{: .todo }
+
+## 3. Requirements
 
 Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 
@@ -60,7 +99,7 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | | Could |
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | | Should |
 
-## 3. Architecture
+## 4. Architecture
 
 ```mermaid
 flowchart LR
@@ -75,7 +114,7 @@ flowchart LR
 > Check the diagram matches what you built. Where is the wardrobe data stored (on the phone, or in Supabase)? Which on-device model did you use? What is the app built with?
 {: .todo }
 
-## 4. Solution design
+## 5. Solution design
 
 The main design choice was where each piece of work should run.
 
@@ -89,7 +128,7 @@ How the design meets the non-functional requirements:
 - **R-03 (cost):** tagging runs on the phone, so it costs nothing per photo. Server-side calls are rate-limited at the proxy.
 - **R-04 (no keys on device):** only the Supabase Edge Function holds the Claude API key.
 
-## 5. AI integration
+## 6. AI integration
 
 > **Garment tagging → on-device model, not Claude.**
 > Tagging happens for every photo, it's repetitive, and the output is narrow (category, colour, season). Sending each photo to a frontier model would mean paying for reasoning the task doesn't need.

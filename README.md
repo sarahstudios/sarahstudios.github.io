@@ -24,6 +24,10 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 
 Before sharing, search the repo for `TODO` to check nothing is left.
 
+### "Today vs. with the app" journey
+
+Section 2 of each project is drawn from the `journey:` list at the top of the file (see the template). Each **moment** has what happens **today**, and the **future** steps tagged with who does them: `ai`, `app` (plain code) or `me` (stays human). `keep_human:` adds the "Kept human, on purpose" cards. Put `{% include journey.html %}` where you want it to appear.
+
 ## 3. Adding demo media
 
 Put files in `assets/media/<app>/` using the paths in each project's front matter (`demo.mp4`, `poster.png`, `thumb.png`, or `demo.gif`). A missing file shows a "coming soon" placeholder instead of a broken player.

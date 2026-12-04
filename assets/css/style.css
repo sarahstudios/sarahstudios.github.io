@@ -295,3 +295,39 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
   .paper-main .paper-body { order: 3; }
 }
 @media (max-width: 860px) { .paper-main .paper-head, .paper-main .paper-body, .cs-side { min-width: 0; width: 100%; } }
+
+/* ── Journey: today vs. with the app ─────────────── */
+.journey { margin: 1.2em 0 0; }
+.jb { display: inline-block; font-size: .68rem; font-weight: 600; letter-spacing: .04em; border-radius: 99px; padding: 2px 8px; margin-right: 8px; vertical-align: 1px; }
+.jb-ai { background: var(--accent-soft); color: var(--accent); }
+.jb-app { background: var(--note-soft); color: var(--note); }
+.jb-me { background: #efe7f0; color: #6b3a6e; }
+.journey-legend { font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 16px; }
+.journey-legend .jb { margin: 0 0 0 10px; }
+.journey-legend .jb:first-child { margin-left: 0; }
+.journey-head, .journey-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 24px minmax(0, 1.25fr); gap: 14px; }
+.journey-head { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 16px 8px; }
+.journey-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.journey-row { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; align-items: start; font-size: .93rem; line-height: 1.5; }
+.jm { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+.jt { color: #6b4a3a; }
+.jt::before { content: "✕ "; color: #c0705a; font-weight: 600; }
+.jarrow { color: var(--muted); text-align: center; }
+.jf p { margin: 0 0 6px; }
+.jf p:last-child { margin-bottom: 0; }
+.jlabel { display: none; }
+.keep-human { margin-top: 26px; }
+.keep-human h3 { margin: 0 0 10px; }
+.kh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.kh-card { background: #f6f1f6; border: 1px solid #e6d9e7; border-radius: 12px; padding: 14px 16px; }
+.kh-card p { margin: 0; }
+.kh-what { font-weight: 600; color: #4e2a50; margin-bottom: 4px !important; }
+.kh-what::before { content: "✋ "; }
+.kh-why { font-size: .9rem; color: #5a4a5b; }
+@media (max-width: 760px) {
+  .journey-head { display: none; }
+  .journey-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .jarrow { display: none; }
+  .jlabel { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .jt::before { content: ""; }
+}

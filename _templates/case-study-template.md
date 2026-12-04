@@ -20,13 +20,41 @@ demo:
   apk_note: ""
   repo: ""
   caption: ""
+
+# "Today vs. with the app" section. Each moment is a situation in the user's day.
+# by: ai  = the AI does this step
+#     app = plain app logic, no AI
+#     me  = stays human
+journey:
+  moments:
+    - moment: "A situation, e.g. Getting dressed"
+      today: "What happens now, and what's painful about it."
+      future:
+        - { by: me, step: "What I still do myself." }
+        - { by: ai, step: "What the AI does for me." }
+        - { by: app, step: "What the app does with plain code." }
+  keep_human:                       # things you'd never hand to the AI
+    - what: "Something I keep for myself"
+      why: "Because it's enjoyable, personal, or I wouldn't be comfortable giving it to an AI."
 ---
 
 * TOC
 {:toc}
 
-## 1. Problem
-## 2. Requirements
+## 1. Problem statement from client (aka. Myself)
+
+What's going wrong today, in my own words.
+
+I would say this is solved if:
+- ...
+
+## 2. Today vs. with App name
+
+How the key moments change with the app, and who does each step: the AI, plain app logic, or me.
+
+{% include journey.html %}
+
+## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
@@ -35,9 +63,9 @@ demo:
 | R-03 | | | Could |
 | R-04 | | | Won't |
 
-## 3. Architecture
-## 4. Solution design
-## 5. AI integration
+## 4. Architecture
+## 5. Solution design
+## 6. AI integration
 
 > **Decision.** What the model does, what the alternative was, and how cost and risk are controlled.
 {: .ai-decision }
