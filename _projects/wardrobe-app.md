@@ -21,26 +21,28 @@ journey:
     - moment: "Getting dressed"
       today: "I put an outfit together but can't tell if it works, or it feels like something's missing."
       future:
+        - { by: ai, step: "The app suggests outfits from what I own.", req: R-02 }
         - { by: me, step: "I choose what to wear." }
-        - { by: ai, step: "The app rates the outfit and suggests how to improve it." }
+        - { by: ai, step: "The app rates the outfit and suggests how to improve it.", req: R-04 }
+        - { by: me, step: "I like or dislike its suggestions, so it learns my style.", req: R-07 }
     - moment: "Tempted in a shop"
       today: "I buy something I like, then find it doesn't go with anything I own."
       future:
-        - { by: ai, step: "I snap the item and the app checks what outfits it would make with my wardrobe." }
+        - { by: ai, step: "I snap the item and the app checks what outfits it would make with my wardrobe.", req: R-03 }
         - { by: me, step: "I decide whether to buy it." }
     - moment: "Knowing what I own"
       today: "I don't really know what's in my wardrobe."
       future:
-        - { by: ai, step: "I photograph each item and it's tagged automatically on my phone." }
+        - { by: ai, step: "I photograph each item and it's tagged automatically on my phone.", req: R-01 }
         - { by: app, step: "I browse and search my virtual wardrobe." }
     - moment: "Money spent"
       today: "I don't know how much I spend on clothes, or how much I waste on clothes I never wear."
       future:
-        - { by: app, step: "The app tracks spend, wears per item and money sitting in unworn clothes." }
+        - { by: app, step: "The app tracks spend, wears per item and money sitting in unworn clothes.", req: R-05 }
     - moment: "Filling the gaps"
       today: "My outfits feel like they're lacking something, but I don't know what."
       future:
-        - { by: ai, step: "The app looks across my wardrobe and suggests the pieces that would tie more outfits together." }
+        - { by: ai, step: "The app looks across my wardrobe and suggests the pieces that would tie more outfits together.", req: R-06 }
   keep_human:
     - what: "The final say on what I wear"
       why: "Style is personal. The AI suggests and rates; I decide."
@@ -98,6 +100,8 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-05 | AI can hold stats of wardrobes : spend on clothes, number of times item is used, spend on unworn clothes | Functional | Should |
 | R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | | Could |
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | | Should |
+| R-08 | AI running costs stay predictable | Non-functional | Must |
+| R-09 | No secret API keys stored on the phone | Non-functional | Must |
 
 ## 4. Architecture
 
@@ -125,10 +129,12 @@ The main design choice was where each piece of work should run.
 | **C. Hybrid: tag on the device, reason with Claude through a proxy** | Each task goes to the cheapest model that can do it | Two AI paths to maintain | **Chosen** |
 
 How the design meets the non-functional requirements:
-- **R-03 (cost):** tagging runs on the phone, so it costs nothing per photo. Server-side calls are rate-limited at the proxy.
-- **R-04 (no keys on device):** only the Supabase Edge Function holds the Claude API key.
+- **R-08 (cost):** tagging runs on the phone, so it costs nothing per photo. Server-side calls are rate-limited at the proxy.
+- **R-09 (no keys on the phone):** only the Supabase Edge Function holds the Claude API key.
 
 ## 6. AI integration
+
+Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and how cost and risk are kept in check.
 
 > **Garment tagging → on-device model, not Claude.**
 > Tagging happens for every photo, it's repetitive, and the output is narrow (category, colour, season). Sending each photo to a frontier model would mean paying for reasoning the task doesn't need.
@@ -143,5 +149,3 @@ How the design meets the non-functional requirements:
 > *TODO: show the sum: tokens in and out per request × price × requests per day = £ per month.*
 {: .ai-decision }
 
-> **Where I deliberately didn't use AI.** *TODO: e.g. storing, filtering and searching the wardrobe are plain database queries: predictable, instant and free.*
-{: .not-ai }

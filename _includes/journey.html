@@ -9,6 +9,7 @@
     <span class="jb jb-ai">AI</span> does it for me
     <span class="jb jb-app">App</span> plain code, no AI
     <span class="jb jb-me">Me</span> stays human
+    <span class="jreq jreq-legend">R-01</span> the requirement it delivers
   </div>
 
   <div class="journey-head" aria-hidden="true">
@@ -24,7 +25,7 @@
       <div class="jf">
         <span class="jlabel">With {{ page.title }}</span>
         {% for s in m.future %}
-        <p><span class="jb jb-{{ s.by }}">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>{{ s.step }}</p>
+        <p><span class="jb jb-{{ s.by }}">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>{{ s.step }}{% if s.req %} <span class="jreq">{{ s.req }}</span>{% endif %}</p>
         {% endfor %}
       </div>
     </li>

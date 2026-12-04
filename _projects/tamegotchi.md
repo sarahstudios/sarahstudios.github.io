@@ -11,6 +11,29 @@ ai_summary: "An LLM looks up nutrition info and builds personalised health plans
 thumbnail: /assets/media/pet-tracker/thumb.svg
 demo:
   video: /assets/media/pet-tracker/demo.mp4
+journey:
+  moments:
+    - moment: "Logging food"
+      today: "I count calories and check nutrition in MyFitnessPal, and ask Gemini or Claude about food separately."
+      future:
+        - { by: me, step: "I tell the app what I ate, in my own words." }
+        - { by: ai, step: "It logs it and answers my food questions.", req: R-01 }
+    - moment: "Logging exercise"
+      today: "My workouts are split across Hevy, my gym app and Google Fit."
+      future:
+        - { by: me, step: "I tell it what exercise I did." }
+        - { by: ai, step: "It logs it and answers my fitness questions.", req: R-02 }
+    - moment: "Planning the week"
+      today: "No single app knows my goal, my plans and my cycle, so I piece it together myself."
+      future:
+        - { by: ai, step: "It adjusts my food and exercise around my social plans, hormones and what I've logged so far.", req: R-03 }
+        - { by: ai, step: "Its advice stays safe and general, and never strays into medical advice.", req: R-04 }
+        - { by: me, step: "I decide what I actually eat and do." }
+  keep_human:
+    - what: "Anything medical"
+      why: "Health reports and anything that needs a diagnosis go to a doctor, not the AI."
+    - what: "The final call on food and exercise"
+      why: "The AI guides; I decide what fits my day."
 ---
 
 * TOC
@@ -36,7 +59,16 @@ I'd consider my problem solved if:
 - And... I'm able to reach my goal in 3 months using this app :) 
 
 
-## 2. Requirements
+## 2. Today vs. with Ta-me-gotchi
+
+How juggling lots of health apps changes with one holistic app, and who does each step: the AI, plain app logic or me.
+
+{% include journey.html %}
+
+> Check these match how you use it. Where does the virtual pet come in, e.g. does its mood come from a plain app formula? And is there health data you would not be comfortable giving the AI, such as your Randox reports or cycle data?
+{: .todo }
+
+## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
@@ -45,9 +77,11 @@ I'd consider my problem solved if:
 | R-03 | AI can update my food and fitness according to my social plans and hormones, and adjust as needed based on what has been logged so far during the day and week | Non-functional | MUST |
 | R-04 | AI must provide safe and useful advice. It must not provide medical advice | | MUST |
 
-## 3. Architecture
-## 4. Solution design
-## 5. AI integration
+## 4. Architecture
+## 5. Solution design
+## 6. AI integration
+
+Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and how cost and risk are kept in check.
 
 > **Nutrition information and tailored plans → LLM.** *TODO: which model, and how the prompt is set up. Do you ask for structured JSON so the app can update the pet's state?*
 {: .ai-decision }

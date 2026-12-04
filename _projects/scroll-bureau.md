@@ -12,6 +12,26 @@ demo:
   video: /assets/media/scroll-bureau/demo.mp4
   apk: ""
   apk_note: ""
+journey:
+  moments:
+    - moment: "Reaching for Instagram"
+      today: "I open Instagram, in the app or in the browser if the app is locked."
+      future:
+        - { by: me, step: "I can still open it. Nothing is blocked." }
+        - { by: app, step: "The app shows what today's scrolling has cost me in money.", req: R-02 }
+    - moment: "Hitting a limit"
+      today: "A timer or lock kicks in, and I extend it or find a way round it."
+      future:
+        - { by: app, step: "There's no limit to get round, just a running cost that keeps adding up.", req: R-02 }
+        - { by: me, step: "I decide to stop, because money feels real in a way minutes don't." }
+    - moment: "Seeing my screen time"
+      today: "My phone tells me how many minutes I've spent, and I scroll straight past it."
+      future:
+        - { by: me, step: "I set my own hourly value.", req: R-01 }
+        - { by: app, step: "My scrolling time is turned into money using that value.", req: R-02 }
+  keep_human:
+    - what: "The decision to stop"
+      why: "That's the whole point. The app shows the cost; it never blocks me or decides for me."
 ---
 
 * TOC
@@ -37,7 +57,16 @@ The nudge is money. Time is money and money is time: an hour spent scrolling is 
 
 It's the same trick as a gym membership. Paying for it is what gets you through the door, because nobody likes wasting money. Scroll Bureau shows me what my scrolling has cost so I feel that same pinch, and there's no setting to switch off or workaround to find, because it isn't stopping me from doing anything.
 
-## 2. Requirements
+## 2. Today vs. with Scroll Bureau
+
+How the moments behind my doomscrolling change with the app, and who does each step: plain app logic or me. There is no AI in this one, on purpose.
+
+{% include journey.html %}
+
+> Check these match how you use it. Is there anything else you would keep for yourself, e.g. your scrolling data never leaving your phone?
+{: .todo }
+
+## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
@@ -47,17 +76,19 @@ It's the same trick as a gym membership. Paying for it is what gets you through 
 | R-04 | *TODO: what usage data is read, and where it's stored* | Non-functional | |
 | R-05 | *TODO* | | Won't |
 
-## 3. Architecture
+## 4. Architecture
 
 > Which Android API gives you scroll or usage time, and what permission does it need? A short permissions table reassures people for an app that reads usage data.
 {: .todo }
 
-## 4. Solution design
+## 5. Solution design
 
 > Key design choices: how usage is measured, how the money figure is calculated and shown, and the go-to-market work (Play Store descriptions and the privacy policy hosted on GitHub Pages).
 {: .todo }
 
-## 5. AI integration
+## 6. AI integration
+
+Section 2 shows every step is either plain app logic or me. This section covers why there's no AI.
 
 > **No AI in this app, on purpose.** *TODO: say why, e.g. the core is simple maths on usage data. That's predictable, private, works offline and costs nothing to run. A model would add cost and send personal usage data off the phone for no benefit.*
 {: .not-ai }

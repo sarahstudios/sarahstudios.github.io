@@ -31,7 +31,7 @@ journey:
       today: "What happens now, and what's painful about it."
       future:
         - { by: me, step: "What I still do myself." }
-        - { by: ai, step: "What the AI does for me." }
+        - { by: ai, step: "What the AI does for me.", req: R-01 }   # req: the requirement this step delivers
         - { by: app, step: "What the app does with plain code." }
   keep_human:                       # things you'd never hand to the AI
     - what: "Something I keep for myself"

@@ -331,3 +331,5 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
   .jlabel { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
   .jt::before { content: ""; }
 }
+.jreq { display: inline-block; font-family: var(--mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+.jreq-legend { margin: 0 0 0 10px !important; }

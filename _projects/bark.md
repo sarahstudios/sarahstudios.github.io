@@ -12,6 +12,27 @@ demo:
   gif: /assets/media/bark/demo.gif
   live: ""
   repo: ""
+journey:
+  moments:
+    - moment: "An hour to kill"
+      today: "I eat lunch alone near a client's office, not knowing a friend works next door."
+      future:
+        - { by: app, step: "I can see which friends are nearby.", req: R-01 }
+        - { by: me, step: "I choose whether to say hi." }
+    - moment: "Free and up for it"
+      today: "Nobody knows I'm free, so the moment passes."
+      future:
+        - { by: app, step: "Friends get a notification that I'm up for meeting.", req: R-02 }
+        - { by: me, step: "They decide whether to come." }
+    - moment: "Inviting different groups"
+      today: "I message people one by one, or start an awkward new group chat for people who don't know each other."
+      future:
+        - { by: app, step: "I send one invite across friend groups and see who's coming in one place.", req: R-05 }
+  keep_human:
+    - what: "Choosing who to meet"
+      why: "Friendships aren't something to optimise. The app shows who's around; I decide who to see."
+    - what: "Sharing my location"
+      why: "I decide when my location is shared, and with whom."
 ---
 
 * TOC
@@ -30,7 +51,16 @@ I'd consider my problem solved if:
 - I manage to see friends more frequently in a more spontaneous way
 - It is easier for me to send invites and see who is coming to events where it spans multiple friendship groups who may not know each other
 
-## 2. Requirements
+## 2. Today vs. with Bark
+
+How those missed-meetup moments change with the app, and who does each step: plain app logic or me.
+
+{% include journey.html %}
+
+> Check these match how Bark works, and the Kept human cards. R-05 (one invite across friend groups) is new: it comes from your problem statement but was missing from the requirements, so set its priority.
+{: .todo }
+
+## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
@@ -38,8 +68,9 @@ I'd consider my problem solved if:
 | R-02 | Get a notification when friends are up for meeting | Functional | *TODO* |
 | R-03 | *TODO: location privacy: who sees it, and for how long* | Non-functional | Must |
 | R-04 | *TODO* | | Won't |
+| R-05 | Send one invite to friends across different groups and see who is coming in one place | Functional | *TODO* |
 
-## 3. Architecture
+## 4. Architecture
 
 ```mermaid
 flowchart LR
@@ -50,12 +81,14 @@ flowchart LR
   E -. planned .-> F
 ```
 
-## 4. Solution design
+## 5. Solution design
 
 > Why React, Vite and TypeScript on Vercel with Supabase? Mention real problems you solved, e.g. Vercel's cache serving an old build, or recovering from merge conflicts. Next step: push notifications through Supabase Edge Functions and VAPID keys.
 {: .todo }
 
-## 5. AI integration
+## 6. AI integration
+
+Section 2 shows every step is either plain app logic or me. This section covers why there's no AI.
 
 > *TODO: Is there any AI in Bark? If not, say why. If you're planning some (e.g. suggesting a place that suits everyone), describe it as a future decision with its cost and privacy trade-offs.*
 {: .not-ai }
