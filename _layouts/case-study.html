@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="paper">
   <div class="wrap">
-    <a class="back" href="{{ '/' | relative_url }}#work">← All projects</a>
+    <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
 
     <header class="paper-head">
       <p class="eyebrow">Project{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
@@ -11,18 +11,35 @@ layout: default
       <p class="tagline">{{ page.tagline }}</p>
     </header>
 
-    <!-- Document control: makes it read like a real solution design document -->
-    <table class="doc-control">
-      <tr><th>Status</th><td>{{ page.status }}</td><th>Platform</th><td>{{ page.platform }}</td></tr>
-      <tr><th>Author</th><td>{{ site.author }}</td><th>Last revised</th><td>{{ page.revised | date: "%-d %B %Y" }}</td></tr>
-      <tr><th>Stack</th><td colspan="3">{{ page.stack | join: " · " }}</td></tr>
-      {% if page.ai_used %}<tr><th>AI used for</th><td colspan="3">{{ page.ai_summary }}</td></tr>{% endif %}
-    </table>
-
-    <div class="paper-body">
-      {{ content }}
+    <div class="cs-grid">
+      {% include sidebar.html %}
+      <div class="paper-body">
+        {{ content }}
+      </div>
     </div>
-
-    {% include demo.html demo=page.demo %}
   </div>
 </article>
+
+<script>
+  (function () {
+    var heads = document.querySelectorAll('.paper-body h2');
+    var list = document.querySelector('.cs-toc ol');
+    if (!list || !heads.length) return;
+    var links = [];
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = 'section-' + (i + 1);
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.replace(/^\s*\d+\.\s*/, '');
+      li.appendChild(a); list.appendChild(li); links.push(a);
+    });
+    function update() {
+      var current = 0;
+      heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === current); });
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+</script>

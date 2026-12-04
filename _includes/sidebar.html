@@ -1,0 +1,36 @@
+{% assign d = page.demo %}
+{% assign video = site.static_files | where: "path", d.video | first %}
+{% assign gif = site.static_files | where: "path", d.gif | first %}
+{% assign poster = site.static_files | where: "path", d.poster | first %}
+{% assign thumb = site.static_files | where: "path", page.thumbnail | first %}
+<aside class="cs-side" aria-label="Project overview">
+  <div class="cs-phone">
+    {% if video %}
+      <video src="{{ d.video | relative_url }}" {% if poster %}poster="{{ d.poster | relative_url }}"{% endif %}
+             autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of {{ page.title }}"></video>
+    {% elsif gif %}
+      <img src="{{ d.gif | relative_url }}" alt="Screen recording of {{ page.title }}" loading="lazy">
+    {% else %}
+      <div class="cs-phone-empty">
+        {% if thumb %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}
+        <span>Demo recording<br>coming soon</span>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if d.live != "" and d.live or d.apk != "" and d.apk or d.repo != "" and d.repo %}
+  <div class="cs-links">
+    {% if d.live and d.live != "" %}<a class="btn" href="{{ d.live }}">Open live app ↗</a>{% endif %}
+    {% if d.apk and d.apk != "" %}<a class="btn btn-ghost" href="{{ d.apk }}">Download APK</a>{% endif %}
+    {% if d.repo and d.repo != "" %}<a class="btn btn-ghost" href="{{ d.repo }}">Source code ↗</a>{% endif %}
+  </div>
+  {% endif %}
+
+  <nav class="cs-toc" aria-label="Contents"><p class="cs-label">Contents</p><ol></ol></nav>
+
+  <dl class="cs-facts">
+    <div><dt>Status</dt><dd>{{ page.status }}</dd></div>
+    <div><dt>Platform</dt><dd>{{ page.platform }}</dd></div>
+    {% if page.ai_used %}<div><dt>AI used for</dt><dd class="cs-ai">{{ page.ai_summary }}</dd></div>{% endif %}
+  </dl>
+</aside>
