@@ -126,8 +126,8 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 |---|---|---|---|
 | R-01 | Able to take photograph of clothes to load into a virtual wardrobe | Functional | Must |
 | R-02 | AI can give good outfits made from clothes from the virtual wardrobe | Functional | Must |
-| R-03 | AI can assess whether new item of clothing that is considered being purchased can form outfits with existing wardrobe| Non-functional | Must |
-| R-04 | AI can give daily outfit ratings, and give suggestions of how to improve the outfit | Non-functional | Must |
+| R-03 | AI can assess whether new item of clothing that is considered being purchased can form outfits with existing wardrobe| Functional | Must |
+| R-04 | AI can give daily outfit ratings, and give suggestions of how to improve the outfit | Functional | Must |
 | R-05 | AI can hold stats of wardrobes : spend on clothes, number of times item is used, spend on unworn clothes | Functional | Should |
 | R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | Functional | Could |
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | Functional | Should |
