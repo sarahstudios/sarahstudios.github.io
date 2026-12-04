@@ -91,3 +91,20 @@ Section 2 shows where AI is and isn't used, step by step. This section covers ho
 
 > **Where I deliberately didn't use AI.** *TODO: e.g. the pet's health score is a fixed formula, so it's predictable and testable.*
 {: .not-ai }
+
+## 7. Ideas to revisit
+
+### Sync to my own Notion
+
+*Not built yet, an idea to explore.*
+
+Let people keep their food, exercise and plans in **their own Notion workspace**, so they can see and edit them outside the app, without their health data ever sitting on my server.
+
+- **Connecting:** start with "paste a Notion token" in settings, as it's simplest. Later, a "Connect Notion" button using Notion's OAuth. That needs a tiny server step to swap a one-off code for a token, but it would store no health data.
+- **Template:** a Notion template with *Food log*, *Workouts* and *Weekly plan* databases that users duplicate on setup.
+- **Sync:** phone first, with background sync to Notion. Batch the changes, because Notion's API allows about three requests per second per connection.
+- **Privacy:** off by default. Health data stays on the phone unless someone chooses to connect Notion.
+
+> Decide whether this should become a requirement (e.g. R-05 "Optionally sync my logs to my own Notion", priority Could) and a step in "Today vs. with Ta-me-gotchi".
+{: .todo }
+

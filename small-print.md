@@ -28,6 +28,17 @@ The question I ask for each app is whether its data needs to be **shared** betwe
 > **On-phone apps** use a local database with an optional export, so you can back up or move your data yourself. No server, no hosting bill, and your data never reaches me.
 {: .decision }
 
+### Or keep it in your own Notion
+
+For apps where you'd like to see and edit your data outside the app, it could sync to **your own Notion workspace** instead of my server. The app reads and writes there, and I never see it. It's like bringing your own key, but for storage.
+
+- **Connect once:** either paste a Notion token into the app's settings, or tap "Connect Notion" and choose which pages to share.
+- **A ready-made template:** you duplicate a Notion template with the right databases, so the app knows where to read and write.
+- **Phone first:** the app keeps working from its copy on your phone, even offline, and syncs to Notion in the background.
+- **Always optional:** data stays on your phone unless you choose to connect Notion.
+
+This is an idea I'm exploring for [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}), not built yet.
+
 ## 2. You bring the AI
 
 Running AI costs a little each time it's used. To keep these hobby apps sustainable, there are a few ways to use them, including free ones:
