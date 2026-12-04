@@ -2,7 +2,7 @@
 layout: page
 title: "The small print"
 eyebrow: "Across all my apps"
-tagline: "Why my apps are small on purpose: I don't hold your data, I don't pay for your AI, and here's how I'd build them properly if one ever grew."
+tagline: "Why my apps are small on purpose: your data stays with you, you choose how to run the AI, and here's how I'd build them properly if one ever grew."
 permalink: /small-print/
 ---
 
@@ -10,7 +10,7 @@ These are small apps I build for myself, and anyone curious is welcome to try th
 
 - **No big shared database.** I don't want to hold everyone's data, so most apps keep it on your phone.
 - **No accounts unless an app needs them.** Only apps that share between people, like Bark, have a login.
-- **I don't pay for your AI.** You can use a demo, a free model, or your own key. My key is for me only.
+- **You choose your AI.** Try the demo, use a free model, or plug in your own key.
 - **Simple, but designed to grow.** If an app ever needed to support lots of people, I know how I'd build it properly. That's at the end of this page.
 
 ## 1. Your data stays with you
@@ -30,7 +30,7 @@ The question I ask for each app is whether its data needs to be **shared** betwe
 
 ## 2. You bring the AI
 
-Every model call costs money, and I don't want to pay for other people's usage. So each app can run its AI in up to four ways:
+Running AI costs a little each time it's used. To keep these hobby apps sustainable, there are a few ways to use them, including free ones:
 
 ```mermaid
 flowchart TD
