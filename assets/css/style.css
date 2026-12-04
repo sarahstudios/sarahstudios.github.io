@@ -280,3 +280,18 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
   .demo-modal { padding: 24px 18px; }
   .demo-modal-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; }
 }
+
+/* ── Title sits above the text column only ────────── */
+.cs-grid { margin-top: 28px; }
+.paper-main { min-width: 0; }
+.paper-main .paper-head { margin: 0 0 36px; max-width: 72ch; }
+.paper-main .paper-head h1 { margin-top: 4px; }
+.paper-main .paper-body > h2:first-of-type { margin-top: 0; }
+@media (max-width: 860px) {
+  .cs-grid { display: flex; flex-direction: column; gap: 24px; }
+  .paper-main { display: contents; }
+  .paper-main .paper-head { order: 1; margin-bottom: 0; }
+  .cs-side { order: 2; }
+  .paper-main .paper-body { order: 3; }
+}
+@media (max-width: 860px) { .paper-main .paper-head, .paper-main .paper-body, .cs-side { min-width: 0; width: 100%; } }

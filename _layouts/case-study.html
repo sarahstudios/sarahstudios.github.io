@@ -5,16 +5,17 @@ layout: default
   <div class="wrap">
     <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
 
-    <header class="paper-head">
-      <p class="eyebrow">Project{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
-      <h1>{{ page.title }}</h1>
-      <p class="tagline">{{ page.tagline }}</p>
-    </header>
-
     <div class="cs-grid">
       {% include sidebar.html %}
-      <div class="paper-body">
+      <div class="paper-main">
+        <header class="paper-head">
+          <p class="eyebrow">Project{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
+          <h1>{{ page.title }}</h1>
+          <p class="tagline">{{ page.tagline }}</p>
+        </header>
+        <div class="paper-body">
         {{ content }}
+        </div>
       </div>
     </div>
   </div>
