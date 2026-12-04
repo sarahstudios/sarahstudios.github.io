@@ -28,6 +28,7 @@ demo:
 journey:
   moments:
     - moment: "A situation, e.g. Getting dressed"
+      group: "At home"               # optional: moments with the same group sit under one heading
       today: "What happens now, and what's painful about it."
       steps:
         - { by: me, step: "What I still do myself." }
