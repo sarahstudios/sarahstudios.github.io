@@ -31,19 +31,26 @@
         <span class="jacc-dots" aria-hidden="true">{% for s in steps %}<span class="jd jd-{{ s.by }}"></span>{% endfor %}</span>
         <span class="jacc-chev" aria-hidden="true"></span>
       </summary>
-      <div class="jacc-body">
-        <p class="jtoday"><strong>Today:</strong> {{ m.today }}</p>
-        <ol class="jtimeline">
-          {% for s in steps %}
-          <li class="jstep jstep-{{ s.by }}">
-            <span class="jdot jdot-{{ s.by }}">{% if s.by == "ai" %}{{ icon_ai }}{% elsif s.by == "app" %}{{ icon_app }}{% else %}{{ icon_me }}{% endif %}</span>
-            <div class="jtext">
-              <span class="jwho">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>
-              {{ s.step }}{% if s.req %} <a class="jreq" href="#req-{{ s.req }}" title="Jump to requirement {{ s.req }}">{{ s.req }}</a>{% endif %}
-            </div>
-          </li>
-          {% endfor %}
-        </ol>
+      <div class="jacc-body jba">
+        <div class="jba-now">
+          <p class="jba-label jba-label-now">Current state</p>
+          <p class="jtoday">{{ m.today }}</p>
+        </div>
+        <div class="jba-arrow" aria-hidden="true"></div>
+        <div class="jba-future">
+          <p class="jba-label jba-label-future">Future state, with {{ page.title }}</p>
+          <ol class="jtimeline">
+            {% for s in steps %}
+            <li class="jstep jstep-{{ s.by }}">
+              <span class="jdot jdot-{{ s.by }}">{% if s.by == "ai" %}{{ icon_ai }}{% elsif s.by == "app" %}{{ icon_app }}{% else %}{{ icon_me }}{% endif %}</span>
+              <div class="jtext">
+                <span class="jwho">{% if s.by == "ai" %}AI{% elsif s.by == "app" %}App{% else %}Me{% endif %}</span>
+                {{ s.step }}{% if s.req %} <a class="jreq" href="#req-{{ s.req }}" title="Jump to requirement {{ s.req }}">{{ s.req }}</a>{% endif %}
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
       </div>
     </details>
     {% endif %}{% endfor %}
