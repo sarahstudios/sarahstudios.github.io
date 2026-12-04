@@ -66,3 +66,51 @@ layout: default
     if (location.hash.indexOf('#req-') === 0) flash(location.hash);
   })();
 </script>
+
+<script>
+  /* MoSCoW: colour the Priority column and add a filter bar above each requirements table. */
+  (function () {
+    var KEYS = { must: 'Must', should: 'Should', could: 'Could', wont: "Won't", todo: 'To decide' };
+    function norm(t) {
+      t = t.trim().toLowerCase().replace(/[’']/g, '').replace(/\*/g, '');
+      if (t.indexOf('must') === 0) return 'must';
+      if (t.indexOf('should') === 0) return 'should';
+      if (t.indexOf('could') === 0) return 'could';
+      if (t.indexOf('wont') === 0 || t.indexOf('will not') === 0) return 'wont';
+      if (t === '' || t.indexOf('todo') === 0 || t.indexOf('tbc') === 0) return 'todo';
+      return null;
+    }
+    document.querySelectorAll('.paper-body table').forEach(function (table) {
+      var heads = Array.prototype.map.call(table.querySelectorAll('thead th, tr:first-child th'), function (th) { return th.textContent.trim().toLowerCase(); });
+      var col = heads.indexOf('priority');
+      if (col < 0) return;
+      var rows = Array.prototype.filter.call(table.querySelectorAll('tbody tr'), function (tr) { return tr.children[col]; });
+      var counts = { must: 0, should: 0, could: 0, wont: 0, todo: 0 };
+      rows.forEach(function (tr) {
+        var cell = tr.children[col], key = norm(cell.textContent);
+        if (!key) return;
+        tr.dataset.moscow = key; counts[key]++;
+        cell.innerHTML = '<span class="mo mo-' + key + '">' + KEYS[key] + '</span>';
+      });
+      var bar = document.createElement('div');
+      bar.className = 'mo-filter'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter requirements by priority');
+      var html = '<button type="button" class="on" data-f="all">All <span>' + rows.length + '</span></button>';
+      ['must', 'should', 'could', 'wont', 'todo'].forEach(function (k) {
+        if (counts[k]) html += '<button type="button" data-f="' + k + '"><i class="mo-dot mo-' + k + '"></i>' + KEYS[k] + ' <span>' + counts[k] + '</span></button>';
+      });
+      bar.innerHTML = html;
+      table.parentNode.insertBefore(bar, table);
+      function apply(f) {
+        bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.f === f); b.setAttribute('aria-pressed', b.dataset.f === f); });
+        rows.forEach(function (tr) { tr.hidden = f !== 'all' && tr.dataset.moscow !== f; });
+      }
+      bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) apply(b.dataset.f); });
+      /* a journey link to a hidden row resets the filter first */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a.jreq'); if (!a) return;
+        var row = document.getElementById(a.getAttribute('href').slice(1));
+        if (row && row.hidden && table.contains(row)) apply('all');
+      }, true);
+    });
+  })();
+</script>

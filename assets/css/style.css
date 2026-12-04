@@ -411,3 +411,20 @@ html { scroll-behavior: smooth; }
   .jba-arrow { min-height: 26px; }
   .jba-arrow::before { content: "↓"; top: 0; }
 }
+
+/* ── MoSCoW colours and filter ───────────────────── */
+.mo { display: inline-block; font-size: .78rem; font-weight: 600; border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+.mo-must { background: #f6dccf; color: #9a3f1a; }
+.mo-should { background: #f8e9c4; color: #7a5a08; }
+.mo-could { background: #dcecec; color: #2a5458; }
+.mo-wont { background: #ebe8e3; color: #6b665e; }
+.mo-todo { background: transparent; color: #8a7200; border: 1px dashed #d9b400; }
+.mo-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.mo-filter button { font: inherit; font-size: .82rem; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--rule); background: var(--card); color: #3c3a36; cursor: pointer; transition: border-color .15s, background .15s; }
+.mo-filter button span { color: var(--muted); font-size: .76rem; }
+.mo-filter button:hover { border-color: #cfc6b8; }
+.mo-filter button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.mo-filter button.on span { color: #cfc8bd; }
+.mo-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.mo-dot.mo-must { background: #c4683f; } .mo-dot.mo-should { background: #d9a92e; } .mo-dot.mo-could { background: #4f8f93; } .mo-dot.mo-wont { background: #a9a398; } .mo-dot.mo-todo { background: #f1d55a; border: 0; }
+.paper-body tr[hidden] { display: none; }
