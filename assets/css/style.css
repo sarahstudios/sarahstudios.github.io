@@ -428,3 +428,7 @@ html { scroll-behavior: smooth; }
 .mo-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .mo-dot.mo-must { background: #c4683f; } .mo-dot.mo-should { background: #d9a92e; } .mo-dot.mo-could { background: #4f8f93; } .mo-dot.mo-wont { background: #a9a398; } .mo-dot.mo-todo { background: #f1d55a; border: 0; }
 .paper-body tr[hidden] { display: none; }
+.page-doc .paper-body table td:first-child { white-space: normal; }
+.page-doc .paper-body td a { white-space: nowrap; }
+blockquote.decision { border-left-color: #6b665e; background: #f1eee8; }
+blockquote.decision::before { content: "◆ Design decision"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5a564f; margin-bottom: 4px; }

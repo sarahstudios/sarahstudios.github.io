@@ -18,6 +18,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 - Callout boxes: put one of these on the line straight after a `>` blockquote:
   - `{: .ai-decision }` — terracotta box, "AI decision point"
   - `{: .not-ai }` — teal box, "Deliberately not AI"
+  - `{: .decision }` — grey box, "Design decision" (for non-AI design choices)
   - `{: .todo }` — yellow box. **Delete all of these before you share the link.**
 - Diagrams: a ```` ```mermaid ```` code block renders as a diagram.
 - `order:` sets the position on the home page.
