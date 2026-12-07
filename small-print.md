@@ -20,7 +20,7 @@ And one more: **simple, but designed to grow.** When an app needs to share data 
 |---|---|---|
 | [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, through [an app or a Claude artifact 🧪](#notion) |
 | [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging, on supported phones · Claude for [outfit suggestions](#app-remembers) |
-| [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI, on purpose |
+| [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI needed |
 | [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, restyles recipes into printable cards, through [an app or a Claude artifact 🧪](#notion) |
 | [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI |
 
