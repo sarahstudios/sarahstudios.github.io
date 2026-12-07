@@ -205,7 +205,7 @@ Every app follows the same habits:
 2. **Only what's needed.** Requests carry just the data the task needs, and photos are resized with their location and device details removed.
 3. **A direct line.** Your phone or Claude talks straight to your AI provider over a secure connection, with nothing in between.
 
-> **Your key is yours alone.** If you bring your own key, you enter it in the app's settings and it's stored on your device, where only the app can use it to connect to the provider you chose. It's never sent to me, and I have no way to access it.
+> **Your key is yours alone.** If you bring your own key, you enter it in the app's settings and it's stored on your device, where only the app can use it to connect to the provider you chose. It stays private to you, from the moment you add it.
 {: .ai-decision }
 
 ## Built to grow: how Bark scales {#grow}
