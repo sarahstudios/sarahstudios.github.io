@@ -239,8 +239,3 @@ How it would scale from here, without starting again:
 
 > **Privacy is built in from the start.** Bark keeps the least location data, for the shortest time, visible only to the friends someone chose. As it grows, a scheduled job would delete old locations automatically, so nothing sensitive builds up.
 {: .decision }
-
-The same thinking would apply to the other apps. If Closet Cat or Ta-me-gotchi went public, I'd add:
-- optional accounts, with encrypted backup so data stays private even on a server
-- a shared AI service with a usage limit per person, and a way to pay for more
-- the same your-data-stays-with-you design, so nobody *has* to hand over their data
