@@ -2,7 +2,7 @@
 layout: page
 title: "The small print"
 eyebrow: "Across all my apps"
-tagline: "How I structure my apps: the options I choose between for storing your data and running the AI, why, and how I'd build them properly if one ever grew."
+tagline: "How I structure my apps: the options I choose between for storing your data and running the AI, why, and how they scale when an app needs to."
 permalink: /small-print/
 ---
 
@@ -12,7 +12,7 @@ These are small apps I build for myself, and anyone curious is welcome to try th
 - **Your AI, your choice.** You choose how the AI runs, from a free model on your phone to your own key. That keeps my hobby sustainable, and lets you pick the AI you trust.
 - **Your history stays yours.** When you bring your own AI, what you share with it sits in your own account and history, alongside the rest of your AI use.
 
-And one more: **simple, but designed to grow.** If an app ever needed to support lots of people, I know how I'd build it properly. That's [at the end of this page](#grow).
+And one more: **simple, but designed to grow.** When an app needs to share data between people, it gets a proper production stack, as Bark already has. How it scales is [at the end of this page](#grow).
 
 ## Structure of each app {#apps}
 
@@ -96,7 +96,16 @@ Each recipe is a page in a *Recipes* database, and Notion's page history keeps e
 
 **Best for:** apps where sharing between people is the point. **Used by:** Bark.
 
-Bark shares live availability between friends in real time, so it needs a server and a login. It keeps as little as possible, for as short a time as possible. How I'd grow it is [at the end of this page](#grow).
+Bark shares live availability between friends in real time, so it needs a server and a login. It's already built on a production-grade stack:
+
+| Layer | Choice |
+|---|---|
+| App | React, Vite and TypeScript, installable on your phone as a PWA |
+| Hosting | Vercel, deploying from GitHub, with a global CDN |
+| Accounts and data | Supabase: sign-in, a Postgres database, and row-level security so friends only see what they're allowed to |
+| Location | Google's location APIs |
+
+It keeps as little as possible, for as short a time as possible. How it scales from here is [at the end of this page](#grow).
 
 ## AI: you choose how it runs {#ai}
 
@@ -196,11 +205,9 @@ Storing data on your phone doesn't mean all AI happens there. Apart from the on-
 > **Your key never leaves your phone except to reach your provider.** It's kept in Android's encrypted storage and sent only to the provider you chose, never to me.
 {: .ai-decision }
 
-## If one ever grew: how I'd build it properly {#grow}
+## Built to grow: how Bark scales {#grow}
 
-Small is right for now. But if one of these apps needed to support lots of people, I'd build it differently. Bark is the clearest example, because it's the one that has to share data between people.
-
-Today Bark is React, Vite and TypeScript on Vercel, with Supabase behind it and Google's location APIs. Here's how I'd grow it without starting again:
+Bark is the app that has to share data between people, so it's already built the way I'd build a real product: Vercel, Supabase and a PWA. That foundation can keep growing without starting again:
 
 ```mermaid
 flowchart LR
