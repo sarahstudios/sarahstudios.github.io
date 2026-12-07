@@ -123,7 +123,7 @@ flowchart TD
 
 ### Bring your own key {#byok}
 
-You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a free tier). The app sends requests straight from your phone to the provider you chose, never through me. Free tiers have limits and may use your data for training. With a paid Claude key, Anthropic's API terms apply, and by default it doesn't train on API inputs or outputs.
+You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a free tier). The app talks directly to the provider you chose, so your requests go straight from your phone to them. Free tiers have limits and may use your data for training. With a paid Claude key, Anthropic's API terms apply, and by default it doesn't train on API inputs or outputs.
 
 ### Inside Claude 🧪 {#inside-claude}
 
