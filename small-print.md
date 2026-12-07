@@ -244,6 +244,3 @@ The same thinking would apply to the other apps. If Closet Cat or Ta-me-gotchi w
 - optional accounts, with encrypted backup so data stays private even on a server
 - a shared AI service with a usage limit per person, and a way to pay for more
 - the same your-data-stays-with-you design, so nobody *has* to hand over their data
-
-> Decide how long you'd want locations kept. You could also add what you'd measure to know it's time for the next stage, e.g. number of active users or database load.
-{: .todo }
