@@ -19,7 +19,7 @@ And one more: **simple, but designed to grow.** If an app ever needed to support
 | App | Where your data lives | How the AI runs |
 |---|---|---|
 | [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [On your phone](#on-phone) · [your own Notion 🧪](#notion) | [Bring your own key](#byok) · [inside Claude 🧪](#inside-claude) |
-| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging · Claude for outfit suggestions |
+| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging, on supported phones · Claude for [outfit suggestions](#app-remembers) |
 | [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI, on purpose |
 | [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Cloud, kept separate](#cloud-separate) | An LLM restyles recipes |
 | [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI |
@@ -115,7 +115,16 @@ flowchart TD
 
 ### On-device model {#on-device}
 
-A small model runs on the phone itself. It's free, private and works offline, so nothing leaves the device. It needs a recent phone, and a smaller model handles narrower tasks. Closet Cat uses one to tag each garment's type, colour and season.
+The app calls an AI model that runs on the phone itself, so it's free, private and works offline. Nothing leaves the device. This is only available if your phone can run local AI models:
+
+| Model | What it does | Example phones |
+|---|---|---|
+| **Gemini Nano**, built into Android (through AICore and ML Kit's GenAI APIs) | Prompted much like Claude, with text or an image | Google Pixel 9 and Pixel 10 ranges, Samsung Galaxy Z Fold7, OnePlus 13 and 15, OPPO Find X8 and X9, Honor Magic 7 Pro |
+| **Gemma**, Google's small open model, shipped inside the app | More open-ended tasks, but a larger download | Recent high-end phones with plenty of memory |
+
+Google keeps an up-to-date list of phones that support Gemini Nano.
+
+**Closet Cat's free tagger** uses this when it's available: it tags each new garment's type, colour and season on the phone. On other phones, tagging goes to Claude with your own key instead.
 
 ### Bring your own key {#byok}
 
@@ -124,6 +133,36 @@ You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a fre
 ### Inside Claude 🧪 {#inside-claude}
 
 For people who already use Claude. The app runs as an artifact in your own Claude account, so the AI runs on your Claude plan and your conversations stay in your own history. If it uses connected apps like Notion, it uses yours. See [option C above](#notion-artifact) for how you'd set up your own copy.
+
+### The app remembers, the AI reasons {#app-remembers}
+
+AI models don't remember anything between requests, whether they run on your phone or in the cloud. So the **app** always stores your data, and the **AI** does the reasoning. There are two ways to connect them, depending on how much reasoning a task needs. Closet Cat's outfit suggestions are a good example of both.
+
+#### Pattern 1: The app shortlists {#shortlist}
+
+Best for quick, simple requests, and for smaller on-device models.
+
+1. **The app searches** your wardrobe database for likely pieces, such as winter tops and bottoms you haven't worn this week.
+2. **It sends a short text list** of those items to the AI, not your photos.
+3. **The AI picks** a combination and replies with the item IDs.
+4. **The app shows** you the matching photos from your phone.
+
+Each request stays small, so it's cheaper, faster and shares less of your data.
+
+#### Pattern 2: Claude explores, with tools {#tools}
+
+Best for advanced reasoning. Instead of the app guessing what's relevant, Claude gets **tools** to explore your wardrobe itself, and decides what it needs to see. For *"What should I wear to a garden wedding on Saturday?"*:
+
+1. **Claude plans.** It checks the weather for Saturday and the dress code you mentioned.
+2. **Claude searches.** It calls `search_wardrobe` for dresses, light jackets and smart shoes, and `get_wear_history` so it doesn't repeat what you wore to the last wedding.
+3. **Claude looks.** For a few strong candidates, it calls `view_item` to see the actual photos, so it can judge colour, texture and how pieces work together.
+4. **Claude refines.** If something's missing, like shoes that match the jacket, it searches again.
+5. **Claude suggests** two or three outfits, explains why each works, and notes any gaps, without pushing you to buy.
+
+The app carries out each tool call on the phone, reading the database and the photo folder, and returns only what Claude asked for.
+
+> **Why offer both.** The shortlist keeps simple requests cheap and works with small on-device models. Tools let Claude reason about style, occasion, weather and your history together, and look closer only where it matters. Either way, your wardrobe stays on your phone, and only what's needed is shared.
+{: .ai-decision }
 
 ### What leaves your phone, and when {#what-leaves}
 
