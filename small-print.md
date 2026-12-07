@@ -19,7 +19,7 @@ And one more: **simple, but designed to grow.** If an app ever needed to support
 | App | Where your data lives | How the AI runs |
 |---|---|---|
 | [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [On your phone](#on-phone) · [your own Notion 🧪](#notion) | [Bring your own key](#byok) · [inside Claude 🧪](#inside-claude) |
-| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging · Claude through [my server](#my-key) for outfits |
+| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging · Claude for outfit suggestions |
 | [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI, on purpose |
 | [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Cloud, kept separate](#cloud-separate) | An LLM restyles recipes |
 | [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI |
@@ -111,7 +111,6 @@ flowchart TD
   Q -->|Just looking| D[Demo mode<br/>sample data, recorded answers<br/>no cost]
   Q -->|Recent phone| N[On-device model<br/>e.g. Gemini Nano<br/>free, private]
   Q -->|Have your own key| K[Bring your own key<br/>Claude, Gemini or OpenRouter<br/>you pay, or use a free tier]
-  Q -->|It's me| P[My own server key<br/>my login only<br/>monthly spend limit]
   Q -->|Uses Claude already| C[Inside Claude<br/>your own Claude plan<br/>and your own connectors]
 ```
 
@@ -126,10 +125,6 @@ A small model runs on the phone itself. It's free, private and works offline, so
 ### Bring your own key {#byok}
 
 You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a free tier). The app sends requests straight from your phone to the provider you chose, never through me. Free tiers have limits and may use your data for training. With a paid Claude key, Anthropic's API terms apply, and by default it doesn't train on API inputs or outputs.
-
-### My own key {#my-key}
-
-For me. My key lives only on my server, behind my login, with a monthly spend limit and a rate limit as a safety net. It never ships inside an app. Closet Cat's outfit suggestions work this way for me.
 
 ### Inside Claude 🧪 {#inside-claude}
 
