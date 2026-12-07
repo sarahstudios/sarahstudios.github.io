@@ -9,7 +9,7 @@ permalink: /small-print/
 These are small apps I build for myself, and anyone curious is welcome to try them. Each one is built from a few architecture options, chosen around three principles:
 
 - **Your private data belongs with you.** If an app doesn't need to connect you with other users, I'd rather you held your own data: on your phone, or inside apps you probably already have an account for, like Notion. A hobby app has no reason to keep your wardrobe, workouts or habits on my server.
-- **Your AI, your choice.** You choose how the AI runs, from a free model on your phone to your own key. That keeps my hobby sustainable, and lets you pick the AI you trust.
+- **Your AI, your choice.** You choose how the AI runs: with your own key, or inside your own Claude. That keeps my hobby sustainable, and lets you pick the AI you trust.
 - **Your history stays yours.** When you bring your own AI, what you share with it sits in your own account and history, alongside the rest of your AI use.
 
 And one more: **simple, but designed to grow.** When an app needs to share data between people, it gets a proper production stack, as Bark already has. How it scales is [at the end of this page](#grow).
@@ -111,19 +111,27 @@ It keeps as little as possible, for as short a time as possible. How it scales f
 
 ## AI: you choose how it runs {#ai}
 
-Running AI costs a little each time it's used. To keep these hobby apps sustainable, there are a few ways to use them, including a free one. Just curious? Each project page has a demo recording, so there's nothing to set up.
+Running AI costs a little each time it's used. To keep these hobby apps sustainable, you bring the main AI yourself, in one of two ways. On supported phones, a small model on the phone helps out with simple tasks for free. Just curious? Each project page has a demo recording, so there's nothing to set up.
 
 ```mermaid
 flowchart TD
   U[You open the app] --> Q{How do you want to use AI?}
-  Q -->|Recent phone| N[On-device model<br/>e.g. Gemini Nano<br/>free, private]
   Q -->|Have your own key| K[Bring your own key<br/>Claude, Gemini or OpenRouter<br/>you pay, or use a free tier]
   Q -->|Uses Claude already| C[Inside Claude<br/>your own Claude plan<br/>and your own connectors]
+  K -.-> N[Plus, on supported phones:<br/>on-device model for small tasks<br/>e.g. Gemini Nano, free]
 ```
 
-### On-device model {#on-device}
+### Bring your own key {#byok}
 
-The app calls an AI model that runs on the phone itself, so it's free, private and works offline. Nothing leaves the device. This is only available if your phone can run local AI models:
+You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a free tier). The app sends requests straight from your phone to the provider you chose, never through me. Free tiers have limits and may use your data for training. With a paid Claude key, Anthropic's API terms apply, and by default it doesn't train on API inputs or outputs.
+
+### Inside Claude 🧪 {#inside-claude}
+
+For people who already use Claude. The app runs as an artifact in your own Claude account, so the AI runs on your Claude plan and your conversations stay in your own history. If it uses connected apps like Notion, it uses yours. See [option C above](#notion-artifact) for how you'd set up your own copy.
+
+### Plus: an on-device model {#on-device}
+
+A model on the phone can't handle everything, so it's never the only AI. It's always paired with a more powerful model like Claude, and takes the small, repeated tasks off its hands. Those tasks are free, private and work offline, because nothing leaves the device. This is only available if your phone can run local AI models:
 
 | Model | What it does | Example phones |
 |---|---|---|
@@ -150,14 +158,6 @@ I match each task to the smallest model that can do it well.
 | Closet Cat: tag a new garment's type, colour and season | ✓ (on supported phones) | Fallback on other phones |
 | Closet Cat: *"What should I wear to a garden wedding?"* | | ✓ |
 | Ta-me-gotchi: plan the week around my goals, social plans and cycle | | ✓ |
-
-### Bring your own key {#byok}
-
-You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a free tier). The app sends requests straight from your phone to the provider you chose, never through me. Free tiers have limits and may use your data for training. With a paid Claude key, Anthropic's API terms apply, and by default it doesn't train on API inputs or outputs.
-
-### Inside Claude 🧪 {#inside-claude}
-
-For people who already use Claude. The app runs as an artifact in your own Claude account, so the AI runs on your Claude plan and your conversations stay in your own history. If it uses connected apps like Notion, it uses yours. See [option C above](#notion-artifact) for how you'd set up your own copy.
 
 ### The app remembers, the AI reasons {#app-remembers}
 
