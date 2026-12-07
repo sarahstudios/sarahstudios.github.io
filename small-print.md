@@ -126,6 +126,24 @@ Google keeps an up-to-date list of phones that support Gemini Nano.
 
 **Closet Cat's free tagger** uses this when it's available: it tags each new garment's type, colour and season on the phone. On other phones, tagging goes to Claude with your own key instead.
 
+### On-device or Claude? {#which-model}
+
+I match each task to the smallest model that can do it well.
+
+| Use the on-device model when… | Use Claude when… |
+|---|---|
+| The task is small and repeated, like tagging every garment you add | The task needs reasoning across lots of information, like building an outfit from your whole wardrobe |
+| A short, fixed answer is enough: a category, a colour, a yes or no | The answer needs judgement and explanation: why an outfit works for the occasion and the weather |
+| It should be instant, free and work offline | Quality matters more than speed, and a few pence per request is worth it |
+| The data is sensitive and needn't leave the phone | The task benefits from tools, like searching, checking history and looking at photos |
+
+| Example | On-device | Claude |
+|---|---|---|
+| Closet Cat: tag a new garment's type, colour and season | ✓ (on supported phones) | Fallback on other phones |
+| Closet Cat: *"What should I wear to a garden wedding?"* | | ✓ |
+| Ta-me-gotchi: sort a meal into breakfast, lunch or snack | ✓ | |
+| Ta-me-gotchi: plan the week around my goals, social plans and cycle | | ✓ |
+
 ### Bring your own key {#byok}
 
 You add your own key for Claude, Gemini or OpenRouter, and you pay (or use a free tier). The app sends requests straight from your phone to the provider you chose, never through me. Free tiers have limits and may use your data for training. With a paid Claude key, Anthropic's API terms apply, and by default it doesn't train on API inputs or outputs.
