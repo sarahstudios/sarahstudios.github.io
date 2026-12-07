@@ -112,9 +112,10 @@ Let people keep their food, exercise and plans in **their own Notion workspace**
 
 *Not built yet, an idea to explore.*
 
-Build a companion version of Ta-me-gotchi as a shareable **Claude artifact**: the pet, food and exercise logging, and the weekly plan, all running inside Claude.
+Build a companion version of Ta-me-gotchi as a **Claude artifact**: the pet, food and exercise logging, and the weekly plan, all running inside Claude.
 
-- **Their own Claude:** people open the link with their own Claude account, and AI use counts against their plan, not mine. No API keys, no cost to me.
+- **Their own copy:** artifacts that use connected apps can't be shared on a public link, so I'd publish the code on GitHub and people would ask their own Claude to publish it as their own artifact. If Notion isn't connected yet, the artifact walks them through it, then asks permission before reading or writing.
+- **Their own Claude:** AI use counts against their plan, not mine. No API keys, no cost to me.
 - **Their own Notion:** they connect their own Notion through Claude's Notion connector, so logs and plans are saved in their workspace. This pairs with the Notion sync idea above.
 - **Hosting:** I host nothing and store nothing. Health data stays in each person's own Claude and Notion accounts.
 - **Limits:** it's a web version inside Claude, not the Android app, so there's no camera, sensors or home-screen pet. People need a Claude account, and a paid plan to save entries and use connected tools.
