@@ -189,22 +189,23 @@ The app carries out each tool call on the phone, reading the database and the ph
 > **Why offer both.** The shortlist keeps simple requests cheap and works with small on-device models. Tools let Claude reason about style, occasion, weather and your history together, and look closer only where it matters. Either way, your wardrobe stays on your phone, and only what's needed is shared.
 {: .ai-decision }
 
-### What leaves your phone, and when {#what-leaves}
+### What the AI sees, and when {#what-leaves}
 
-Storing data on your phone doesn't mean all AI happens there. Apart from the on-device model, AI providers run their models on their own servers, so anything you ask the AI is processed in the cloud. I keep that as small and deliberate as possible:
+Apart from the on-device model, AI models run on their providers' servers. So whenever you ask the AI for help, the details of that request are processed in the cloud. Here's what that looks like for each kind of app:
 
-| Stays on your phone | Shared with your AI provider when you ask |
-|---|---|
-| The app's database | Only what the task needs, e.g. one photo or one day's log |
-| Your photos and files | A short prompt describing the task |
-| Your API key, in secure storage | Nothing else |
+| Where your data lives | What the AI sees | Where the answer goes |
+|---|---|---|
+| **On your phone** (Closet Cat) | Only what the request needs, such as a few garment descriptions or one photo | Back into the app's database on your phone |
+| **Your own Notion** (Ta-me-gotchi, Recipe Cabinet) | The Notion pages it reads to answer, such as this week's food log | Written back into your Notion |
+| **Inside Claude** (artifacts) | The same as above, through your own Claude account | Your Notion, and your own Claude history |
 
-1. **You decide.** AI features run when you tap them.
-2. **Lean and private.** Photos are resized, and their location and device details are removed before sending.
-3. **Direct.** Requests go straight from your phone to the provider over HTTPS.
-4. **Saved at home.** The answer is stored back on your phone.
+Every app follows the same habits:
 
-> **Your key never leaves your phone except to reach your provider.** It's kept in Android's encrypted storage and sent only to the provider you chose, never to me.
+1. **You start it.** The AI only runs when you ask it to.
+2. **Only what's needed.** Requests carry just the data the task needs, and photos are resized with their location and device details removed.
+3. **A direct line.** Your phone or Claude talks straight to your AI provider over a secure connection, with nothing in between.
+
+> **Your key is yours alone.** If you bring your own key, you enter it in the app's settings and it's stored on your device, where only the app can use it to connect to the provider you chose. It's never sent to me, and I have no way to access it.
 {: .ai-decision }
 
 ## Built to grow: how Bark scales {#grow}
