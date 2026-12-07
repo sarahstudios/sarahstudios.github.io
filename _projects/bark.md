@@ -76,14 +76,16 @@ How those missed-meetup moments change with the app, and who does each step: pla
 flowchart LR
   F[Friends' browsers] --> V[React app on Vercel]
   V --> G[Google location APIs]
-  V --> S[(Supabase)]
-  S -. planned .-> E[Edge Function<br/>web push with VAPID keys]
-  E -. planned .-> F
+  V --> S[(Supabase<br/>sign-in, database,<br/>row-level security)]
+  S --> RT[Realtime<br/>friend requests]
+  RT --> F
+  S --> E[Edge Function<br/>web push with VAPID keys]
+  E --> F
 ```
 
 ## 5. Solution design
 
-> Why React, Vite and TypeScript on Vercel with Supabase? Mention real problems you solved, e.g. Vercel's cache serving an old build, or recovering from merge conflicts. Next step: push notifications through Supabase Edge Functions and VAPID keys.
+> Why React, Vite and TypeScript on Vercel with Supabase? Mention real problems you solved, e.g. Vercel's cache serving an old build, or recovering from merge conflicts. You could also mention building push notifications with a Supabase Edge Function and VAPID keys.
 {: .todo }
 
 ## 6. AI integration

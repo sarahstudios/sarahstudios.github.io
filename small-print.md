@@ -103,6 +103,8 @@ Bark shares live availability between friends in real time, so it needs a server
 | App | React, Vite and TypeScript, installable on your phone as a PWA |
 | Hosting | Vercel, deploying from GitHub, with a global CDN |
 | Accounts and data | Supabase: sign-in, a Postgres database, and row-level security so friends only see what they're allowed to |
+| Live updates | Supabase Realtime, so friend requests appear instantly |
+| Notifications | Web push from a Supabase Edge Function, using VAPID keys |
 | Location | Google's location APIs |
 
 It keeps as little as possible, for as short a time as possible. How it scales from here is [at the end of this page](#grow).
@@ -216,7 +218,9 @@ flowchart LR
   P[Phones and browsers<br/>installable PWA] --> V[Vercel CDN<br/>React + Vite app]
   P --> SB[Supabase<br/>sign-in, database,<br/>row-level security]
   P --> G[Google location APIs<br/>who's nearby]
-  P -. planned .-> EF[Supabase Edge Functions<br/>web push notifications]
+  SB --> RT[Supabase Realtime<br/>friend requests, live]
+  SB --> EF[Supabase Edge Function<br/>web push with VAPID]
+  EF --> P
 ```
 
 How it would scale from here, without starting again:
@@ -224,8 +228,8 @@ How it would scale from here, without starting again:
 | | Now: built | Growing: thousands | Big: hundreds of thousands |
 |---|---|---|---|
 | **Finding who's nearby** | Google location APIs | A geo index in the database, so nearby searches stay fast | Group people into map areas, so each search only checks nearby areas |
-| **Live updates** | Supabase | One live channel per friend group | Approximate location only; more "I'm free" check-ins, fewer live updates |
-| **Notifications** | Planned: web push through Supabase Edge Functions | Queued and batched | A separate notification service, with limits per person |
+| **Live updates** | Supabase Realtime for friend requests | One live channel per friend group | Approximate location only; more "I'm free" check-ins, fewer live updates |
+| **Notifications** | Web push (VAPID) sent by a Supabase Edge Function | Queued and batched | A separate notification service, with limits per person |
 | **Privacy** | Friends only, enforced by row-level security | Old locations deleted automatically after a few hours | Approximate location by default; precise only when someone chooses to share it |
 | **Cost** | Free tiers | Paid Supabase plan | Caching and read replicas; watch the cost per active user |
 
