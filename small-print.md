@@ -9,7 +9,7 @@ permalink: /small-print/
 These are small apps I build for myself, and anyone curious is welcome to try them. Each one is built from a few architecture options, chosen around three principles:
 
 - **Your private data belongs with you.** If an app doesn't need to connect you with other users, I'd rather you held your own data: on your phone, or inside apps you probably already have an account for, like Notion. A hobby app has no reason to keep your wardrobe, workouts or habits on my server.
-- **Your AI, your choice.** You choose how the AI runs, from a free demo to your own key. That keeps my hobby sustainable, and lets you pick the AI you trust.
+- **Your AI, your choice.** You choose how the AI runs, from a free model on your phone to your own key. That keeps my hobby sustainable, and lets you pick the AI you trust.
 - **Your history stays yours.** When you bring your own AI, what you share with it sits in your own account and history, alongside the rest of your AI use.
 
 And one more: **simple, but designed to grow.** If an app ever needed to support lots of people, I know how I'd build it properly. That's [at the end of this page](#grow).
@@ -103,20 +103,15 @@ Bark shares live availability between friends in real time, so it needs a server
 
 ## AI: you choose how it runs {#ai}
 
-Running AI costs a little each time it's used. To keep these hobby apps sustainable, there are a few ways to use them, including free ones:
+Running AI costs a little each time it's used. To keep these hobby apps sustainable, there are a few ways to use them, including a free one. Just curious? Each project page has a demo recording, so there's nothing to set up.
 
 ```mermaid
 flowchart TD
   U[You open the app] --> Q{How do you want to use AI?}
-  Q -->|Just looking| D[Demo mode<br/>sample data, recorded answers<br/>no cost]
   Q -->|Recent phone| N[On-device model<br/>e.g. Gemini Nano<br/>free, private]
   Q -->|Have your own key| K[Bring your own key<br/>Claude, Gemini or OpenRouter<br/>you pay, or use a free tier]
   Q -->|Uses Claude already| C[Inside Claude<br/>your own Claude plan<br/>and your own connectors]
 ```
-
-### Demo mode {#demo}
-
-Sample data and pre-recorded answers, for a quick look. Nobody pays, and nothing is sent anywhere.
 
 ### On-device model {#on-device}
 
