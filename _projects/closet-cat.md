@@ -5,16 +5,16 @@ order: 1
 status: "Personal build · not on a store"
 platform: "Android"
 revised: 2026-11-30
-stack: ["Claude API", "On-device vision model", "Supabase Edge Functions", "TODO: app framework"]
+stack: ["Claude API", "Notion", "MCP", "On-device vision model", "TODO: app framework"]
 ai_used: true
-ai_summary: "A model on the phone tags each garment from a photo; Claude suggests outfits from the whole wardrobe"
+ai_summary: "A model on the phone tags each garment from a photo; Claude suggests outfits from your wardrobe in your own Notion"
 thumbnail: /assets/media/closet-cat/thumb.svg
 demo:
   video: /assets/media/closet-cat/demo.mp4
   poster: /assets/media/closet-cat/poster.png
   apk: ""   # e.g. https://github.com/YOU/YOU.github.io/releases/download/wardrobe-v0.1/wardrobe.apk
   apk_sha256: ""
-  apk_note: "Claude calls go through a server-side proxy, so no Anthropic API key ships in the APK."
+  apk_note: "You add your own Claude key and connect your own Notion, so no API key ships in the APK."
   caption: "Adding a garment, auto-tagging it, then asking for an outfit suggestion."
 journey:
   moments:
@@ -132,38 +132,52 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | Functional | Could |
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | Functional | Should |
 | R-08 | AI running costs stay predictable | Non-functional | Must |
-| R-09 | No secret API keys stored on the phone | Non-functional | Must |
+| R-09 | No developer API keys ship in the app; the user's own key is kept in encrypted storage | Non-functional | Must |
 | R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | Could |
 | R-11 | Outfit photos are cropped to remove the face before being sent to the AI | Non-functional | Must |
 
 ## 4. Architecture
 
+Closet Cat keeps your wardrobe in **your own Notion**, with each garment's photo stored on its page. The app on your phone handles the camera, the free on-device tagger and a cached copy for fast, offline browsing. **Claude** reads your Notion over MCP to suggest outfits. This follows the "your own Notion" pattern in [the small print]({{ '/small-print/' | relative_url }}#notion).
+
 ```mermaid
 flowchart LR
-  U[User] --> App[Mobile app]
-  App -->|garment photo| Local[On-device model<br/>tagging]
-  Local --> DB[(Wardrobe data)]
-  App -->|"what should I wear?"| Proxy[Supabase Edge Function<br/>rate limit + API key]
-  Proxy --> Claude[Claude API]
-  Claude --> Proxy --> App
+  U[You] --> App[Closet Cat app]
+  App -->|new garment photo| Local[On-device model<br/>tagging, supported phones]
+  Local --> App
+  App -->|photo + tags| Notion[(Your Notion<br/>Wardrobe database)]
+  App -->|"what should I wear?"<br/>your own key| Claude[Claude API]
+  Claude <-->|MCP| Notion
+  Claude --> App
+  App -.->|cached copy| Cache[(Phone cache)]
 ```
 
-> Check the diagram matches what you built. Where is the wardrobe data stored (on the phone, or in Supabase)? Which on-device model did you use? What is the app built with?
+| Layer | Choice | Why |
+|---|---|---|
+| Data | A *Wardrobe* database in your own Notion, one page per garment with its photo and tags | Your wardrobe lives in an account you own, syncs across devices, and doubles as a gallery you can browse in Notion |
+| Photos | Resized on the phone, then uploaded to the garment's Notion page | Keeps each photo well under Notion's 5 MB free-plan limit, so a whole wardrobe fits |
+| Tagging | On-device model on supported phones; Claude on other phones | Free, instant tagging where the phone can do it |
+| Outfits | Claude with your own key, connected to Notion through MCP | Claude can search your wardrobe, check what you've worn and look at photos when it needs to |
+| Cache | A copy on the phone | Notion's photo links expire after about an hour, so the app keeps its own copy for speed and offline use |
+| Hosting | None | Nothing for me to run, and your wardrobe never reaches me |
+
+> Check this matches what you build. Which on-device model will you use, and what is the app built with?
 {: .todo }
 
 ## 5. Solution design
 
-The main design choice was where each piece of work should run.
+The main design choices were where each piece of work runs, and where the wardrobe lives.
 
 | Option | Pros | Cons | Decision |
 |---|---|---|---|
 | A. Everything through a cloud LLM | Simplest to build | Pay for every photo tagged; every photo leaves the phone | Rejected |
 | B. Everything on the device | Free to run, private | A small model can't reason across a whole wardrobe | Rejected |
-| **C. Hybrid: tag on the device, reason with Claude through a proxy** | Each task goes to the cheapest model that can do it | Two AI paths to maintain | **Chosen** |
+| C. Hybrid, through my own server proxy | Each task goes to the cheapest model that can do it | I'd hold the API key and pay for everyone's outfits | Previous version |
+| **D. Hybrid, with your own Notion and your own key** | Cheapest model per task, your wardrobe in an account you own, nothing for me to host | Needs a Notion account and a Claude key | **Chosen** |
 
 How the design meets the non-functional requirements:
-- **R-08 (cost):** tagging runs on the phone, so it costs nothing per photo. Server-side calls are rate-limited at the proxy.
-- **R-09 (no keys on the phone):** only the Supabase Edge Function holds the Claude API key.
+- **R-08 (cost):** tagging runs on the phone where it can, so it's free per photo. Outfit requests use your own key, and the app keeps each request small (see [the two reasoning patterns]({{ '/small-print/' | relative_url }}#app-remembers)).
+- **R-09 (keys):** no key of mine ships in the app. Your own Claude key is stored in the phone's encrypted storage.
 
 ## 6. AI integration
 
@@ -174,8 +188,8 @@ Section 2 shows where AI is and isn't used, step by step. This section covers ho
 > *TODO: add your real reasons (cost, speed, offline use, photo privacy) and which model you used.*
 {: .ai-decision }
 
-> **Outfit suggestions → Claude, through a server-side proxy.**
-> Putting outfits together for an occasion or the weather needs reasoning across the whole wardrobe, so this is where a frontier model is worth paying for. The proxy keeps the API key off the phone and enforces a rate limit, so a bug in a loop can't run up the bill.
+> **Outfit suggestions → Claude, connected to your Notion.**
+> Putting outfits together for an occasion or the weather needs reasoning across the whole wardrobe, so this is where a frontier model is worth paying for. Claude reads your *Wardrobe* database over MCP, and can look at garment photos when it needs to judge colour or texture.
 {: .ai-decision }
 
 > **Token costs.** Before committing, I worked out the cost per request and per month. It came out lower than I'd expected.

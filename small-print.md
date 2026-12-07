@@ -19,7 +19,7 @@ And one more: **simple, but designed to grow.** When an app needs to share data 
 | App | Where your data lives | How the AI runs |
 |---|---|---|
 | [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, through [an app or a Claude artifact 🧪](#notion) |
-| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging, on supported phones · Claude for [outfit suggestions](#app-remembers) |
+| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [Your own Notion 🧪](#notion) | [On-device model](#on-device) for tagging, on supported phones · Claude, connected to your Notion via MCP, for [outfit suggestions](#app-remembers) |
 | [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI needed |
 | [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, restyles recipes into printable cards, through [an app or a Claude artifact 🧪](#notion) |
 | [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI |
@@ -30,7 +30,7 @@ The question I ask for each app is whether its data needs to be **shared** betwe
 
 ## Data option 1: On your phone {#on-phone}
 
-**Best for:** personal apps with nothing to share. **Used by:** Closet Cat, Scroll Bureau.
+**Best for:** personal apps with nothing to share. **Used by:** Scroll Bureau.
 
 Your data sits in the app's private storage on your phone. Android keeps this folder private to the app, so other apps can't read it, and it's removed if you uninstall.
 
@@ -42,18 +42,17 @@ Your data sits in the app's private storage on your phone. Android keeps this fo
 ```
 
 - **Records live in SQLite**, the relational database built into every Android and iOS phone. It has tables, queries and joins, all held in a single file. No server, no hosting bill.
-- **Photos live as files next to it.** Each image is saved in `files/media/` with a unique ID as its name, and the database holds a short relative path to it. Keeping images out of the database keeps it fast and lean. Closet Cat, for example, copies each new clothing photo out of the camera's temporary cache into its own folder.
+- **Photos live as files next to it.** Each image is saved in `files/media/` with a unique ID as its name, and the database holds a short relative path to it. Keeping images out of the database keeps it fast and lean.
 - **Keys live in secure storage.** If you bring your own AI key, it's kept in the Android Keystore, the phone's encrypted credential store.
 - **You hold the backup.** An optional export lets you back up or move your data yourself.
 
 | App | What it stores | Why on the phone |
 |---|---|---|
-| Closet Cat | Clothes, photos, spend and wear history | A personal wardrobe has nothing to share, and the photos stay private |
 | Scroll Bureau | Screen time and your hourly value | Usage data is personal, and the maths is simple enough to run on the phone |
 
 ## Data option 2: Your own Notion 🧪 {#notion}
 
-**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi, Recipe Cabinet.
+**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi, Recipe Cabinet, Closet Cat.
 
 Your data lives in **your own Notion workspace**, through a template I provide for each app. It's a place you already trust, already log into and can browse yourself, and I never see it. It's like bringing your own key, but for storage. There are three ways to connect it, each with a different level of polish.
 
@@ -88,6 +87,10 @@ Meals and workouts are logged as rows in *Food log* and *Workouts* databases, an
 ### Example: Recipe Cabinet
 
 Each recipe is a page in a *Recipes* database, and Notion's page history keeps every version as you tweak it. Ask your AI *"Add my latest cookie recipe"* and it files it for you; ask for a style, like cosy cottage, and Claude restyles it into a printable card, keeping every quantity, temperature and timing exactly as you wrote it. Options B and C wrap the same data in a recipe-card interface for browsing and printing.
+
+### Example: Closet Cat
+
+Each garment is a page in a *Wardrobe* database, with its photo, tags, price and wear count, so Notion's gallery view becomes a browsable wardrobe. The app resizes each photo before uploading, keeping it well under Notion's 5 MB free-plan limit per file. It also keeps a cached copy on your phone, because Notion's photo links expire after about an hour. Closet Cat needs the camera, so it uses option B, the app.
 
 > **Your workspace, your rules.** Your data sits in your own Notion, so you can browse, edit, export or delete it there at any time. I'm still experimenting with which interface works best, B or C, and both share the same template and prompts.
 {: .decision }
@@ -161,16 +164,16 @@ I match each task to the smallest model that can do it well.
 
 ### The app remembers, the AI reasons {#app-remembers}
 
-AI models don't remember anything between requests, whether they run on your phone or in the cloud. So the **app** always stores your data, and the **AI** does the reasoning. There are two ways to connect them, depending on how much reasoning a task needs. Closet Cat's outfit suggestions are a good example of both.
+AI models don't remember anything between requests, whether they run on your phone or in the cloud. So your data always lives in the **app or your own Notion**, and the **AI** does the reasoning. There are two ways to connect them, depending on how much reasoning a task needs. Closet Cat's outfit suggestions are a good example of both.
 
 #### Pattern 1: The app shortlists {#shortlist}
 
 Best for quick, simple requests, and for smaller on-device models.
 
-1. **The app searches** your wardrobe database for likely pieces, such as winter tops and bottoms you haven't worn this week.
+1. **The app searches** your *Wardrobe* database in Notion for likely pieces, such as winter tops and bottoms you haven't worn this week.
 2. **It sends a short text list** of those items to the AI, not your photos.
 3. **The AI picks** a combination and replies with the item IDs.
-4. **The app shows** you the matching photos from your phone.
+4. **The app shows** you the matching photos.
 
 Each request stays small, so it's cheaper, faster and shares less of your data.
 
@@ -184,9 +187,9 @@ Best for advanced reasoning. Instead of the app guessing what's relevant, Claude
 4. **Claude refines.** If something's missing, like shoes that match the jacket, it searches again.
 5. **Claude suggests** two or three outfits, explains why each works, and notes any gaps, without pushing you to buy.
 
-The app carries out each tool call on the phone, reading the database and the photo folder, and returns only what Claude asked for.
+Claude carries out these searches in your own Notion over MCP, reading only the garments and photos it asks for.
 
-> **Why offer both.** The shortlist keeps simple requests cheap and works with small on-device models. Tools let Claude reason about style, occasion, weather and your history together, and look closer only where it matters. Either way, your wardrobe stays on your phone, and only what's needed is shared.
+> **Why offer both.** The shortlist keeps simple requests cheap and works with small on-device models. Tools let Claude reason about style, occasion, weather and your history together, and look closer only where it matters. Either way, your wardrobe stays in your own Notion, and only what's needed is shared.
 {: .ai-decision }
 
 ### What the AI sees, and when {#what-leaves}
@@ -195,8 +198,8 @@ Apart from the on-device model, AI models run on their providers' servers. So wh
 
 | Where your data lives | What the AI sees | Where the answer goes |
 |---|---|---|
-| **On your phone** (Closet Cat) | Only what the request needs, such as a few garment descriptions or one photo | Back into the app's database on your phone |
-| **Your own Notion** (Ta-me-gotchi, Recipe Cabinet) | The Notion pages it reads to answer, such as this week's food log | Written back into your Notion |
+| **On your phone** | Only what the request needs, such as a few garment descriptions or one photo | Back into the app's database on your phone |
+| **Your own Notion** (Ta-me-gotchi, Recipe Cabinet, Closet Cat) | The Notion pages it reads to answer, such as this week's food log or a few garments | Written back into your Notion |
 | **Inside Claude** (artifacts) | The same as above, through your own Claude account | Your Notion, and your own Claude history |
 
 Every app follows the same habits:
@@ -240,7 +243,7 @@ How it would scale from here, without starting again:
 The same thinking would apply to the other apps. If Closet Cat or Ta-me-gotchi went public, I'd add:
 - optional accounts, with encrypted backup so data stays private even on a server
 - a shared AI service with a usage limit per person, and a way to pay for more
-- the same on-phone-first design, so nobody *has* to hand over their data
+- the same your-data-stays-with-you design, so nobody *has* to hand over their data
 
 > Decide how long you'd want locations kept. You could also add what you'd measure to know it's time for the next stage, e.g. number of active users or database load.
 {: .todo }
