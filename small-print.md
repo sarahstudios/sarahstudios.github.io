@@ -209,26 +209,27 @@ Storing data on your phone doesn't mean all AI happens there. Apart from the on-
 
 Bark is the app that has to share data between people, so it's already built the way I'd build a real product: Vercel, Supabase and a PWA. That foundation can keep growing without starting again:
 
+How Bark is built today:
+
 ```mermaid
 flowchart LR
-  P[Phones and browsers] --> V[Vercel CDN<br/>static React app]
-  P <--> RT[Supabase Realtime<br/>who's nearby, live]
-  P --> EF[Edge Functions<br/>invites, rate limits]
-  EF --> DB[(Postgres + PostGIS<br/>row-level security)]
-  RT --- DB
-  EF --> PUSH[Web push<br/>VAPID]
-  CRON[Scheduled job] -->|deletes old locations| DB
+  P[Phones and browsers<br/>installable PWA] --> V[Vercel CDN<br/>React + Vite app]
+  P --> SB[Supabase<br/>sign-in, database,<br/>row-level security]
+  P --> G[Google location APIs<br/>who's nearby]
+  P -. planned .-> EF[Supabase Edge Functions<br/>web push notifications]
 ```
 
-| | Now: friends | Growing: thousands | Big: hundreds of thousands |
+How it would scale from here, without starting again:
+
+| | Now: built | Growing: thousands | Big: hundreds of thousands |
 |---|---|---|---|
-| **Finding who's nearby** | Simple distance check | Geo index (PostGIS) on location | Group people into map areas, so each search only checks nearby areas |
-| **Live updates** | Realtime on one table | One channel per friend group | Approximate location only; more "I'm free" check-ins, fewer live updates |
-| **Notifications** | Sent one by one | Queued and batched | A separate notification service, with limits per person |
-| **Privacy** | Friends only (row-level security) | Locations deleted after a few hours | Approximate location by default; precise only when someone chooses to share it |
+| **Finding who's nearby** | Google location APIs | A geo index in the database, so nearby searches stay fast | Group people into map areas, so each search only checks nearby areas |
+| **Live updates** | Supabase | One live channel per friend group | Approximate location only; more "I'm free" check-ins, fewer live updates |
+| **Notifications** | Planned: web push through Supabase Edge Functions | Queued and batched | A separate notification service, with limits per person |
+| **Privacy** | Friends only, enforced by row-level security | Old locations deleted automatically after a few hours | Approximate location by default; precise only when someone chooses to share it |
 | **Cost** | Free tiers | Paid Supabase plan | Caching and read replicas; watch the cost per active user |
 
-> **Privacy is built in from the start.** Bark keeps the least location data, for the shortest time, visible only to the friends someone chose. A scheduled job deletes old locations automatically, so nothing sensitive builds up.
+> **Privacy is built in from the start.** Bark keeps the least location data, for the shortest time, visible only to the friends someone chose. As it grows, a scheduled job would delete old locations automatically, so nothing sensitive builds up.
 {: .decision }
 
 The same thinking would apply to the other apps. If Closet Cat or Ta-me-gotchi went public, I'd add:
@@ -236,5 +237,5 @@ The same thinking would apply to the other apps. If Closet Cat or Ta-me-gotchi w
 - a shared AI service with a usage limit per person, and a way to pay for more
 - the same on-phone-first design, so nobody *has* to hand over their data
 
-> Check the Bark section matches how it works today, and how long you'd want locations kept. You could also add what you'd measure to know it's time for the next stage, e.g. number of active users or database load.
+> Decide how long you'd want locations kept. You could also add what you'd measure to know it's time for the next stage, e.g. number of active users or database load.
 {: .todo }
