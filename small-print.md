@@ -83,7 +83,7 @@ One interface on any device, with nothing to install and nothing hosted by me. I
 
 ### Example: Ta-me-gotchi
 
-Meals and workouts are logged as rows in *Food log* and *Workouts* databases, and the AI writes the week's summary and plan to a *Weekly plan* database. With option A you'd say *"Log today's 5k and update my pet"*. With B or C you'd tap a button, and your pet's mood would update from the same Notion data.
+Meals and workouts are logged as rows in *Food log* and *Workouts* databases, and the AI writes the week's summary and plan to a *Weekly plan* database. With option A, you just tell your AI what you ate or did, such as *"I ran 5k this morning"*, and it replies and logs it for you. Options B and C add a Tamagotchi-style interface on top of the same Notion data: your pet reacts as you log, making tracking feel more like play than admin.
 
 > **Your workspace, your rules.** Your data sits in your own Notion, so you can browse, edit, export or delete it there at any time. I'm still experimenting with which interface works best, B or C, and both share the same template and prompts.
 {: .decision }
