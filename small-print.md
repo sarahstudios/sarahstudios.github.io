@@ -14,7 +14,7 @@ These are small apps I build for myself, and anyone curious is welcome to try th
 
 And one more: **simple, but designed to grow.** If an app ever needed to support lots of people, I know how I'd build it properly. That's [at the end of this page](#grow).
 
-## Jump to an app {#apps}
+## Structure of each app {#apps}
 
 | App | Where your data lives | How the AI runs |
 |---|---|---|
