@@ -21,12 +21,12 @@ And one more: **simple, but designed to grow.** If an app ever needed to support
 | [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, through [an app or a Claude artifact 🧪](#notion) |
 | [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging, on supported phones · Claude for [outfit suggestions](#app-remembers) |
 | [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI, on purpose |
-| [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Cloud, kept separate](#cloud-separate) | An LLM restyles recipes |
+| [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, restyles recipes into printable cards, through [an app or a Claude artifact 🧪](#notion) |
 | [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI |
 
 🧪 = experimental: options I'm exploring rather than shipping.
 
-The question I ask for each app is whether its data needs to be **shared** between people or devices. If it doesn't, it stays with you.
+The question I ask for each app is whether its data needs to be **shared** between people. If it doesn't, it stays with you: on your phone, or in your own Notion, which also syncs it across your devices.
 
 ## Data option 1: On your phone {#on-phone}
 
@@ -53,7 +53,7 @@ Your data sits in the app's private storage on your phone. Android keeps this fo
 
 ## Data option 2: Your own Notion 🧪 {#notion}
 
-**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi.
+**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi, Recipe Cabinet.
 
 Your data lives in **your own Notion workspace**, through a template I provide for each app. It's a place you already trust, already log into and can browse yourself, and I never see it. It's like bringing your own key, but for storage. There are three ways to connect it, each with a different level of polish.
 
@@ -85,16 +85,14 @@ One interface on any device, with nothing to install and nothing hosted by me. I
 
 Meals and workouts are logged as rows in *Food log* and *Workouts* databases, and the AI writes the week's summary and plan to a *Weekly plan* database. With option A, you just tell your AI what you ate or did, such as *"I ran 5k this morning"*, and it replies and logs it for you. Options B and C add a Tamagotchi-style interface on top of the same Notion data: your pet reacts as you log, making tracking feel more like play than admin.
 
+### Example: Recipe Cabinet
+
+Each recipe is a page in a *Recipes* database, and Notion's page history keeps every version as you tweak it. Ask your AI *"Add my latest cookie recipe"* and it files it for you; ask for a style, like cosy cottage, and Claude restyles it into a printable card, keeping every quantity, temperature and timing exactly as you wrote it. Options B and C wrap the same data in a recipe-card interface for browsing and printing.
+
 > **Your workspace, your rules.** Your data sits in your own Notion, so you can browse, edit, export or delete it there at any time. I'm still experimenting with which interface works best, B or C, and both share the same template and prompts.
 {: .decision }
 
-## Data option 3: Cloud, kept separate {#cloud-separate}
-
-**Best for:** apps you use across devices. **Used by:** Recipe Cabinet.
-
-Recipe Cabinet works across devices, so recipes need to sync through a cloud database. Each account only ever sees its own recipes.
-
-## Data option 4: Cloud, shared {#cloud-shared}
+## Data option 3: Cloud, shared {#cloud-shared}
 
 **Best for:** apps where sharing between people is the point. **Used by:** Bark.
 
