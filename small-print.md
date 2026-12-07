@@ -18,7 +18,7 @@ And one more: **simple, but designed to grow.** If an app ever needed to support
 
 | App | Where your data lives | How the AI runs |
 |---|---|---|
-| [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [On your phone](#on-phone) · [your own Notion 🧪](#notion) | [Bring your own key](#byok) · [inside Claude 🧪](#inside-claude) |
+| [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, through [an app or a Claude artifact 🧪](#notion) |
 | [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [On your phone](#on-phone) | [On-device model](#on-device) for tagging, on supported phones · Claude for [outfit suggestions](#app-remembers) |
 | [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI, on purpose |
 | [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Cloud, kept separate](#cloud-separate) | An LLM restyles recipes |
@@ -30,7 +30,7 @@ The question I ask for each app is whether its data needs to be **shared** betwe
 
 ## Data option 1: On your phone {#on-phone}
 
-**Best for:** personal apps with nothing to share. **Used by:** Ta-me-gotchi, Closet Cat, Scroll Bureau.
+**Best for:** personal apps with nothing to share. **Used by:** Closet Cat, Scroll Bureau.
 
 Your data sits in the app's private storage on your phone. Android keeps this folder private to the app, so other apps can't read it, and it's removed if you uninstall.
 
@@ -48,13 +48,12 @@ Your data sits in the app's private storage on your phone. Android keeps this fo
 
 | App | What it stores | Why on the phone |
 |---|---|---|
-| Ta-me-gotchi | Food, exercise, health and cycle data | Health data is personal, and the app doesn't need to share it |
 | Closet Cat | Clothes, photos, spend and wear history | A personal wardrobe has nothing to share, and the photos stay private |
 | Scroll Bureau | Screen time and your hourly value | Usage data is personal, and the maths is simple enough to run on the phone |
 
 ## Data option 2: Your own Notion 🧪 {#notion}
 
-**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Exploring for:** Ta-me-gotchi.
+**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi.
 
 Your data lives in **your own Notion workspace**, through a template I provide for each app. It's a place you already trust, already log into and can browse yourself, and I never see it. It's like bringing your own key, but for storage. There are three ways to connect it, each with a different level of polish.
 
@@ -68,9 +67,9 @@ Nothing to install, and everything stays in your Notion and your own AI history.
 
 ### B. The app as a friendly interface
 
-A designed app on top of the same template. It calls the Notion API with your Notion login, and the AI with your own key. It works phone first: the app keeps its own copy, works offline, and syncs to Notion in the background.
+A designed app on top of the same template. You sign in to Notion once in the app, and add your own Claude key. The app then sends requests to Claude with Notion's MCP server attached, so Claude reads and writes your Notion over MCP, just as it does in chat.
 
-This is the most polished experience, built for daily use. A native phone app talks to Notion directly. A web version would need a small relay, because Notion's API isn't built to be called from a browser.
+This is the most polished experience, built for daily use, with room for things a web page can't do, like a home-screen pet and reminders.
 
 ### C. A Claude artifact you own 🧪 {#notion-artifact}
 
@@ -86,7 +85,7 @@ One interface on any device, with nothing to install and nothing hosted by me. I
 
 Meals and workouts are logged as rows in *Food log* and *Workouts* databases, and the AI writes the week's summary and plan to a *Weekly plan* database. With option A you'd say *"Log today's 5k and update my pet"*. With B or C you'd tap a button, and your pet's mood would update from the same Notion data.
 
-> **Always optional.** Data stays on your phone unless you choose to connect Notion.
+> **Your workspace, your rules.** Your data sits in your own Notion, so you can browse, edit, export or delete it there at any time. I'm still experimenting with which interface works best, B or C, and both share the same template and prompts.
 {: .decision }
 
 ## Data option 3: Cloud, kept separate {#cloud-separate}
@@ -141,7 +140,6 @@ I match each task to the smallest model that can do it well.
 |---|---|---|
 | Closet Cat: tag a new garment's type, colour and season | ✓ (on supported phones) | Fallback on other phones |
 | Closet Cat: *"What should I wear to a garden wedding?"* | | ✓ |
-| Ta-me-gotchi: sort a meal into breakfast, lunch or snack | ✓ | |
 | Ta-me-gotchi: plan the week around my goals, social plans and cycle | | ✓ |
 
 ### Bring your own key {#byok}
