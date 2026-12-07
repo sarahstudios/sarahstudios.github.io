@@ -3,11 +3,11 @@ title: "Ta-me-gotchi"
 tagline: "A health and fitness tracker for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
 order: 4
 status: "Personal build · not on a store"
-platform: "Android"
+platform: "Notion + Claude · app or Claude artifact"
 revised: 2026-11-30
-stack: ["TODO", "LLM API"]
+stack: ["Notion", "Claude", "MCP", "TODO: app framework"]
 ai_used: true
-ai_summary: "An LLM looks up nutrition info and builds personalised health plans"
+ai_summary: "Claude, connected to your own Notion via MCP, logs food and exercise and builds personalised plans"
 thumbnail: /assets/media/pet-tracker/thumb.svg
 demo:
   video: /assets/media/pet-tracker/demo.mp4
@@ -76,8 +76,37 @@ How juggling lots of health apps changes with one holistic app, and who does eac
 | R-02 | AI that can answer all my fitness and exercise related questions, and logs my exercises if I tell it what exercise I did | Functional | MUST |
 | R-03 | AI can update my food and fitness according to my social plans and hormones, and adjust as needed based on what has been logged so far during the day and week | Non-functional | MUST |
 | R-04 | AI must provide safe and useful advice. It must not provide medical advice | | MUST |
+| R-05 | My health data lives in my own Notion, never on someone else's server | Non-functional | MUST |
 
 ## 4. Architecture
+
+Ta-me-gotchi has no database of its own. Your logs and plans live in **your own Notion**, and **Claude** reads and writes them over MCP. I'm still experimenting with the interface on top. This follows the "your own Notion" pattern in [the small print]({{ '/small-print/' | relative_url }}#notion).
+
+```mermaid
+flowchart LR
+  You[You] --> UI{Interface}
+  UI -->|A. chat| Claude
+  UI -->|B. Ta-me-gotchi app| Claude
+  UI -->|C. Claude artifact| Claude
+  Claude[Claude<br/>your plan or your key] <-->|MCP| Notion[(Your Notion<br/>Food log · Workouts · Weekly plan)]
+```
+
+| Layer | Choice | Why |
+|---|---|---|
+| Data | A Notion template with *Food log*, *Workouts* and *Weekly plan* databases, duplicated into your own workspace | Health data stays in an account you own. You can browse, edit or delete it, and it syncs across your devices |
+| AI | Claude, connected to Notion through MCP | Claude logs, looks things up and plans directly in your Notion, with no server of mine in between |
+| Interface | **A.** Chat with your own AI · **B.** a Ta-me-gotchi app · **C.** a Claude artifact 🧪 | A is simplest. B and C add the Tamagotchi-style pet, which reacts as you log |
+| Hosting | None | Nothing for me to run, and no health data ever reaches me |
+
+**The interface options**
+
+- **A. Chat:** you tell your AI what you ate or did, such as *"I ran 5k this morning"*, and it replies and logs it in your Notion.
+- **B. App:** you sign in to Notion once and add your own Claude key. The app sends requests to Claude with Notion's MCP server attached, so the pet, reminders and home-screen widget sit on top of the same data.
+- **C. Claude artifact 🧪:** the same interface runs inside Claude on the web or the Claude phone app, using your Notion connector and your Claude plan. Artifacts that use connected apps can't be shared on a public link, so I'd publish the code on GitHub for you to publish as your own copy. If Notion isn't connected yet, it walks you through it, then asks permission before reading or writing.
+
+> Decide which interface to build first. One option is prototyping as an artifact (C), then building the app (B) once the design settles. Both share the same template and prompts.
+{: .todo }
+
 ## 5. Solution design
 ## 6. AI integration
 
@@ -91,35 +120,3 @@ Section 2 shows where AI is and isn't used, step by step. This section covers ho
 
 > **Where I deliberately didn't use AI.** *TODO: e.g. the pet's health score is a fixed formula, so it's predictable and testable.*
 {: .not-ai }
-
-## 7. Ideas to revisit
-
-### Sync to my own Notion
-
-*Not built yet, an idea to explore.*
-
-Let people keep their food, exercise and plans in **their own Notion workspace**, so they can see and edit them outside the app, without their health data ever sitting on my server.
-
-- **Connecting:** start with "paste a Notion token" in settings, as it's simplest. Later, a "Connect Notion" button using Notion's OAuth. That needs a tiny server step to swap a one-off code for a token, but it would store no health data.
-- **Template:** a Notion template with *Food log*, *Workouts* and *Weekly plan* databases that users duplicate on setup.
-- **Sync:** phone first, with background sync to Notion. Batch the changes, because Notion's API allows about three requests per second per connection.
-- **Privacy:** off by default. Health data stays on the phone unless someone chooses to connect Notion.
-
-> Decide whether this should become a requirement (e.g. R-05 "Optionally sync my logs to my own Notion", priority Could) and a step in "Today vs. with Ta-me-gotchi".
-{: .todo }
-
-### A Ta-me-gotchi that runs inside Claude
-
-*Not built yet, an idea to explore.*
-
-Build a companion version of Ta-me-gotchi as a **Claude artifact**: the pet, food and exercise logging, and the weekly plan, all running inside Claude.
-
-- **Their own copy:** artifacts that use connected apps can't be shared on a public link, so I'd publish the code on GitHub and people would ask their own Claude to publish it as their own artifact. If Notion isn't connected yet, the artifact walks them through it, then asks permission before reading or writing.
-- **Their own Claude:** AI use counts against their plan, not mine. No API keys, no cost to me.
-- **Their own Notion:** they connect their own Notion through Claude's Notion connector, so logs and plans are saved in their workspace. This pairs with the Notion sync idea above.
-- **Hosting:** I host nothing and store nothing. Health data stays in each person's own Claude and Notion accounts.
-- **Limits:** it's a web version inside Claude, not the Android app, so there's no camera, sensors or home-screen pet. People need a Claude account, and a paid plan to save entries and use connected tools.
-
-> Decide whether to build this as a companion to the Android app, or as a lighter version for people who already use Claude.
-{: .todo }
-

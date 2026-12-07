@@ -3,11 +3,11 @@ title: "Recipe Cabinet"
 tagline: "Stores my recipes and uses an LLM to restyle them into printable, giftable cards."
 order: 5
 status: "Personal build · not on a store"
-platform: "Web · works across devices"
+platform: "Notion + Claude · app or Claude artifact"
 revised: 2026-11-30
-stack: ["TODO", "LLM API"]
+stack: ["Notion", "Claude", "MCP", "TODO: app framework"]
 ai_used: true
-ai_summary: "An LLM restyles saved recipes into printable, giftable cards"
+ai_summary: "Claude restyles recipes kept in your own Notion into printable, giftable cards"
 thumbnail: /assets/media/recipe-cabinet/thumb.svg
 demo:
   gif: /assets/media/recipe-cabinet/demo.gif
@@ -71,6 +71,33 @@ How storing and sharing my recipes changes with the app, and who does each step:
 | R-06 | Print my recipes for my own physical folder | Functional | *TODO* |
 
 ## 4. Architecture
+
+Recipe Cabinet has no database of its own. Your recipes live in **your own Notion**, and **Claude** reads and writes them over MCP. It follows the same "your own Notion" pattern as Ta-me-gotchi, described in [the small print]({{ '/small-print/' | relative_url }}#notion).
+
+```mermaid
+flowchart LR
+  You[You] --> UI{Interface}
+  UI -->|A. chat| Claude
+  UI -->|B. Recipe Cabinet app| Claude
+  UI -->|C. Claude artifact| Claude
+  Claude[Claude<br/>your plan or your key] <-->|MCP| Notion[(Your Notion<br/>Recipes database)]
+  Claude --> Card[Printable recipe card]
+```
+
+| Layer | Choice | Why |
+|---|---|---|
+| Data | A *Recipes* database in your own Notion, one page per recipe | Recipes sync across your devices, and you can edit them anywhere (R-01) |
+| Versions | Notion's page history | Every tweak is kept without me building version control (R-05) |
+| AI | Claude, connected to Notion through MCP | Claude files new recipes and restyles them, with no server of mine in between (R-02) |
+| Interface | **A.** Chat with your own AI · **B.** a Recipe Cabinet app · **C.** a Claude artifact 🧪 | A is simplest. B and C add a recipe-card view for browsing, styling and printing (R-06) |
+| Hosting | None | Nothing for me to run |
+
+> **Protecting the recipe (R-03).** Quantities, temperatures and timings are kept as structured fields on each Notion page, separate from the method text. Claude restyles only the wording, and the interface fills the numbers back in from Notion, so a restyle can never change them.
+{: .decision }
+
+> Check this matches how you'd store recipes, and decide which interface to build first.
+{: .todo }
+
 ## 5. Solution design
 ## 6. AI integration
 
