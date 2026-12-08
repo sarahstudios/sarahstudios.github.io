@@ -85,20 +85,16 @@ How the moments behind my doomscrolling change with the app, and who does each s
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | Enter my pay as an annual salary or an hourly rate, with weeks worked per year optional, and choose my currency | Functional | *TODO* |
-| R-02 | See what today's scrolling in my tracked apps has cost me in money | Functional | *TODO* |
+| R-01 | Enter my pay as an annual salary or an hourly rate, with weeks worked per year optional, and choose my currency | Functional | Must |
+| R-02 | See what today's scrolling in my tracked apps has cost me in money | Functional | Must |
 | R-03 | Choose which apps to track, from a picker showing real app names and icons | Functional | *TODO* |
-| R-04 | Set a daily scroll allowance in minutes | Functional | *TODO* |
-| R-05 | A home-screen widget showing today's cost | Functional | *TODO* |
-| R-06 | See a weekly total of the time I've spent in my tracked apps | Functional | *TODO* |
-| R-07 | A sample-data mode to try the app before granting any access | Functional | *TODO* |
-| R-08 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | *TODO* |
-| R-09 | Keep no history of its own: read up to a week of screen time from Android's records, use it, then discard it | Non-functional | *TODO* |
-| R-10 | No network access at all: the app doesn't declare the internet permission | Non-functional | *TODO* |
-| R-11 | Settings survive a new phone, through Android's own backup to my Google account | Non-functional | *TODO* |
-| R-12 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
-| R-13 | Block or lock apps | Functional | Won't |
-| R-14 | Accounts, analytics, ads or tracking | Non-functional | Won't |
+| R-04 | Set a daily scroll allowance in minutes | Functional | Should |
+| R-05 | A home-screen widget showing today's cost | Functional | Should |
+| R-06 | See a weekly total of the time I've spent in my tracked apps | Functional | Could |
+| R-07 | A sample-data mode to try the app before granting any access | Functional | Must |
+| R-08 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | Must |
+| R-09 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
+| R-10 | Accounts, analytics, ads or tracking | Non-functional | Won't |
 
 ## 4. Architecture
 
