@@ -21,12 +21,6 @@ journey:
         - { by: me, step: "I enter my pay, as an annual salary or an hourly rate, and my currency.", req: R-01 }
         - { by: me, step: "I pick which apps to track and set a daily scroll allowance.", req: R-03 }
         - { by: me, step: "I grant Usage Access myself in Android Settings. The app can't grant it to itself.", req: R-07 }
-    - moment: "Trying it first"
-      group: "Getting started"
-      today: "Apps that want access to my usage make me nervous about saying yes."
-      steps:
-        - { by: app, step: "Sample-data mode shows how it works with made-up numbers, before I grant any access.", req: R-06 }
-        - { by: me, step: "I decide whether to switch to my real data." }
     - moment: "Glancing at my phone"
       group: "Every day"
       today: "I pick up my phone without thinking, and an hour disappears."
