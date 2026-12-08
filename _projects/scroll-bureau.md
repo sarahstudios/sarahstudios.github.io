@@ -20,7 +20,7 @@ journey:
       steps:
         - { by: me, step: "I enter my pay, as an annual salary or an hourly rate, and my currency.", req: R-01 }
         - { by: me, step: "I pick which apps to track and set a daily scroll allowance.", req: R-03 }
-        - { by: me, step: "I grant Usage Access myself in Android Settings. The app can't grant it to itself.", req: R-07 }
+        - { by: me, step: "I grant Usage Access myself in Android Settings. The app can't grant it to itself.", req: R-08 }
     - moment: "Glancing at my phone"
       group: "Every day"
       today: "I pick up my phone without thinking, and an hour disappears."
@@ -39,6 +39,12 @@ journey:
       steps:
         - { by: app, step: "There's no lock to get round, just a running cost measured against my daily allowance.", req: R-04 }
         - { by: me, step: "I decide to stop, because money feels real in a way minutes don't." }
+    - moment: "Looking back on my week"
+      group: "Each week"
+      today: "Days blur together, and I don't notice how much the scrolling adds up."
+      steps:
+        - { by: app, step: "The app shows a weekly total of the time I've spent in my tracked apps.", req: R-06 }
+        - { by: me, step: "I see how my week added up, and decide whether to change anything." }
   keep_human:
     - what: "The decision to stop"
       why: "Understanding how much time I've spent, in terms of money, is what makes me pause to think whether to continue. The choice is always mine."
@@ -84,14 +90,15 @@ How the moments behind my doomscrolling change with the app, and who does each s
 | R-03 | Choose which apps to track, from a picker showing real app names and icons | Functional | *TODO* |
 | R-04 | Set a daily scroll allowance in minutes | Functional | *TODO* |
 | R-05 | A home-screen widget showing today's cost | Functional | *TODO* |
-| R-06 | A sample-data mode to try the app before granting any access | Functional | *TODO* |
-| R-07 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | *TODO* |
-| R-08 | Keep no history of its own: read up to a week of screen time from Android's records, use it, then discard it | Non-functional | *TODO* |
-| R-09 | No network access at all: the app doesn't declare the internet permission | Non-functional | *TODO* |
-| R-10 | Settings survive a new phone, through Android's own backup to my Google account | Non-functional | *TODO* |
-| R-11 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
-| R-12 | Block or lock apps | Functional | Won't |
-| R-13 | Accounts, analytics, ads or tracking | Non-functional | Won't |
+| R-06 | See a weekly total of the time I've spent in my tracked apps | Functional | *TODO* |
+| R-07 | A sample-data mode to try the app before granting any access | Functional | *TODO* |
+| R-08 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | *TODO* |
+| R-09 | Keep no history of its own: read up to a week of screen time from Android's records, use it, then discard it | Non-functional | *TODO* |
+| R-10 | No network access at all: the app doesn't declare the internet permission | Non-functional | *TODO* |
+| R-11 | Settings survive a new phone, through Android's own backup to my Google account | Non-functional | *TODO* |
+| R-12 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
+| R-13 | Block or lock apps | Functional | Won't |
+| R-14 | Accounts, analytics, ads or tracking | Non-functional | Won't |
 
 ## 4. Architecture
 
