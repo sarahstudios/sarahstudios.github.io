@@ -24,6 +24,7 @@
     {% if d.apk and d.apk != "" %}<a class="btn btn-ghost" href="{{ d.apk }}">Download APK</a>{% endif %}
     {% if d.repo and d.repo != "" %}<a class="btn btn-ghost" href="{{ d.repo }}">Source code ↗</a>{% endif %}
   </div>
+  {% if d.apk and d.apk != "" and d.apk_note %}<p class="cs-apk-note">{{ d.apk_note }}</p>{% endif %}
   {% endif %}
 
   <nav class="cs-toc" aria-label="Contents"><p class="cs-label">Contents</p><ol></ol></nav>

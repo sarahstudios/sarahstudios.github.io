@@ -432,3 +432,4 @@ html { scroll-behavior: smooth; }
 .page-doc .paper-body td a { white-space: nowrap; }
 blockquote.decision { border-left-color: #6b665e; background: #f1eee8; }
 blockquote.decision::before { content: "◆ Design decision"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5a564f; margin-bottom: 4px; }
+.cs-apk-note { font-size: .78rem; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }

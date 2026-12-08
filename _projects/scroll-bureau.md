@@ -5,13 +5,14 @@ order: 2
 status: "In closed testing on Google Play"
 platform: "Android"
 revised: 2026-12-08
-stack: ["Android", "Usage Access (UsageStatsManager)", "Home-screen widget", "TODO: framework"]
+stack: ["Kotlin", "Jetpack Compose", "Glance widget", "WorkManager", "DataStore", "Usage Access (UsageStatsManager)"]
 ai_used: false
 thumbnail: /assets/media/scroll-bureau/thumb.svg
 demo:
   video: /assets/media/scroll-bureau/demo.mp4
-  apk: ""
-  apk_note: ""
+  apk: "https://github.com/sarahstudios/sarahstudios.github.io/releases/download/scroll-bureau-v1.0/scroll-bureau-1.0.apk"
+  apk_sha256: "c9cbe1b0c42f892b428852de1e9747254a5ae2febaf5e5b845f5e92be6b85002"
+  apk_note: "Version 1.0 for Android 8.0 and later, signed by Google Play. Allow installs from your browser when your phone asks."
 journey:
   moments:
     - moment: "Setting up"
