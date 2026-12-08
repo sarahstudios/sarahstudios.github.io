@@ -41,9 +41,9 @@ journey:
         - { by: me, step: "I decide to stop, because money feels real in a way minutes don't." }
   keep_human:
     - what: "The decision to stop"
-      why: "That's the whole point. The app shows the cost; it never blocks me or decides for me."
+      why: "Understanding how much time I've spent, in terms of money, is what makes me pause to think whether to continue. The choice is always mine."
     - what: "My usage history"
-      why: "The app reads today's screen time, uses it, and throws it away. It never builds a record of my habits."
+      why: "The app reads up to a week of screen time from Android's own records, but never saves a copy of its own. Close the app and nothing about my habits has been written down."
 ---
 
 * TOC
@@ -86,7 +86,7 @@ How the moments behind my doomscrolling change with the app, and who does each s
 | R-05 | A home-screen widget showing today's cost | Functional | *TODO* |
 | R-06 | A sample-data mode to try the app before granting any access | Functional | *TODO* |
 | R-07 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | *TODO* |
-| R-08 | Keep no history: read screen time, use it, then discard it | Non-functional | *TODO* |
+| R-08 | Keep no history of its own: read up to a week of screen time from Android's records, use it, then discard it | Non-functional | *TODO* |
 | R-09 | No network access at all: the app doesn't declare the internet permission | Non-functional | *TODO* |
 | R-10 | Settings survive a new phone, through Android's own backup to my Google account | Non-functional | *TODO* |
 | R-11 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
@@ -112,7 +112,7 @@ flowchart LR
 | **Installed apps list** | Showing real app names and icons in the app picker | The list is never stored or sent anywhere. |
 | **Internet** | Not declared | Without it, the app is technically unable to connect to anything. |
 
-> **Privacy you can check, not just a promise.** Because the app doesn't declare the internet permission, it can't send data anywhere, and anyone can confirm that from its permission list on their own phone. Screen time is read when the app or widget refreshes, used for the number on screen, then discarded, so no history ever builds up.
+> **Privacy you can check, not just a promise.** Because the app doesn't declare the internet permission, it can't send data anywhere, and anyone can confirm that from its permission list on their own phone. Screen time, up to the last week, is read from Android's own records when the app or widget refreshes, used for the numbers on screen, then discarded, so the app never builds up a history of its own.
 {: .decision }
 
 ## 5. Solution design
@@ -124,7 +124,7 @@ The design choices that shaped it:
 - **An allowance, not a limit.** A daily allowance gives a sense of "enough", without locking me out. *TODO: what happens when I go over it, e.g. the number changes colour?*
 - **The widget does the nudging.** Seeing the cost on my home screen, before I even open Instagram, is where the money framing works best.
 - **Sample-data mode.** People can see how it works with made-up numbers before deciding to grant Usage Access. It also helps Google Play reviewers check the app.
-- **No history, by design.** The app only needs today's number, so it keeps nothing else. Less data means less to protect.
+- **No history of its own, by design.** Android already keeps recent screen time, so the app reads up to a week of it when needed instead of storing its own copy. Less data means less to protect.
 
 **Getting it onto Google Play** was part of the job too: writing the store listing's short and full descriptions, and hosting the privacy policy on GitHub Pages, because Play needs it served directly with no redirects.
 
