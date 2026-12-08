@@ -85,14 +85,14 @@ How the moments behind my doomscrolling change with the app, and who does each s
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | Enter my pay as an annual salary or an hourly rate, with weeks worked per year optional, and choose my currency | Functional | Must |
-| R-02 | See what today's scrolling in my tracked apps has cost me in money | Functional | Must |
-| R-03 | Choose which apps to track, from a picker showing real app names and icons | Functional | *TODO* |
-| R-04 | Set a daily scroll allowance in minutes | Functional | Should |
-| R-05 | A home-screen widget showing today's cost | Functional | Should |
-| R-06 | See a weekly total of the time I've spent in my tracked apps | Functional | Could |
-| R-07 | A sample-data mode to try the app before granting any access | Functional | Must |
-| R-08 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | Must |
+| R-01 | User can enter their pay as an annual salary or an hourly rate, with weeks worked per year optional, and choose their currency | Functional | Must |
+| R-02 | User can see what today's scrolling in their tracked apps has cost them in money | Functional | Must |
+| R-03 | User can choose which apps to track, from a picker showing real app names and icons | Functional | *TODO* |
+| R-04 | User can set a daily scroll allowance in minutes | Functional | Should |
+| R-05 | User can see today's cost on a home-screen widget | Functional | Should |
+| R-06 | User can see a weekly total of the time they've spent in their tracked apps | Functional | Could |
+| R-07 | User can try the app in a sample-data mode before granting any access | Functional | Must |
+| R-08 | Screen time is read only through Android's Usage Access, which the user grants themselves and can revoke | Non-functional | Must |
 | R-09 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
 | R-10 | Accounts, analytics, ads or tracking | Non-functional | Won't |
 
