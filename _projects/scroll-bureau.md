@@ -120,7 +120,10 @@ flowchart LR
 The design choices that shaped it:
 
 - **A nudge, not a wall.** Every block I'd tried had a workaround, so Scroll Bureau doesn't block anything. It shows the cost and leaves the choice to me (see *Design thinking* above).
-- **Money, not minutes.** Pay goes in as an annual salary or an hourly rate, so the cost reflects what my own time is worth. *TODO: how a salary becomes an hourly figure, e.g. salary ÷ (weeks worked × hours per week).*
+- **Money, not minutes.** Pay goes in as an annual salary or an hourly rate, so the cost reflects what the user's own time is worth. Everything is worked out per minute of scrolling:
+  - **Hourly rate entered:** cost per minute = hourly rate ÷ 60
+  - **Annual salary entered:** hourly rate = salary ÷ (40 hours × weeks worked per year), then ÷ 60 for the cost per minute. It assumes a 40-hour week.
+  - For example, £50,000 a year over 52 weeks is about £24 an hour, or **40p a minute**, so an hour on Instagram "costs" about £24.
 - **An allowance, not a limit.** A daily allowance gives a sense of "enough", without locking me out. *TODO: what happens when I go over it, e.g. the number changes colour?*
 - **The widget does the nudging.** Seeing the cost on my home screen, before I even open Instagram, is where the money framing works best.
 - **Sample-data mode.** People can see how it works with made-up numbers before deciding to grant Usage Access. It also helps Google Play reviewers check the app.
