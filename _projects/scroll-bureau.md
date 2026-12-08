@@ -87,7 +87,7 @@ How the moments behind my doomscrolling change with the app, and who does each s
 |---|---|---|---|
 | R-01 | User can enter their pay as an annual salary or an hourly rate, with weeks worked per year optional, and choose their currency | Functional | Must |
 | R-02 | User can see what today's scrolling in their tracked apps has cost them in money | Functional | Must |
-| R-03 | User can choose which apps to track, from a picker showing real app names and icons | Functional | *TODO* |
+| R-03 | User can choose which apps to track, from a picker showing real app names and icons | Functional | Must |
 | R-04 | User can set a daily scroll allowance in minutes | Functional | Should |
 | R-05 | User can see today's cost on a home-screen widget | Functional | Should |
 | R-06 | User can see a weekly total of the time they've spent in their tracked apps | Functional | Could |
