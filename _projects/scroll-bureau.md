@@ -113,10 +113,7 @@ flowchart LR
 |---|---|---|
 | **Usage Access** (`PACKAGE_USAGE_STATS`) | Reading how long the user has spent in the apps they track | A special permission users grant themselves in Android Settings and can revoke at any time. The app can't grant it to itself. |
 | **Installed apps list** | Showing real app names and icons in the app picker | The list is never stored or sent anywhere. |
-| **Internet** | Not declared | Without it, the app is technically unable to connect to anything. |
 
-> **Privacy you can check, not just a promise.** Because the app doesn't declare the internet permission, it can't send data anywhere, and anyone can confirm that from its permission list on their own phone. Screen time, up to the last week, is read from Android's own records when the app or widget refreshes, used for the numbers on screen, then discarded, so the app never builds up a history of its own.
-{: .decision }
 
 ## 5. Solution design
 
