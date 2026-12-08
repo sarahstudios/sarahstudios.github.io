@@ -20,7 +20,7 @@ journey:
       steps:
         - { by: me, step: "I enter my pay, as an annual salary or an hourly rate, and my currency.", req: R-01 }
         - { by: me, step: "I pick which apps to track and set a daily scroll allowance.", req: R-03 }
-        - { by: me, step: "I grant Usage Access myself in Android Settings. The app can't grant it to itself.", req: R-08 }
+        - { by: me, step: "I grant Usage Access myself in Android Settings. The app can't grant it to itself.", req: R-07 }
     - moment: "Glancing at my phone"
       group: "Every day"
       today: "I pick up my phone without thinking, and an hour disappears."
@@ -91,10 +91,9 @@ How the moments behind my doomscrolling change with the app, and who does each s
 | R-04 | User can set a daily scroll allowance in minutes | Functional | Should |
 | R-05 | User can see today's cost on a home-screen widget | Functional | Should |
 | R-06 | User can see a weekly total of the time they've spent in their tracked apps | Functional | Could |
-| R-07 | User can try the app in a sample-data mode before granting any access | Functional | Must |
-| R-08 | Screen time is read only through Android's Usage Access, which the user grants themselves and can revoke | Non-functional | Must |
-| R-09 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
-| R-10 | Accounts, analytics, ads or tracking | Non-functional | Won't |
+| R-07 | Screen time is read only through Android's Usage Access, which the user grants themselves and can revoke | Non-functional | Must |
+| R-08 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
+| R-09 | Accounts, analytics, ads or tracking | Non-functional | Won't |
 
 ## 4. Architecture
 
@@ -126,7 +125,6 @@ The design choices that shaped it:
   - For example, £50,000 a year over 52 weeks is about £24 an hour, or **40p a minute**, so an hour on Instagram "costs" about £24.
 - **An allowance, not a limit.** A daily allowance gives a sense of "enough", without locking anyone out. If the user goes over it, the daily scroll allowance bar turns red, and the app shows how much time and money they've gone over by.
 - **The widget does the nudging.** Seeing the cost on my home screen, before I even open Instagram, is where the money framing works best.
-- **Sample-data mode.** People can see how it works with made-up numbers before deciding to grant Usage Access. It also helps Google Play reviewers check the app.
 - **No history of its own, by design.** Android already keeps recent screen time, so the app reads up to a week of it when needed instead of storing its own copy. Less data means less to protect.
 
 **Getting it onto Google Play** was part of the job too: writing the store listing's short and full descriptions, and hosting the privacy policy on GitHub Pages, because Play needs it served directly with no redirects.
