@@ -5,7 +5,7 @@ order: 2
 status: "Preparing for Google Play"
 platform: "Android"
 revised: 2026-12-08
-stack: ["Android", "Usage Access (UsageStatsManager)", "Home-screen widget", "No internet permission", "TODO: framework"]
+stack: ["Android", "Usage Access (UsageStatsManager)", "Home-screen widget", "TODO: framework"]
 ai_used: false
 thumbnail: /assets/media/scroll-bureau/thumb.svg
 demo:
