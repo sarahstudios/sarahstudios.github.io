@@ -37,7 +37,7 @@ journey:
       group: "Every day"
       today: "A timer or lock kicks in, and I extend it or find a way round it."
       steps:
-        - { by: app, step: "There's no lock to get round, just a running cost measured against my daily allowance.", req: R-04 }
+        - { by: app, step: "There's no lock to get round. If I go over my daily allowance, the bar turns red and shows how much time and money I've gone over by.", req: R-04 }
         - { by: me, step: "I decide to stop, because money feels real in a way minutes don't." }
     - moment: "Looking back on my week"
       group: "Each week"
@@ -124,16 +124,9 @@ The design choices that shaped it:
   - **Hourly rate entered:** cost per minute = hourly rate ÷ 60
   - **Annual salary entered:** hourly rate = salary ÷ (40 hours × weeks worked per year), then ÷ 60 for the cost per minute. It assumes a 40-hour week, and 52 weeks if the user doesn't say.
   - For example, £50,000 a year over 52 weeks is about £24 an hour, or **40p a minute**, so an hour on Instagram "costs" about £24.
-- **An allowance, not a limit.** A daily allowance gives a sense of "enough", without locking me out. *TODO: what happens when I go over it, e.g. the number changes colour?*
+- **An allowance, not a limit.** A daily allowance gives a sense of "enough", without locking anyone out. If the user goes over it, the daily scroll allowance bar turns red, and the app shows how much time and money they've gone over by.
 - **The widget does the nudging.** Seeing the cost on my home screen, before I even open Instagram, is where the money framing works best.
 - **Sample-data mode.** People can see how it works with made-up numbers before deciding to grant Usage Access. It also helps Google Play reviewers check the app.
 - **No history of its own, by design.** Android already keeps recent screen time, so the app reads up to a week of it when needed instead of storing its own copy. Less data means less to protect.
 
 **Getting it onto Google Play** was part of the job too: writing the store listing's short and full descriptions, and hosting the privacy policy on GitHub Pages, because Play needs it served directly with no redirects.
-
-## 6. AI integration
-
-Section 2 shows every step is either plain app logic or me.
-
-> **No AI in this app, on purpose.** The core is simple maths: time in my tracked apps multiplied by what my time is worth. Plain code does that instantly, the same way every time, offline and for free. A model would add cost and need my usage data to leave the phone, which the app is deliberately built never to do.
-{: .not-ai }
