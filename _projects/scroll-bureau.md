@@ -2,7 +2,7 @@
 title: "Scroll Bureau"
 tagline: "Turns time spent scrolling into its money equivalent, so you think twice before the next hour disappears."
 order: 2
-status: "Preparing for Google Play"
+status: "In closed testing on Google Play"
 platform: "Android"
 revised: 2026-12-08
 stack: ["Android", "Usage Access (UsageStatsManager)", "Home-screen widget", "TODO: framework"]
