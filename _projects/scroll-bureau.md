@@ -106,12 +106,12 @@ flowchart LR
   SET[(Settings<br/>private app storage)] -->|pay, currency,<br/>allowance, tracked apps| CALC
   CALC --> UI[App screen]
   CALC --> W[Home-screen widget]
-  SET -.->|Android's own backup| G[My Google account]
+  SET -.->|Android's own backup| G[The user's Google account]
 ```
 
 | Permission | What it's for | Notes |
 |---|---|---|
-| **Usage Access** (`PACKAGE_USAGE_STATS`) | Reading how long I've spent in the apps I track | A special permission I grant myself in Android Settings and can revoke at any time. The app can't grant it to itself. |
+| **Usage Access** (`PACKAGE_USAGE_STATS`) | Reading how long the user has spent in the apps they track | A special permission users grant themselves in Android Settings and can revoke at any time. The app can't grant it to itself. |
 | **Installed apps list** | Showing real app names and icons in the app picker | The list is never stored or sent anywhere. |
 | **Internet** | Not declared | Without it, the app is technically unable to connect to anything. |
 
