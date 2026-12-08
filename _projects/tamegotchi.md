@@ -95,7 +95,7 @@ flowchart LR
 |---|---|---|
 | Data | A Notion template with *Food log*, *Workouts* and *Weekly plan* databases, duplicated into your own workspace | Health data stays in an account you own. You can browse, edit or delete it, and it syncs across your devices |
 | AI | Claude, connected to Notion through MCP | Claude logs, looks things up and plans directly in your Notion, with no server of mine in between |
-| Interface | **A.** Chat with your own AI · **B.** a Ta-me-gotchi app · **C.** a Claude artifact 🧪 | A is simplest. B and C add the Tamagotchi-style pet, which reacts as you log |
+| Interface | **A.** Chat with your own AI<br>**B.** a Ta-me-gotchi app<br>**C.** a Claude artifact 🧪 | A is simplest. B and C add the Tamagotchi-style pet, which reacts as you log |
 | Hosting | None | Nothing for me to run, and no health data ever reaches me |
 
 **The interface options**

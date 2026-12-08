@@ -89,7 +89,7 @@ flowchart LR
 | Data | A *Recipes* database in your own Notion, one page per recipe | Recipes sync across your devices, and you can edit them anywhere (R-01) |
 | Versions | Notion's page history | Every tweak is kept without me building version control (R-05) |
 | AI | Claude, connected to Notion through MCP | Claude files new recipes and restyles them, with no server of mine in between (R-02) |
-| Interface | **A.** Chat with your own AI · **B.** a Recipe Cabinet app · **C.** a Claude artifact 🧪 | A is simplest. B and C add a recipe-card view for browsing, styling and printing (R-06) |
+| Interface | **A.** Chat with your own AI<br>**B.** a Recipe Cabinet app<br>**C.** a Claude artifact 🧪 | A is simplest. B and C add a recipe-card view for browsing, styling and printing (R-06) |
 | Hosting | None | Nothing for me to run |
 
 > **Protecting the recipe (R-03).** Quantities, temperatures and timings are kept as structured fields on each Notion page, separate from the method text. Claude restyles only the wording, and the interface fills the numbers back in from Notion, so a restyle can never change them.
