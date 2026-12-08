@@ -4,8 +4,8 @@ tagline: "Turns time spent scrolling into its money equivalent, so you think twi
 order: 2
 status: "Preparing for Google Play"
 platform: "Android"
-revised: 2026-11-30
-stack: ["TODO: framework", "Google Play", "GitHub Pages (privacy policy)"]
+revised: 2026-12-08
+stack: ["Android", "Usage Access (UsageStatsManager)", "Home-screen widget", "No internet permission", "TODO: framework"]
 ai_used: false
 thumbnail: /assets/media/scroll-bureau/thumb.svg
 demo:
@@ -14,24 +14,42 @@ demo:
   apk_note: ""
 journey:
   moments:
+    - moment: "Setting up"
+      group: "Getting started"
+      today: "My phone's screen-time report shows minutes, which feel free, so I ignore them."
+      steps:
+        - { by: me, step: "I enter my pay, as an annual salary or an hourly rate, and my currency.", req: R-01 }
+        - { by: me, step: "I pick which apps to track and set a daily scroll allowance.", req: R-03 }
+        - { by: me, step: "I grant Usage Access myself in Android Settings. The app can't grant it to itself.", req: R-07 }
+    - moment: "Trying it first"
+      group: "Getting started"
+      today: "Apps that want access to my usage make me nervous about saying yes."
+      steps:
+        - { by: app, step: "Sample-data mode shows how it works with made-up numbers, before I grant any access.", req: R-06 }
+        - { by: me, step: "I decide whether to switch to my real data." }
+    - moment: "Glancing at my phone"
+      group: "Every day"
+      today: "I pick up my phone without thinking, and an hour disappears."
+      steps:
+        - { by: app, step: "The widget on my home screen shows what today's scrolling has cost so far.", req: R-05 }
+        - { by: me, step: "I decide whether it's worth opening Instagram." }
     - moment: "Reaching for Instagram"
+      group: "Every day"
       today: "I open Instagram, in the app or in the browser if the app is locked."
       steps:
         - { by: me, step: "I can still open it. Nothing is blocked." }
-        - { by: app, step: "The app shows what today's scrolling has cost me in money.", req: R-02 }
+        - { by: app, step: "The app works out today's cost from my time in the tracked apps and my hourly value.", req: R-02 }
     - moment: "Hitting a limit"
+      group: "Every day"
       today: "A timer or lock kicks in, and I extend it or find a way round it."
       steps:
-        - { by: app, step: "There's no limit to get round, just a running cost that keeps adding up.", req: R-02 }
+        - { by: app, step: "There's no lock to get round, just a running cost measured against my daily allowance.", req: R-04 }
         - { by: me, step: "I decide to stop, because money feels real in a way minutes don't." }
-    - moment: "Seeing my screen time"
-      today: "My phone tells me how many minutes I've spent, and I scroll straight past it."
-      steps:
-        - { by: me, step: "I set my own hourly value.", req: R-01 }
-        - { by: app, step: "My scrolling time is turned into money using that value.", req: R-02 }
   keep_human:
     - what: "The decision to stop"
       why: "That's the whole point. The app shows the cost; it never blocks me or decides for me."
+    - what: "My usage history"
+      why: "The app reads today's screen time, uses it, and throws it away. It never builds a record of my habits."
 ---
 
 * TOC
@@ -59,36 +77,66 @@ It's the same trick as a gym membership. Paying for it is what gets you through 
 
 ## 2. Today vs. with Scroll Bureau
 
-How the moments behind my doomscrolling change with the app, and who does each step: plain app logic or me. There is no AI in this one, on purpose.
+How the moments behind my doomscrolling change with the app, and who does each step: plain app logic or me. There's no AI in this one, on purpose.
 
 {% include journey.html %}
-
-> Check these match how you use it. Is there anything else you would keep for yourself, e.g. your scrolling data never leaving your phone?
-{: .todo }
 
 ## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | Set my own hourly value | Functional | *TODO* |
-| R-02 | See what today's scrolling has "cost" me | Functional | *TODO* |
-| R-03 | Publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
-| R-04 | *TODO: what usage data is read, and where it's stored* | Non-functional | |
-| R-05 | *TODO* | | Won't |
+| R-01 | Enter my pay as an annual salary or an hourly rate, with weeks worked per year optional, and choose my currency | Functional | *TODO* |
+| R-02 | See what today's scrolling in my tracked apps has cost me in money | Functional | *TODO* |
+| R-03 | Choose which apps to track, from a picker showing real app names and icons | Functional | *TODO* |
+| R-04 | Set a daily scroll allowance in minutes | Functional | *TODO* |
+| R-05 | A home-screen widget showing today's cost | Functional | *TODO* |
+| R-06 | A sample-data mode to try the app before granting any access | Functional | *TODO* |
+| R-07 | Read screen time only through Android's Usage Access, which I grant myself and can revoke | Non-functional | *TODO* |
+| R-08 | Keep no history: read screen time, use it, then discard it | Non-functional | *TODO* |
+| R-09 | No network access at all: the app doesn't declare the internet permission | Non-functional | *TODO* |
+| R-10 | Settings survive a new phone, through Android's own backup to my Google account | Non-functional | *TODO* |
+| R-11 | A publicly hosted privacy policy for the Play Store listing, served directly with no redirects | Compliance | Must |
+| R-12 | Block or lock apps | Functional | Won't |
+| R-13 | Accounts, analytics, ads or tracking | Non-functional | Won't |
 
 ## 4. Architecture
 
-> Which Android API gives you scroll or usage time, and what permission does it need? A short permissions table reassures people for an app that reads usage data.
-{: .todo }
+Everything happens on the phone. There's no server, no account and no network connection.
+
+```mermaid
+flowchart LR
+  OS[Android usage stats<br/>Usage Access permission] -->|today's time in tracked apps| CALC[Cost calculation<br/>time x hourly value]
+  SET[(Settings<br/>private app storage)] -->|pay, currency,<br/>allowance, tracked apps| CALC
+  CALC --> UI[App screen]
+  CALC --> W[Home-screen widget]
+  SET -.->|Android's own backup| G[My Google account]
+```
+
+| Permission | What it's for | Notes |
+|---|---|---|
+| **Usage Access** (`PACKAGE_USAGE_STATS`) | Reading how long I've spent in the apps I track | A special permission I grant myself in Android Settings and can revoke at any time. The app can't grant it to itself. |
+| **Installed apps list** | Showing real app names and icons in the app picker | The list is never stored or sent anywhere. |
+| **Internet** | Not declared | Without it, the app is technically unable to connect to anything. |
+
+> **Privacy you can check, not just a promise.** Because the app doesn't declare the internet permission, it can't send data anywhere, and anyone can confirm that from its permission list on their own phone. Screen time is read when the app or widget refreshes, used for the number on screen, then discarded, so no history ever builds up.
+{: .decision }
 
 ## 5. Solution design
 
-> Key design choices: how usage is measured, how the money figure is calculated and shown, and the go-to-market work (Play Store descriptions and the privacy policy hosted on GitHub Pages).
-{: .todo }
+The design choices that shaped it:
+
+- **A nudge, not a wall.** Every block I'd tried had a workaround, so Scroll Bureau doesn't block anything. It shows the cost and leaves the choice to me (see *Design thinking* above).
+- **Money, not minutes.** Pay goes in as an annual salary or an hourly rate, so the cost reflects what my own time is worth. *TODO: how a salary becomes an hourly figure, e.g. salary ÷ (weeks worked × hours per week).*
+- **An allowance, not a limit.** A daily allowance gives a sense of "enough", without locking me out. *TODO: what happens when I go over it, e.g. the number changes colour?*
+- **The widget does the nudging.** Seeing the cost on my home screen, before I even open Instagram, is where the money framing works best.
+- **Sample-data mode.** People can see how it works with made-up numbers before deciding to grant Usage Access. It also helps Google Play reviewers check the app.
+- **No history, by design.** The app only needs today's number, so it keeps nothing else. Less data means less to protect.
+
+**Getting it onto Google Play** was part of the job too: writing the store listing's short and full descriptions, and hosting the privacy policy on GitHub Pages, because Play needs it served directly with no redirects.
 
 ## 6. AI integration
 
-Section 2 shows every step is either plain app logic or me. This section covers why there's no AI.
+Section 2 shows every step is either plain app logic or me.
 
-> **No AI in this app, on purpose.** *TODO: say why, e.g. the core is simple maths on usage data. That's predictable, private, works offline and costs nothing to run. A model would add cost and send personal usage data off the phone for no benefit.*
+> **No AI in this app, on purpose.** The core is simple maths: time in my tracked apps multiplied by what my time is worth. Plain code does that instantly, the same way every time, offline and for free. A model would add cost and need my usage data to leave the phone, which the app is deliberately built never to do.
 {: .not-ai }
