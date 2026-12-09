@@ -43,7 +43,7 @@
     <div class="cs-phone">
       {% if video %}
         <video src="{{ d.video | relative_url }}" {% if poster %}poster="{{ d.poster | relative_url }}"{% endif %}
-               muted loop playsinline controls preload="none" aria-label="Screen recording of {{ page.title }}"></video>
+               loop playsinline controls preload="none" aria-label="Screen recording of {{ page.title }}"></video>
       {% else %}
         <img src="{{ d.gif | relative_url }}" alt="Screen recording of {{ page.title }}" loading="lazy">
       {% endif %}

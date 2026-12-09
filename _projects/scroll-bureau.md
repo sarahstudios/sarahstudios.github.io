@@ -10,6 +10,7 @@ ai_used: false
 thumbnail: /assets/media/scroll-bureau/thumb.svg
 demo:
   video: /assets/media/scroll-bureau/demo.mp4
+  poster: /assets/media/scroll-bureau/poster.jpg
   apk: "https://github.com/sarahstudios/sarahstudios.github.io/releases/download/scroll-bureau-v1.0/scroll-bureau-v1.0.apk"
   apk_sha256: "c9cbe1b0c42f892b428852de1e9747254a5ae2febaf5e5b845f5e92be6b85002"
   apk_note: "Version 1.0 for Android 8.0 and later, signed by Google Play. Allow installs from your browser when your phone asks."
