@@ -1,6 +1,6 @@
 ---
-title: "Closet Cat"
-tagline: "A mobile wardrobe to help improve my outfits, and reduce fashion waste and money from unnecessary purchases."
+title: "Threadbook"
+tagline: "My virtual wardrobe, kept like a book: better outfits from what I own, less fashion waste, and more conscious spending on clothes."
 order: 1
 status: "Personal build · not on a store"
 platform: "Android"
@@ -8,10 +8,10 @@ revised: 2026-11-30
 stack: ["Claude API", "Notion", "MCP", "On-device vision model", "TODO: app framework"]
 ai_used: true
 ai_summary: "A model on the phone tags each garment from a photo; Claude suggests outfits from your wardrobe in your own Notion"
-thumbnail: /assets/media/closet-cat/thumb.svg
+thumbnail: /assets/media/threadbook/thumb.svg
 demo:
-  video: /assets/media/closet-cat/demo.mp4
-  poster: /assets/media/closet-cat/poster.png
+  video: /assets/media/threadbook/demo.mp4
+  poster: /assets/media/threadbook/poster.png
   apk: ""   # e.g. https://github.com/YOU/YOU.github.io/releases/download/wardrobe-v0.1/wardrobe.apk
   apk_sha256: ""
   apk_note: "You add your own Claude key and connect your own Notion, so no API key ships in the APK."
@@ -111,7 +111,7 @@ I would say my wardrobe woes are solved if:
   - I know how much I am spending on clothes each year
   - I know how much I am wasting on unused clothes each year
 
-## 2. Today vs. with Closet Cat
+## 2. Today vs. with Threadbook
 
 How the moments behind my wardrobe woes change with the app, and who does each step: the AI, plain app logic, or me.
 
@@ -138,11 +138,11 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 
 ## 4. Architecture
 
-Closet Cat keeps your wardrobe in **your own Notion**, with each garment's photo stored on its page. The app on your phone handles the camera, the free on-device tagger and a cached copy for fast, offline browsing. **Claude** reads your Notion over MCP to suggest outfits. This follows the "your own Notion" pattern in [the small print]({{ '/small-print/' | relative_url }}#notion).
+Threadbook keeps your wardrobe in **your own Notion**, with each garment's photo stored on its page. The app on your phone handles the camera, the free on-device tagger and a cached copy for fast, offline browsing. **Claude** reads your Notion over MCP to suggest outfits. This follows the "your own Notion" pattern in [the small print]({{ '/small-print/' | relative_url }}#notion).
 
 ```mermaid
 flowchart LR
-  U[You] --> App[Closet Cat app]
+  U[You] --> App[Threadbook app]
   App -->|new garment photo| Local[On-device model<br/>tagging, supported phones]
   Local --> App
   App -->|photo + tags| Notion[(Your Notion<br/>Wardrobe database)]

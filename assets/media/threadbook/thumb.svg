@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="gutterL" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient>
+    <linearGradient id="gutterR" x1="1" x2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="#f4e6dc"/>
+  <rect x="0" y="172" width="320" height="28" fill="#ead6c7"/>
+  <ellipse cx="160" cy="180" rx="136" ry="7" fill="#000" opacity=".08"/>
+
+  <!-- cover -->
+  <rect x="30" y="28" width="260" height="150" rx="8" fill="#2f5d62"/>
+  <!-- pages -->
+  <path d="M40 34 Q100 26 160 38 L160 172 Q100 160 40 168 Z" fill="#fdf8ef"/>
+  <path d="M160 38 Q220 26 280 34 L280 168 Q220 160 160 172 Z" fill="#fdf8ef"/>
+  <path d="M132 34 Q148 34 160 38 L160 172 Q148 166 132 164 Z" fill="url(#gutterL)"/>
+  <path d="M188 34 Q172 34 160 38 L160 172 Q172 166 188 164 Z" fill="url(#gutterR)"/>
+  <!-- stitched spine -->
+  <line x1="160" y1="44" x2="160" y2="166" stroke="#b4532a" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+  <!-- left page: garment cards -->
+  <g fill="#f4e6dc" stroke="#ead6c7" stroke-width="1.5">
+    <rect x="52" y="46" width="46" height="50" rx="4"/><rect x="104" y="46" width="46" height="50" rx="4"/>
+    <rect x="52" y="104" width="46" height="50" rx="4"/><rect x="104" y="104" width="46" height="50" rx="4"/>
+  </g>
+  <!-- tee -->
+  <path d="M64 60 L71 55 Q75 59 79 55 L86 60 L83 66 L82 65 L82 79 L68 79 L68 65 L67 66 Z" fill="#b4532a"/>
+  <!-- dress -->
+  <path d="M122 55 L132 55 L133 63 L140 79 L114 79 L121 63 Z" fill="#2f5d62"/>
+  <line x1="121" y1="63" x2="133" y2="63" stroke="#fdf8ef" stroke-width="1.5"/>
+  <!-- trousers -->
+  <path d="M66 112 L84 112 L86 139 L79 139 L75 120 L71 139 L64 139 Z" fill="#e0a64a"/>
+  <line x1="66" y1="116" x2="84" y2="116" stroke="#fdf8ef" stroke-width="1.5"/>
+  <!-- skirt -->
+  <path d="M120 113 L134 113 L140 137 L114 137 Z" fill="#e3a77f"/>
+  <g stroke="#fdf8ef" stroke-width="1.2"><line x1="124" y1="117" x2="121" y2="137"/><line x1="127" y1="117" x2="127" y2="137"/><line x1="130" y1="117" x2="133" y2="137"/></g>
+  <!-- card labels -->
+  <g fill="#d9c7b5"><rect x="62" y="86" width="26" height="3" rx="1.5"/><rect x="114" y="86" width="26" height="3" rx="1.5"/><rect x="62" y="145" width="26" height="3" rx="1.5"/><rect x="114" y="145" width="26" height="3" rx="1.5"/></g>
+
+  <!-- right page: wardrobe index -->
+  <text x="211" y="56" font-family="Georgia,serif" font-style="italic" font-size="13" text-anchor="middle" fill="#b4532a">Threadbook</text>
+  <path d="M186 63 Q211 59 236 63" fill="none" stroke="#b4532a" stroke-width="1" opacity=".6"/>
+  <g>
+    <rect x="176" y="74" width="22" height="15" rx="2" fill="#2f5d62"/><line x1="176" y1="80" x2="198" y2="80" stroke="#fdf8ef" stroke-opacity=".5"/>
+    <rect x="206" y="76" width="44" height="3" rx="1.5" fill="#cdbba8"/><rect x="206" y="83" width="28" height="3" rx="1.5" fill="#e2d5c3"/>
+    <rect x="176" y="100" width="22" height="15" rx="2" fill="#b4532a"/><line x1="176" y1="106" x2="198" y2="106" stroke="#fdf8ef" stroke-opacity=".5"/>
+    <rect x="206" y="102" width="40" height="3" rx="1.5" fill="#cdbba8"/><rect x="206" y="109" width="30" height="3" rx="1.5" fill="#e2d5c3"/>
+    <rect x="176" y="126" width="22" height="15" rx="2" fill="#e0a64a"/><line x1="176" y1="132" x2="198" y2="132" stroke="#fdf8ef" stroke-opacity=".5"/>
+    <rect x="206" y="128" width="46" height="3" rx="1.5" fill="#cdbba8"/><rect x="206" y="135" width="24" height="3" rx="1.5" fill="#e2d5c3"/>
+  </g>
+  <!-- ribbon bookmark -->
+  <path d="M258 30 H266 V192 L262 187 L258 192 Z" fill="#b4532a"/>
+
+  <!-- needle and thread -->
+  <path d="M160 170 C 150 190, 96 194, 62 187" fill="none" stroke="#b4532a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="20" y1="193" x2="60" y2="186" stroke="#7d7873" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="56" cy="186.7" rx="2.6" ry="1" fill="#f4e6dc" transform="rotate(-10 56 186.7)"/>
+</svg>

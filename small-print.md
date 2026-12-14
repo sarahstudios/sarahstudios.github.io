@@ -19,7 +19,7 @@ And one more: **simple, but designed to grow.** When an app needs to share data 
 | App | Where your data lives | How the AI runs |
 |---|---|---|
 | [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, through [an app or a Claude artifact 🧪](#notion) |
-| [Closet Cat]({{ '/projects/closet-cat/' | relative_url }}) | [Your own Notion 🧪](#notion) | [On-device model](#on-device) for tagging, on supported phones<br>Claude, connected to your Notion via MCP, for [outfit suggestions](#app-remembers) |
+| [Threadbook]({{ '/projects/threadbook/' | relative_url }}) | [Your own Notion 🧪](#notion) | [On-device model](#on-device) for tagging, on supported phones<br>Claude, connected to your Notion via MCP, for [outfit suggestions](#app-remembers) |
 | [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI needed |
 | [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Your own Notion 🧪](#notion) | Claude, connected to your Notion via MCP, restyles recipes into printable cards, through [an app or a Claude artifact 🧪](#notion) |
 | [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI |
@@ -52,7 +52,7 @@ Your data sits in the app's private storage on your phone. Android keeps this fo
 
 ## Data option 2: Your own Notion 🧪 {#notion}
 
-**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi, Recipe Cabinet, Closet Cat.
+**Best for:** apps where you want to *read back* your data, such as daily summaries, write-ups, journals and logs. **Planned for:** Ta-me-gotchi, Recipe Cabinet, Threadbook.
 
 Your data lives in **your own Notion workspace**, through a template I provide for each app. It's a place you already trust, already log into and can browse yourself, and I never see it. It's like bringing your own key, but for storage. There are three ways to connect it, each with a different level of polish.
 
@@ -88,9 +88,9 @@ Meals and workouts are logged as rows in *Food log* and *Workouts* databases, an
 
 Each recipe is a page in a *Recipes* database, and Notion's page history keeps every version as you tweak it. Ask your AI *"Add my latest cookie recipe"* and it files it for you; ask for a style, like cosy cottage, and Claude restyles it into a printable card, keeping every quantity, temperature and timing exactly as you wrote it. Options B and C wrap the same data in a recipe-card interface for browsing and printing.
 
-### Example: Closet Cat
+### Example: Threadbook
 
-Each garment is a page in a *Wardrobe* database, with its photo, tags, price and wear count, so Notion's gallery view becomes a browsable wardrobe. The app resizes each photo before uploading, keeping it well under Notion's 5 MB free-plan limit per file. It also keeps a cached copy on your phone, because Notion's photo links expire after about an hour. Closet Cat needs the camera, so it uses option B, the app.
+Each garment is a page in a *Wardrobe* database, with its photo, tags, price and wear count, so Notion's gallery view becomes a browsable wardrobe. The app resizes each photo before uploading, keeping it well under Notion's 5 MB free-plan limit per file. It also keeps a cached copy on your phone, because Notion's photo links expire after about an hour. Threadbook needs the camera, so it uses option B, the app.
 
 > **Your workspace, your rules.** Your data sits in your own Notion, so you can browse, edit, export or delete it there at any time. I'm still experimenting with which interface works best, B or C, and both share the same template and prompts.
 {: .decision }
@@ -143,7 +143,7 @@ A model on the phone can't handle everything, so it's never the only AI. It's al
 
 Google keeps an up-to-date list of phones that support Gemini Nano.
 
-**Closet Cat's free tagger** uses this when it's available: it tags each new garment's type, colour and season on the phone. On other phones, tagging goes to Claude with your own key instead.
+**Threadbook's free tagger** uses this when it's available: it tags each new garment's type, colour and season on the phone. On other phones, tagging goes to Claude with your own key instead.
 
 ### On-device or Claude? {#which-model}
 
@@ -158,13 +158,13 @@ I match each task to the smallest model that can do it well.
 
 | Example | On-device | Claude |
 |---|---|---|
-| Closet Cat: tag a new garment's type, colour and season | ✓ (on supported phones) | Fallback on other phones |
-| Closet Cat: *"What should I wear to a garden wedding?"* | | ✓ |
+| Threadbook: tag a new garment's type, colour and season | ✓ (on supported phones) | Fallback on other phones |
+| Threadbook: *"What should I wear to a garden wedding?"* | | ✓ |
 | Ta-me-gotchi: plan the week around my goals, social plans and cycle | | ✓ |
 
 ### The app remembers, the AI reasons {#app-remembers}
 
-AI models don't remember anything between requests, whether they run on your phone or in the cloud. So your data always lives in the **app or your own Notion**, and the **AI** does the reasoning. There are two ways to connect them, depending on how much reasoning a task needs. Closet Cat's outfit suggestions are a good example of both.
+AI models don't remember anything between requests, whether they run on your phone or in the cloud. So your data always lives in the **app or your own Notion**, and the **AI** does the reasoning. There are two ways to connect them, depending on how much reasoning a task needs. Threadbook's outfit suggestions are a good example of both.
 
 #### Pattern 1: The app shortlists {#shortlist}
 
@@ -199,7 +199,7 @@ Apart from the on-device model, AI models run on their providers' servers. So wh
 | Where your data lives | What the AI sees | Where the answer goes |
 |---|---|---|
 | **On your phone** | Only what the request needs, such as a few garment descriptions or one photo | Back into the app's database on your phone |
-| **Your own Notion** (Ta-me-gotchi, Recipe Cabinet, Closet Cat) | The Notion pages it reads to answer, such as this week's food log or a few garments | Written back into your Notion |
+| **Your own Notion** (Ta-me-gotchi, Recipe Cabinet, Threadbook) | The Notion pages it reads to answer, such as this week's food log or a few garments | Written back into your Notion |
 | **Inside Claude** (artifacts) | The same as above, through your own Claude account | Your Notion, and your own Claude history |
 
 Every app follows the same habits:
