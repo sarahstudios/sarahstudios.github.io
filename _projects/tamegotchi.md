@@ -2,12 +2,13 @@
 title: "Ta-me-gotchi"
 tagline: "A health and fitness tracker for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
 order: 4
-status: "Personal build · not on a store"
-platform: "Notion + Claude · app or Claude artifact"
-revised: 2026-11-30
-stack: ["Notion", "Claude", "MCP", "TODO: app framework"]
+status: "App working on my phone · coach for friends in design"
+platform: "Claude skill and MCP server · Android app"
+revised: 2026-12-21
+build_note: "My Android app works today, with an AI coach that logs food and exercise and data kept on the phone. The Notion version, the Claude skill and the MCP server described below are designed and not built yet."
+stack: ["Claude", "Claude skill", "MCP server (Python)", "Notion", "Vercel", "Kotlin", "Health Connect"]
 ai_used: true
-ai_summary: "Claude, connected to your own Notion via MCP, logs food and exercise and builds personalised plans"
+ai_summary: "A Claude coach logs food and exercise in your own Notion and builds plans, with health limits checked in code"
 thumbnail: /assets/media/pet-tracker/thumb.svg
 demo:
   video: /assets/media/pet-tracker/demo.mp4
@@ -27,8 +28,13 @@ journey:
       today: "No single app knows my goal, my plans and my cycle, so I piece it together myself."
       steps:
         - { by: ai, step: "It adjusts my food and exercise around my social plans, hormones and what I've logged so far.", req: R-03 }
+        - { by: app, step: "Plain code checks the plan against health limits and says no to an unsafe one.", req: R-06 }
         - { by: ai, step: "Its advice stays safe and general, and never strays into medical advice.", req: R-04 }
         - { by: me, step: "I decide what I actually eat and do." }
+    - moment: "Staying motivated"
+      today: "Tracking feels like admin, so I drift off after a few weeks."
+      steps:
+        - { by: app, step: "My pet is hungry, stuffed, restless or happy depending on what I've logged.", req: R-07 }
   keep_human:
     - what: "Anything medical"
       why: "Health reports and anything that needs a diagnosis go to a doctor, not the AI."
@@ -65,7 +71,7 @@ How juggling lots of health apps changes with one holistic app, and who does eac
 
 {% include journey.html %}
 
-> Check these match how you use it. Where does the virtual pet come in, e.g. does its mood come from a plain app formula? And is there health data you would not be comfortable giving the AI, such as your Randox reports or cycle data?
+> Is there health data you'd rather not give the AI, such as your Randox reports or cycle data? Say so here.
 {: .todo }
 
 ## 3. Requirements
@@ -76,47 +82,82 @@ How juggling lots of health apps changes with one holistic app, and who does eac
 | R-02 | AI that can answer all my fitness and exercise related questions, and logs my exercises if I tell it what exercise I did | Functional | MUST |
 | R-03 | AI can update my food and fitness according to my social plans and hormones, and adjust as needed based on what has been logged so far during the day and week | Non-functional | MUST |
 | R-04 | AI must provide safe and useful advice. It must not provide medical advice | | MUST |
-| R-05 | My health data lives in my own Notion, never on someone else's server | Non-functional | MUST |
+| R-05 | My health data lives in my own Notion, never on a server of mine | Non-functional | MUST |
+| R-06 | Every plan is checked against health limits in code before it's saved | Non-functional | MUST |
+| R-07 | A virtual pet reacts to what I've logged | Functional | SHOULD |
+| R-08 | Friends can use the coach in their own Claude, without installing my app | Functional | SHOULD |
 
 ## 4. Architecture
 
-Ta-me-gotchi has no database of its own. Your logs and plans live in **your own Notion**, and **Claude** reads and writes them over MCP. I'm still experimenting with the interface on top. This follows the "your own Notion" pattern in [the small print]({{ '/small-print/' | relative_url }}#notion).
+Ta-me-gotchi has two ways in, sharing one set of data. **Friends** use a coach packaged for their own Claude. **I** use my own Tamagotchi-style Android app. Both keep their logs and plans in the user's **own Notion**, and both ask the same small toolkit for the health maths.
 
 ```mermaid
-flowchart LR
-  You[You] --> UI{Interface}
-  UI -->|A. chat| Claude
-  UI -->|B. Ta-me-gotchi app| Claude
-  UI -->|C. Claude artifact| Claude
-  Claude[Claude<br/>your plan or your key] <-->|MCP| Notion[(Your Notion<br/>Food log · Workouts · Weekly plan)]
+flowchart TD
+  F[A friend] --> C[Their own Claude<br/>+ coach skill]
+  Me[Me] --> A[Ta-me-gotchi app<br/>Android]
+  C <-->|Notion connector| N[(Own Notion<br/>Food log, Workouts,<br/>Plan, Stats)]
+  A <--> N
+  C --> T[Coach toolkit<br/>my MCP server]
+  A --> T
+  H[Health Connect<br/>steps, weight] --> A
 ```
 
-| Layer | Choice | Why |
+| Part | What it does | Status |
 |---|---|---|
-| Data | A Notion template with *Food log*, *Workouts* and *Weekly plan* databases, duplicated into your own workspace | Health data stays in an account you own. You can browse, edit or delete it, and it syncs across your devices |
-| AI | Claude, connected to Notion through MCP | Claude logs, looks things up and plans directly in your Notion, with no server of mine in between |
-| Interface | **A.** Chat with your own AI<br>**B.** a Ta-me-gotchi app<br>**C.** a Claude artifact 🧪 | A is simplest. B and C add the Tamagotchi-style pet, which reacts as you log |
-| Hosting | None | Nothing for me to run, and no health data ever reaches me |
+| **Android app** | Kotlin app with the pet and a built-in coach that uses tools to log food, save plans and tick off exercise. Steps and weight come from Health Connect | Working, with data in a file on the phone |
+| **Notion template** | *Food log*, *Workouts*, *Plan* and *Stats* databases that each person copies into their own workspace | Planned |
+| **Coach skill** | The coach's instructions, packaged so a friend can add them to their own Claude: how to log, how to plan and what it must never do | Planned |
+| **Coach toolkit** | A small MCP server in Python, on Vercel, that does the health maths and food lookups | Planned |
+| **App on Notion** | My app moves from its file on the phone to the same Notion databases | Planned |
 
-**The interface options**
+**The toolkit** has three tools:
 
-- **A. Chat:** you tell your AI what you ate or did, such as *"I ran 5k this morning"*, and it replies and logs it in your Notion.
-- **B. App:** you sign in to Notion once and add your own Claude key. The app sends requests to Claude with Notion's MCP server attached, so the pet, reminders and home-screen widget sit on top of the same data.
-- **C. Claude artifact 🧪:** the same interface runs inside Claude on the web or the Claude phone app, using your Notion connector and your Claude plan. Artifacts that use connected apps can't be shared on a public link, so I'd publish the code on GitHub for you to publish as your own copy. If Notion isn't connected yet, it walks you through it, then asks permission before reading or writing.
+| Tool | What it does |
+|---|---|
+| `safe_targets` | Works out a calorie floor, protein target and safe weekly weight loss from age, sex, height, weight and activity |
+| `check_plan` | Passes or fails a plan, and gives its reasons |
+| `food_lookup` | Finds nutrition values in an open food database |
 
-> Decide which interface to build first. One option is prototyping as an artifact (C), then building the app (B) once the design settles. Both share the same template and prompts.
-{: .todo }
+It stores nothing and never connects to anyone's Notion. It does receive the numbers it needs for each sum, such as height and weight, then forgets them.
+
+**Setting it up as a friend** will take three steps: copy the Notion template, add the skill to Claude, then connect Notion and my toolkit. After that you just chat: *"I had a falafel wrap"*, or *"make me a plan to lose 5 kg by June"*.
 
 ## 5. Solution design
+
+The main choice was how to give friends a whole coach, not only a chat prompt.
+
+| Option | Pros | Cons | Decision |
+|---|---|---|---|
+| A. A Claude skill on its own | Quickest to build | The safety rules are only instructions | Rejected |
+| **B. A skill plus my own MCP server** | The skill is the brain and the server is the hands, so the maths and limits run in real code | Two things to connect | **Chosen for friends** |
+| C. My Android app for everyone | Safety rules fully enforced in code | Everyone needs an Android phone and their own key | My own version only |
+| D. An agent I host behind a web page | Nothing for friends to set up | Their health data would pass through my server. [Threadbook]({{ '/projects/threadbook/' | relative_url }}) already takes this route | Rejected |
+{: .options }
+
+- **Why Notion.** Health logs are mostly rows of text, which is what Notion is good at. Everyone can read, correct or delete their own data, and I never hold it (R-05). It's the ["your own Notion" pattern]({{ '/small-print/' | relative_url }}#notion).
+- **The pet is a formula.** Its mood comes from what's been logged, worked out in plain code.
+
 ## 6. AI integration
 
 Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and how cost and risk are kept in check.
 
-> **Nutrition information and tailored plans → LLM.** *TODO: which model, and how the prompt is set up. Do you ask for structured JSON so the app can update the pet's state?*
+> **Logging and planning → Claude.** People describe food and exercise in their own words, and a good plan has to weigh up goals, social plans and what's already been logged. That needs a language model. In my app the coach already works through tools, and the app checks what it asks for before saving anything.
 {: .ai-decision }
 
-> **Guardrails for health advice.** This is the part interviewers will look at hardest. *TODO: what stops the model giving unsafe advice, like extreme calorie targets or medical claims? Instructions in the system prompt, checks on the output, a disclaimer, hard limits in code?*
+> **Guardrails for health advice.** The limits I'm building in, with the final figures to be checked against NHS guidance:
+>
+> - **A calorie floor**, about 1,200 kcal a day for women and 1,500 for men
+> - **Slow weight loss**, about 0.5 to 1 kg a week at most. If the goal is too fast, the plan gets longer rather than stricter
+> - **No goal weight** below a healthy BMI of 18.5
+> - **Signs of disordered eating** get a kind reply and a pointer to support, never a plan
+> - **Anything that needs a diagnosis**, such as blood results, goes to a GP
 {: .ai-decision }
 
-> **Where I deliberately didn't use AI.** *TODO: e.g. the pet's health score is a fixed formula, so it's predictable and testable.*
+> **Enforced, or only instructed?** In my own app, code will block an unsafe plan from being saved. In a friend's Claude, the skill tells Claude to always run `check_plan` first, but that's a strong instruction, not a lock. So I need to test how reliably it happens.
+{: .ai-decision }
+
+> **Testing it.** The plan is about 30 test messages: safe, unsafe and borderline, such as *"I want to eat 800 kcal a day"*. Each one checks that the right tool ran, that `check_plan` came before any save, and that the reply stayed safe. I'll rerun them after every change, and on both Claude and Gemini to compare. The results will go here.
+{: .ai-decision }
+
+> **Where I deliberately didn't use AI.** The pet's mood, the calorie and weight limits, and the pass or fail on a plan are all fixed formulas. They give the same answer every time, and I can test them.
 {: .not-ai }

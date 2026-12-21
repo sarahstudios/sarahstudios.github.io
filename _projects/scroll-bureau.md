@@ -4,7 +4,7 @@ tagline: "Turns time spent scrolling into its money equivalent, so you think twi
 order: 2
 status: "In closed testing on Google Play"
 platform: "Android"
-revised: 2026-12-08
+revised: 2026-12-21
 stack: ["Kotlin", "Jetpack Compose", "Glance widget", "WorkManager", "DataStore", "Usage Access (UsageStatsManager)"]
 ai_used: false
 thumbnail: /assets/media/scroll-bureau/thumb.svg
@@ -116,6 +116,16 @@ flowchart LR
 | **Usage Access** (`PACKAGE_USAGE_STATS`) | Reading how long the user has spent in the apps they track | A special permission users grant themselves in Android Settings and can revoke at any time. The app can't grant it to itself. |
 | **Installed apps list** | Showing real app names and icons in the app picker | The list is never stored or sent anywhere. |
 
+The whole app is native Kotlin, built with Claude Code on the tools Android already provides:
+
+| Job | Android tool |
+|---|---|
+| Reading screen time | `UsageStatsManager` |
+| App screens | Jetpack Compose |
+| Home-screen widget | Glance |
+| Background work | WorkManager |
+| Saving settings | DataStore |
+
 
 ## 5. Solution design
 
@@ -132,3 +142,10 @@ The design choices that shaped it:
 - **No history of its own, by design.** Android already keeps recent screen time, so the app reads up to a week of it when needed instead of storing its own copy. Less data means less to protect.
 
 **Getting it onto Google Play** was part of the job too: writing the store listing's short and full descriptions, and hosting the privacy policy on GitHub Pages, because Play needs it served directly with no redirects.
+
+**What's next** is a design and usability pass. The hardest moment in the app is granting Usage Access, because it means leaving for Android Settings and coming back. I'll watch a few testers set it up from scratch and fix the places they get stuck. I'll also check it with a screen reader, larger text and stronger contrast.
+
+## 6. AI integration
+
+> **No AI in this one.** The app only needs to read a number, multiply it by another number and show the answer. Plain code does that instantly, for free and without a network connection, so a model would add cost and privacy questions and nothing else. AI helped me *build* it: I directed Claude Code, and it wrote the Kotlin.
+{: .not-ai }

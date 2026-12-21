@@ -6,6 +6,7 @@ order: 10                      # position on the home page
 status: "Personal build · not on a store"
 platform: "Android"            # Android / Web / iOS
 revised: 2026-11-30
+# build_note: "What works today, and what is still planned."   # optional: shown under the tagline
 stack: ["React", "Supabase", "Claude API"]
 ai_used: true                  # false hides the AI pill and row
 ai_summary: "What the model does in one line"

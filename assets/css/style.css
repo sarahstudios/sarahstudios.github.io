@@ -71,6 +71,7 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .back { font-size: .92rem; text-decoration: none; color: var(--muted); }
 .paper-head { margin: 28px 0 24px; max-width: var(--measure); }
 .tagline { font-size: 1.2rem; color: #3c3a36; margin: 0; }
+.build-note { margin: 18px 0 0; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); font-size: .95rem; }
 
 .doc-control { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin: 8px 0 40px; }
 .doc-control th, .doc-control td { padding: 9px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
@@ -251,6 +252,7 @@ blockquote.todo::before { content: "✎ To fill in — delete this box when done
   .cs-grid .paper-body > ul#markdown-toc { display: block; }
 }
 .paper-body td:first-child { white-space: nowrap; }
+.paper-body table.options td:first-child { white-space: normal; min-width: 130px; }
 .cs-facts dd, .paper-body li, .paper-body p { overflow-wrap: anywhere; }
 
 /* ── Sidebar demo card + pop-up phone ─────────────── */

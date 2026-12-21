@@ -1,7 +1,7 @@
 {% assign d = page.demo %}
-{% assign video = site.static_files | where: "path", d.video | first %}
-{% assign gif = site.static_files | where: "path", d.gif | first %}
-{% assign poster = site.static_files | where: "path", d.poster | first %}
+{% assign video = nil %}{% if d.video %}{% assign video = site.static_files | where: "path", d.video | first %}{% endif %}
+{% assign gif = nil %}{% if d.gif %}{% assign gif = site.static_files | where: "path", d.gif | first %}{% endif %}
+{% assign poster = nil %}{% if d.poster %}{% assign poster = site.static_files | where: "path", d.poster | first %}{% endif %}
 {% assign thumb = site.static_files | where: "path", page.thumbnail | first %}
 {% if video or gif %}{% assign has_demo = true %}{% else %}{% assign has_demo = false %}{% endif %}
 <aside class="cs-side" aria-label="Project overview">

@@ -2,19 +2,20 @@
 title: "Threadbook"
 tagline: "My virtual wardrobe, kept like a book: better outfits from what I own, less fashion waste, and more conscious spending on clothes."
 order: 1
-status: "Personal build · not on a store"
+status: "Version 2 in progress · not on a store"
 platform: "Android"
-revised: 2026-11-30
-stack: ["Claude API", "Notion", "MCP", "On-device vision model", "TODO: app framework"]
+revised: 2026-12-21
+build_note: "I'm rebuilding Threadbook on its own backend. Sign-in, the wardrobe and automatic tagging are built and in testing. The stylist agent behind outfit ideas, shopping checks and wardrobe gaps comes next, along with outfit ratings and care labels."
+stack: ["Expo", "React Native", "TypeScript", "Supabase", "pgvector", "Claude API", "Vercel"]
 ai_used: true
-ai_summary: "A model on the phone tags each garment from a photo; Claude suggests outfits from your wardrobe in your own Notion"
+ai_summary: "Claude tags each garment from a photo, and a stylist agent will suggest outfits from what you own"
 thumbnail: /assets/media/threadbook/thumb.svg
 demo:
   video: /assets/media/threadbook/demo.mp4
   poster: /assets/media/threadbook/poster.png
   apk: ""   # e.g. https://github.com/YOU/YOU.github.io/releases/download/wardrobe-v0.1/wardrobe.apk
   apk_sha256: ""
-  apk_note: "You add your own Claude key and connect your own Notion, so no API key ships in the APK."
+  apk_note: "You sign in and add your own Claude key, so no API key ships in the APK."
   caption: "Adding a garment, auto-tagging it, then asking for an outfit suggestion."
 journey:
   moments:
@@ -23,7 +24,8 @@ journey:
       today: "I don't really know what's in my wardrobe."
       steps:
         - { by: me, step: "I photograph each item." }
-        - { by: ai, step: "It's tagged automatically on my phone: type, colour, season.", req: R-01 }
+        - { by: ai, step: "It's tagged in the background: type, colour, season and fabric.", req: R-01 }
+        - { by: me, step: "I check the tags and fix any that are wrong." }
         - { by: app, step: "I can browse and search my virtual wardrobe." }
     - moment: "Picking an outfit"
       group: "At home"
@@ -132,67 +134,86 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-06 | AI can analyse virtual wardrobe to work out what pieces are needed to make better outfits | Functional | Could |
 | R-07 | User can like or dislike outfits recommended by the AI so AI can learn the user's style and tailor its future recommendations | Functional | Should |
 | R-08 | AI running costs stay predictable | Non-functional | Must |
-| R-09 | No developer API keys ship in the app; the user's own key is kept in encrypted storage | Non-functional | Must |
+| R-09 | No developer API keys ship in the app; the user's own key is stored encrypted on the server and never sent back to the phone | Non-functional | Must |
 | R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | Could |
 | R-11 | Outfit photos are cropped to remove the face before being sent to the AI | Non-functional | Must |
+| R-12 | Each person signs in and can only ever see their own wardrobe | Non-functional | Must |
+| R-13 | AI answers are checked against a fixed test set whenever I change a prompt or model | Non-functional | Should |
 
 ## 4. Architecture
 
-Threadbook keeps your wardrobe in **your own Notion**, with each garment's photo stored on its page. The app on your phone handles the camera, the free on-device tagger and a cached copy for fast, offline browsing. **Claude** reads your Notion over MCP to suggest outfits. This follows the "your own Notion" pattern in [the small print]({{ '/small-print/' | relative_url }}#notion).
+Threadbook has its own backend. Your phone handles the camera and the screens. **Supabase** stores the wardrobe and tags each new photo in the background. A **stylist agent** on Vercel will do the styling: it's given tools to look through your wardrobe, and decides for itself what it needs to see.
 
 ```mermaid
-flowchart LR
+flowchart TD
   U[You] --> App[Threadbook app]
-  App -->|new garment photo| Local[On-device model<br/>tagging, supported phones]
-  Local --> App
-  App -->|photo + tags| Notion[(Your Notion<br/>Wardrobe database)]
-  App -->|"what should I wear?"<br/>your own key| Claude[Claude API]
-  Claude <-->|MCP| Notion
-  Claude --> App
-  App -.->|cached copy| Cache[(Phone cache)]
+  App -->|new photo| DB[(Supabase<br/>photos, wardrobe,<br/>outfit log)]
+  DB -->|new item starts it| T[Tagging function]
+  T <-->|photo in, tags out| H[Claude Haiku]
+  T -->|tags| DB
+  DB -->|live update| App
+  App -->|what should I wear?| A[Stylist agent<br/>on Vercel]
+  A <-->|search, photos,<br/>wear history| DB
+  A <--> C[Claude]
+  A --> WX[Weather]
 ```
 
-| Layer | Choice | Why |
-|---|---|---|
-| Data | A *Wardrobe* database in your own Notion, one page per garment with its photo and tags | Your wardrobe lives in an account you own, syncs across devices, and doubles as a gallery you can browse in Notion |
-| Photos | Resized on the phone, then uploaded to the garment's Notion page | Keeps each photo well under Notion's 5 MB free-plan limit, so a whole wardrobe fits |
-| Tagging | On-device model on supported phones; Claude on other phones | Free, instant tagging where the phone can do it |
-| Outfits | Claude with your own key, connected to Notion through MCP | Claude can search your wardrobe, check what you've worn and look at photos when it needs to |
-| Cache | A copy on the phone | Notion's photo links expire after about an hour, so the app keeps its own copy for speed and offline use |
-| Hosting | None | Nothing for me to run, and your wardrobe never reaches me |
-
-> Check this matches what you build. Which on-device model will you use, and what is the app built with?
-{: .todo }
+| Layer | Choice | Why | Status |
+|---|---|---|---|
+| App | Expo and React Native | One TypeScript codebase, and I could keep the screens from version 1 | Built, new screens still being connected |
+| Accounts | Supabase sign-in, with row-level security | The database itself makes sure you only see your own clothes (R-12) | Built |
+| Photos | A private Supabase storage bucket | Photos open only through links that expire | Built |
+| Wardrobe | Postgres, with pgvector for searching by similarity | Garments, outfits and wear counts belong in a proper database | Built |
+| Tagging | A Supabase function that runs when a photo arrives | You can photograph a pile of clothes without waiting for each one (R-01) | Deployed, in testing |
+| Your Claude key | Encrypted in Supabase Vault | The phone can save a key but never read it back (R-09) | Built |
+| Stylist agent | Anthropic's SDK, on Vercel | Outfit ideas, shopping checks and wardrobe gaps (R-02, R-03, R-06) | Next |
+| Photo questions | One Claude call each, no agent | Outfit ratings and care labels (R-04, R-10) | Next |
+| Tracing and test sets | A record of every agent step, and a fixed set of test questions | To see what the agent did, what it cost and whether a change made it better (R-13) | Planned |
 
 ## 5. Solution design
 
-The main design choices were where each piece of work runs, and where the wardrobe lives.
+### What I tried first
+
+Version 1 kept the wardrobe in your own Notion and worked out colours on the phone. I built it and found two problems:
+
+- **Photos went on a round trip.** Each one was uploaded to Notion, then downloaded again because Notion's links expire after about an hour. The AI never read from Notion at all, so it had become an awkward photo store.
+- **Tagging took two steps.** The phone could only manage colour, so you had to press another button to get Claude to fill in the rest.
 
 | Option | Pros | Cons | Decision |
 |---|---|---|---|
-| A. Everything through a cloud LLM | Simplest to build | Pay for every photo tagged; every photo leaves the phone | Rejected |
-| B. Everything on the device | Free to run, private | A small model can't reason across a whole wardrobe | Rejected |
-| C. Hybrid, through my own server proxy | Each task goes to the cheapest model that can do it | I'd hold the API key and pay for everyone's outfits | Previous version |
-| **D. Hybrid, with your own Notion and your own key** | Cheapest model per task, your wardrobe in an account you own, nothing for me to host | Needs a Notion account and a Claude key | **Chosen** |
+| A. Your own Notion, with some tagging on the phone | Nothing for me to host | The two problems above | Version 1 |
+| B. Everything on the phone | Private, works offline | One phone only, and nowhere to run an agent | Rejected |
+| **C. A hosted backend with a stylist agent** | One smooth tagging step, wardrobe search, and an agent that can explore | I look after people's photos, so security matters much more | **Chosen** |
+{: .options }
 
-How the design meets the non-functional requirements:
-- **R-08 (cost):** tagging runs on the phone where it can, so it's free per photo. Outfit requests use your own key, and the app keeps each request small (see [the two reasoning patterns]({{ '/small-print/' | relative_url }}#app-remembers)).
-- **R-09 (keys):** no key of mine ships in the app. Your own Claude key is stored in the phone's encrypted storage.
+Where I can, I leave your data with you. [The small print]({{ '/small-print/' | relative_url }}#cloud-private) explains when I host it instead, and how it's protected.
+
+### How it meets the non-functional requirements
+
+- **R-08 (cost):** each person uses their own Claude key. Tagging uses Haiku, Claude's small and inexpensive model, and the cost of every run is recorded. The agent will fetch only the clothes it needs, not the whole wardrobe.
+- **R-09 (keys):** your key is encrypted on the server, used only to run your own requests, and never sent back to the phone.
+- **R-12 (privacy):** the rule that you only see your own wardrobe lives in the database, so a bug in a screen can't get round it.
 
 ## 6. AI integration
 
 Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and how cost and risk are kept in check.
 
-> **Garment tagging → on-device model, not Claude.**
-> Tagging happens for every photo, it's repetitive, and the output is narrow (category, colour, season). Sending each photo to a frontier model would mean paying for reasoning the task doesn't need.
-> *TODO: add your real reasons (cost, speed, offline use, photo privacy) and which model you used.*
+> **Garment tagging → Claude Haiku, in the background.**
+> Tagging happens for every photo, it's repetitive, and the answer is narrow. So it goes to a small model with a fixed answer format, and you check the result. The same step turns the tags into an *embedding*, a list of numbers that lets the app find similar clothes. That part uses a small open model (gte-small) that runs inside Supabase.
 {: .ai-decision }
 
-> **Outfit suggestions → Claude, connected to your Notion.**
-> Putting outfits together for an occasion or the weather needs reasoning across the whole wardrobe, so this is where a frontier model is worth paying for. Claude reads your *Wardrobe* database over MCP, and can look at garment photos when it needs to judge colour or texture.
+> **Outfit suggestions → an agent with tools.** *Next to be built.*
+> For *"what should I wear to a garden wedding on Saturday?"*, the agent can check the weather, search the wardrobe, look at a few photos, and see what I wore last time. Sending my whole wardrobe with every question would cost more, and get worse as the wardrobe grows. How this works is in [the small print]({{ '/small-print/' | relative_url }}#app-remembers).
 {: .ai-decision }
 
-> **Token costs.** Before committing, I worked out the cost per request and per month. It came out lower than I'd expected.
-> *TODO: show the sum: tokens in and out per request × price × requests per day = £ per month.*
+> **Not everything needs an agent.** Rating an outfit or reading a care label is one photo and one answer, so each is a single request to Claude.
 {: .ai-decision }
 
+> **Token costs.** Before committing, I worked out the cost per request and per month. It came out lower than I'd expected. Real figures from the recorded runs will go here once the agent is working.
+{: .ai-decision }
+
+> **Checking it's any good.** I'm planning two test sets, one for tagging and one for outfits. They'll show whether Haiku is accurate enough, or whether some tags need a bigger model.
+{: .ai-decision }
+
+> **Where I deliberately didn't use AI.** Spend, wears per item and unworn clothes are sums, so the database does them. They're instant, free and always add up.
+{: .not-ai }
