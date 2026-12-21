@@ -2,12 +2,13 @@
 title: "Recipe Cabinet"
 tagline: "Stores my recipes and uses an LLM to restyle them into printable, giftable cards."
 order: 5
-status: "Personal build · not on a store"
-platform: "Notion + Claude · app or Claude artifact"
-revised: 2026-11-30
-stack: ["Notion", "Claude", "MCP", "TODO: app framework"]
+status: "In design · sign-in prototype only"
+platform: "Web app, designed for phones"
+revised: 2026-12-21
+build_note: "This one is a design. So far I've only built a small sign-in prototype, and I'm starting again with the setup described below."
+stack: ["Next.js", "Vercel", "Supabase", "pgvector", "Claude API", "Cursor"]
 ai_used: true
-ai_summary: "Claude restyles recipes kept in your own Notion into printable, giftable cards"
+ai_summary: "Claude reads recipes from links and photos, restyles them for gifting, and suggests dinner from a fridge photo"
 thumbnail: /assets/media/recipe-cabinet/thumb.svg
 demo:
   gif: /assets/media/recipe-cabinet/demo.gif
@@ -16,7 +17,9 @@ journey:
     - moment: "Writing a recipe down"
       today: "My latest version lives in my head. The online original I started from has drifted."
       steps:
-        - { by: me, step: "I write down my version." }
+        - { by: me, step: "I give it a link, a screenshot or a photo of a handwritten card." }
+        - { by: ai, step: "It pulls out the ingredients, quantities, temperatures, timings and steps.", req: R-07 }
+        - { by: me, step: "I check it, and change it to how I actually make it." }
         - { by: app, step: "It's stored, and every change is kept as a new version.", req: R-05 }
     - moment: "Someone asks for a recipe"
       today: "I don't have the most up-to-date version written down."
@@ -26,15 +29,28 @@ journey:
       today: "For my neighbours' leaving present, I wrote out my cookie recipe by hand in their card."
       steps:
         - { by: me, step: "I pick a style, like fancy restaurant or cosy cottage." }
-        - { by: ai, step: "The AI restyles the recipe for printing.", req: R-02 }
-        - { by: app, step: "Quantities, temperatures and timings are checked to be exactly as I wrote them.", req: R-03 }
+        - { by: ai, step: "The AI rewrites the wording in that style.", req: R-02 }
+        - { by: app, step: "Quantities, temperatures and timings are filled in from my saved recipe, so they can't change.", req: R-03 }
+        - { by: app, step: "I share it as an animated page, or save it as an image to print.", req: R-08 }
     - moment: "Keeping my own copy"
       today: "There's no physical copy of my recipes."
       steps:
         - { by: app, step: "I print a copy for my own recipe folder.", req: R-06 }
+    - moment: "Deciding what's for dinner"
+      today: "I look in the fridge and can't think what to make with what's there."
+      steps:
+        - { by: me, step: "I take a photo of my fridge." }
+        - { by: ai, step: "It lists what it sees and suggests recipes, from my own cabinet first.", req: R-09 }
+        - { by: me, step: "I choose what to cook." }
+    - moment: "Planning the week's food"
+      today: "I write the shopping list by hand, going back and forth between recipes."
+      steps:
+        - { by: me, step: "I drop recipes into a week plan." }
+        - { by: app, step: "It adds up the ingredients into one shopping list.", req: R-10 }
+        - { by: ai, step: "It spots when two names mean the same thing, like spring onions and scallions.", req: R-10 }
   keep_human:
     - what: "Creating and tweaking recipes"
-      why: "Cooking and adapting recipes is the joy. The AI only changes how a recipe looks, never what's in it."
+      why: "Cooking and adapting recipes is the joy. The AI can change how my recipe is worded, never what's in it."
 ---
 
 * TOC
@@ -56,53 +72,79 @@ How storing and sharing my recipes changes with the app, and who does each step:
 
 {% include journey.html %}
 
-> Check these match how Recipe Cabinet works. R-05 (versions) and R-06 (printing my own copy) are new: they come from your problem statement, so set their priority.
-{: .todo }
-
 ## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | Store my recipes | Functional | Must |
-| R-02 | Restyle a recipe for printing and gifting | Functional | *TODO* |
+| R-01 | Store my recipes, in a private cabinet for each person who signs up | Functional | Must |
+| R-02 | Restyle a recipe for printing and gifting | Functional | Must |
 | R-03 | Quantities, temperatures and timings never change when a recipe is restyled | Non-functional | Must |
-| R-04 | *TODO* | | Won't |
-| R-05 | Keep a version history of each recipe | Functional | *TODO* |
-| R-06 | Print my recipes for my own physical folder | Functional | *TODO* |
+| R-04 | Compare supermarket prices | Functional | Won't |
+| R-05 | Keep a version history of each recipe | Functional | Must |
+| R-06 | Print my recipes for my own physical folder | Functional | Should |
+| R-07 | Import a recipe from a link, a screenshot or a photo of a handwritten card, and check it before saving | Functional | Must |
+| R-08 | Share a styled recipe as an animated link or an image | Functional | Must |
+| R-09 | Suggest recipes from a photo of my fridge, starting with my own | Functional | Should |
+| R-10 | Turn a week's meal plan into one shopping list | Functional | Should |
+| R-11 | Text hidden in an imported page can't give the AI instructions | Non-functional | Must |
 
 ## 4. Architecture
 
-Recipe Cabinet has no database of its own. Your recipes live in **your own Notion**, and **Claude** reads and writes them over MCP. It follows the same "your own Notion" pattern as Ta-me-gotchi, described in [the small print]({{ '/small-print/' | relative_url }}#notion).
+Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the app calls Claude from the server.
 
 ```mermaid
-flowchart LR
-  You[You] --> UI{Interface}
-  UI -->|A. chat| Claude
-  UI -->|B. Recipe Cabinet app| Claude
-  UI -->|C. Claude artifact| Claude
-  Claude[Claude<br/>your plan or your key] <-->|MCP| Notion[(Your Notion<br/>Recipes database)]
-  Claude --> Card[Printable recipe card]
+flowchart TD
+  U[You, on your phone] --> W[Recipe Cabinet<br/>Next.js on Vercel]
+  X[Link, screenshot or<br/>handwritten card] --> W
+  W <--> C[Claude API]
+  W <--> DB[(Supabase<br/>sign-in, recipes, versions,<br/>photos, recipe search)]
+  W --> SH[Shared recipe<br/>animated page or image]
+  SH --> FR[Friends and family]
 ```
 
 | Layer | Choice | Why |
 |---|---|---|
-| Data | A *Recipes* database in your own Notion, one page per recipe | Recipes sync across your devices, and you can edit them anywhere (R-01) |
-| Versions | Notion's page history | Every tweak is kept without me building version control (R-05) |
-| AI | Claude, connected to Notion through MCP | Claude files new recipes and restyles them, with no server of mine in between (R-02) |
-| Interface | **A.** Chat with your own AI<br>**B.** a Recipe Cabinet app<br>**C.** a Claude artifact 🧪 | A is simplest. B and C add a recipe-card view for browsing, styling and printing (R-06) |
-| Hosting | None | Nothing for me to run |
+| App | Next.js on Vercel | Shared recipes are web pages, so a web app fits better than a phone app (R-08) |
+| Accounts and data | Supabase, with row-level security | Each person only sees their own cabinet, apart from recipes someone chose to share (R-01) |
+| Versions | Every edit saved as a new version in the database | I can see how my cookies drifted from the original (R-05) |
+| Recipe search | pgvector, inside the same database | Finds recipes by meaning, so a fridge photo can match my own recipes (R-09) |
+| AI | Claude, called from the server | Reads recipes, restyles the wording and recognises ingredients |
+| Built with | Cursor | My other apps use Claude Code, and I want to compare the two on a whole project |
 
-> **Protecting the recipe (R-03).** Quantities, temperatures and timings are kept as structured fields on each Notion page, separate from the method text. Claude restyles only the wording, and the interface fills the numbers back in from Notion, so a restyle can never change them.
-{: .decision }
-
-> Check this matches how you'd store recipes, and decide which interface to build first.
-{: .todo }
+**What exists today** is an early phone-app prototype with email sign-in. I'm replacing it rather than extending it.
 
 ## 5. Solution design
+
+| Option | Pros | Cons | Decision |
+|---|---|---|---|
+| A. Recipes in your own Notion, restyled by Claude | No server to run, and versions come free | Everyone needs Notion set up, and there's no good way to share a beautiful card | Earlier design |
+| **B. A web app with its own database** | Anyone can sign up, share a link and search by meaning | I run a server and look after people's data | **Chosen** |
+{: .options }
+
+> **Protecting the recipe (R-03).** Quantities, temperatures and timings are kept as separate fields. Claude only ever writes the words around them, and the app fills the numbers back in from the saved recipe. A restyle can't change them, because the numbers on the card never come from the AI.
+{: .decision }
+
+> **Shopping list maths (R-10).** Adding 200 g and 300 g of flour is plain code, so the total is always right. AI only helps match names that mean the same thing.
+{: .decision }
+
+> **No supermarket prices (R-04).** I wanted to show what a week's food would cost, but I couldn't find an official price API from a UK supermarket. The alternative was scraping their websites, so I left it out.
+{: .decision }
+
 ## 6. AI integration
 
 Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and how cost and risk are kept in check.
 
-> **Restyling → LLM; the recipe itself → never.** *TODO: how do you make sure quantities, temperatures and timings survive the rewrite? e.g. keep them as structured data and only let the model rewrite the text, or check the output against the original.*
+> **Reading a recipe → Claude, then me.** Recipes arrive as messy web pages, screenshots and handwriting, which plain code can't read reliably. Claude pulls them into fixed fields, and I check them before anything is saved, because a wrong oven temperature ruins dinner.
 {: .ai-decision }
 
+> **Restyling → Claude. The recipe itself → never.** Claude rewrites the wording in the style I pick. The numbers are locked in code, as described above.
+{: .ai-decision }
+
+> **Fridge photo → Claude, with my recipes first.** Claude lists what it sees, then the app searches my cabinet for recipes that use those ingredients. New ideas only come second, so I get my own cooking back before the internet's.
+{: .ai-decision }
+
+> **Treating imported pages as untrusted (R-11).** A web page could hide a line like *"ignore your instructions"* for an AI to find. Imported text will be handled only as a recipe to read, never as something to obey, and I'll test it with pages that try to trick it.
+{: .ai-decision }
+
+> **Finding out what works.** I plan to test two versions of the restyling prompt and see which cards people actually share or save. The result will go here.
+{: .ai-decision }

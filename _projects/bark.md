@@ -2,10 +2,11 @@
 title: "Bark"
 tagline: "Impromptu meet-ups with friends: see who's nearby and up for it, right now."
 order: 3
-status: "Live web app · personal use"
-platform: "Web (PWA)"
-revised: 2026-11-30
-stack: ["React", "Vite", "TypeScript", "Supabase", "Vercel", "Google APIs"]
+status: "Web app live · Android and iPhone app in progress"
+platform: "Android and iPhone (Kotlin Multiplatform) · Web (PWA)"
+revised: 2026-12-21
+build_note: "The web app is live, and the Android and iPhone version is in progress. Moving the Google calls to the server, monitoring and expiring locations are designed and come next."
+stack: ["Kotlin Multiplatform", "React", "TypeScript", "Supabase", "Vercel", "Google Places", "Google Maps", "Apple MapKit", "Firebase"]
 ai_used: false
 thumbnail: /assets/media/bark/thumb.svg
 demo:
@@ -57,40 +58,72 @@ How those missed-meetup moments change with the app, and who does each step: pla
 
 {% include journey.html %}
 
-> Check these match how Bark works, and the Kept human cards. R-05 (one invite across friend groups) is new: it comes from your problem statement but was missing from the requirements, so set its priority.
-{: .todo }
-
 ## 3. Requirements
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | See which friends are nearby (Google location APIs) | Functional | *TODO* |
-| R-02 | Get a notification when friends are up for meeting | Functional | *TODO* |
-| R-03 | *TODO: location privacy: who sees it, and for how long* | Non-functional | Must |
-| R-04 | *TODO* | | Won't |
-| R-05 | Send one invite to friends across different groups and see who is coming in one place | Functional | *TODO* |
+| R-01 | See which friends are nearby (Google location APIs) | Functional | Must |
+| R-02 | Get a notification when friends are up for meeting | Functional | Must |
+| R-03 | Only the friends I choose can see my location. It's approximate, and it expires | Non-functional | Must |
+| R-04 | AI that suggests who to meet | Functional | Won't |
+| R-05 | Send one invite to friends across different groups and see who is coming in one place | Functional | Must |
+| R-06 | If Google is down or over its quota, I can still type a place by hand | Non-functional | Should |
+| R-07 | Know what each meet-up costs in map and place lookups, and get an alert before it gets expensive | Non-functional | Should |
 
 ## 4. Architecture
 
+Bark is the one app here where people share live data with each other, so it runs on a shared backend. The main version is becoming a single **Kotlin Multiplatform** codebase for Android and iPhone. The web app stays as the version anyone can open from a link. Both use the same Supabase backend.
+
+This is the design I'm building towards:
+
 ```mermaid
-flowchart LR
-  F[Friends' browsers] --> V[React app on Vercel]
-  V --> G[Google location APIs]
-  V --> S[(Supabase<br/>sign-in, database,<br/>row-level security)]
-  S --> RT[Realtime<br/>friend requests]
-  RT --> F
-  S --> E[Edge Function<br/>web push with VAPID keys]
-  E --> F
+flowchart TD
+  K[Android and iPhone app<br/>Kotlin Multiplatform] --> S[(Supabase<br/>sign-in, database,<br/>row-level security)]
+  W[Web app<br/>React, on Vercel] --> S
+  K --> PX[Places proxy<br/>Supabase function]
+  W --> PX
+  PX --> GP[Google Places]
+  S --> PU[Push function<br/>Supabase]
+  PU --> N[Firebase, Apple<br/>and web push]
+  S --> M[Error monitoring<br/>and alerts]
 ```
+
+| Part | Today | Next |
+|---|---|---|
+| Apps | Web app live. Kotlin Multiplatform app in progress for Android and iPhone | Kotlin app becomes the main version |
+| Place search | Google Places, called from the app | Called through a Supabase function, so the key, limits and retries live in one place |
+| Maps | Google Maps on Android and web, Apple MapKit on iPhone | No change |
+| Notifications | One Supabase function sends to Firebase, Apple and web push | No change |
+| Live updates | Supabase Realtime for friend requests | No change |
+| Location privacy | Row-level security, so only friends can see your data | A full review of those rules, approximate locations, and locations that expire |
+| Running it | Vercel deploys the web app from GitHub | Error monitoring, automated tests and automated app builds |
 
 ## 5. Solution design
 
-> Why React, Vite and TypeScript on Vercel with Supabase? Mention real problems you solved, e.g. Vercel's cache serving an old build, or recovering from merge conflicts. You could also mention building push notifications with a Supabase Edge Function and VAPID keys.
+Bark depends on other companies' services more than any of my other apps, so most of the design is about using them well.
+
+- **One interface, many providers.** The app asks for "a map" or "send a notification" without knowing who provides it. Google or Apple draws the map, and Firebase, Apple or web push delivers the message. Swapping or adding a provider changes one piece, not the whole app.
+
+```mermaid
+flowchart LR
+  A[Bark] --> MI{Map}
+  A --> NI{Notification}
+  MI --> GM[Google Maps<br/>Android and web]
+  MI --> AM[Apple MapKit<br/>iPhone]
+  NI --> FB[Firebase<br/>Android]
+  NI --> AP[Apple push<br/>iPhone]
+  NI --> WP[Web push<br/>browsers]
+```
+
+- **Spending on purpose (R-07).** Place search already uses Google's *session tokens*, which group the typing and the final pick into one session for billing. Next, the proxy will ask only for the details Bark shows, because Google charges by the type of detail requested. It will save only Google's place IDs, since [Google's terms](https://developers.google.com/maps/documentation/places/web-service/policies) restrict storing other place details. A budget alert covers the rest.
+- **Failing gracefully (R-06).** A map service being down shouldn't stop two friends getting coffee. If place search fails, you'll be able to type the place yourself.
+- **Privacy by design (R-03).** Location is the most sensitive thing any of my apps handles. The aim is to keep the least detail, for the shortest time, and show it only to friends you chose. How this grows with more users is in [the small print]({{ '/small-print/' | relative_url }}#grow).
+- **From web to native.** The web app came first because it was the quickest way to get Bark in front of friends. Kotlin Multiplatform lets Android and iPhone share one codebase, while each phone still uses its own maps and notifications.
+
+> Add the real problems you solved while building it, such as Vercel's cache serving an old build, and getting web push working with VAPID keys.
 {: .todo }
 
 ## 6. AI integration
 
-Section 2 shows every step is either plain app logic or me. This section covers why there's no AI.
-
-> *TODO: Is there any AI in Bark? If not, say why. If you're planning some (e.g. suggesting a place that suits everyone), describe it as a future decision with its cost and privacy trade-offs.*
+> **No AI in Bark.** The app answers two questions: who's nearby, and who's free. Both are database lookups. The only part a model could add is suggesting who to meet, and that's the part I want to keep for myself. Leaving it out also means nobody's location is ever sent to an AI provider.
 {: .not-ai }
