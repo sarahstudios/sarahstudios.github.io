@@ -1,0 +1,37 @@
+---
+layout: default
+plain: true
+title: "Trying new things"
+tagline: "What I made with each new Claude or AI feature, and how it went."
+permalink: /trying-new-things/
+---
+<div class="front">
+  <h1>Trying new things</h1>
+  <p class="front-lede">When a new Claude or AI feature drops, I find something to make with it and write down how it went.</p>
+
+  {% if site.trying and site.trying.size > 0 %}
+  {% assign posts = site.trying | sort: "date" | reverse %}
+  {% for post in posts %}
+  {% if forloop.first %}
+  <a class="post-card" href="{{ post.url | relative_url }}">
+    {% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="">{% endif %}
+    <div class="post-card-text">
+      <p class="post-meta">{{ post.feature }}, {{ post.date | date: "%B %Y" }}</p>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.summary }}</p>
+      <p class="post-more">Read the post</p>
+    </div>
+  </a>
+  {% if posts.size > 1 %}<ul class="post-list">{% endif %}
+  {% else %}
+    <li><a href="{{ post.url | relative_url }}">
+      <p class="post-meta">{{ post.feature }}, {{ post.date | date: "%B %Y" }}</p>
+      <h2>{{ post.title }}</h2>
+    </a></li>
+  {% endif %}
+  {% endfor %}
+  {% if posts.size > 1 %}</ul>{% endif %}
+  {% else %}
+  <p class="front-lede">The first post is on its way.</p>
+  {% endif %}
+</div>

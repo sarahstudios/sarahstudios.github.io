@@ -8,6 +8,10 @@ revised: 2026-12-21
 stack: ["Kotlin", "Jetpack Compose", "Glance widget", "WorkManager", "DataStore", "Usage Access (UsageStatsManager)"]
 ai_used: false
 thumbnail: /assets/media/scroll-bureau/thumb.svg
+card:
+  featured: true
+  status: "In closed testing on Google Play"
+  colour: "#e3eeee"
 demo:
   video: /assets/media/scroll-bureau/demo.mp4
   poster: /assets/media/scroll-bureau/poster.jpg

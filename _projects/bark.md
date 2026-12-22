@@ -9,6 +9,10 @@ build_note: "The web app is live, and the Android and iPhone version is in progr
 stack: ["Kotlin Multiplatform", "React", "TypeScript", "Supabase", "Vercel", "Google Places", "Google Maps", "Apple MapKit", "Firebase"]
 ai_used: false
 thumbnail: /assets/media/bark/thumb.svg
+card:
+  line: "See which friends are nearby and up for it, right now."
+  status: "Web app live"
+  colour: "#e8ecdf"
 demo:
   gif: /assets/media/bark/demo.gif
   live: ""

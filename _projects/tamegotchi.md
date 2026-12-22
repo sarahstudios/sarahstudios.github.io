@@ -10,6 +10,10 @@ stack: ["Claude", "Claude skill", "MCP server (Python)", "Notion", "Vercel", "Ko
 ai_used: true
 ai_summary: "A Claude coach logs food and exercise in your own Notion and builds plans, with health limits checked in code"
 thumbnail: /assets/media/pet-tracker/thumb.svg
+card:
+  line: "A health tracker for yourself, inspired by the retro Tamagotchi."
+  status: "Working on my phone"
+  colour: "#f3e3ea"
 demo:
   video: /assets/media/pet-tracker/demo.mp4
 journey:
