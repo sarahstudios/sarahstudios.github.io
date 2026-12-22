@@ -39,7 +39,9 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .site-top nav { display: flex; flex-wrap: wrap; column-gap: 26px; }
 .site-top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
 .site-top nav a:hover, .site-top .on { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.site-top .site-name { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+/* Monogram, like a maker's mark pressed into the bottom of a pot */
+.site-top .site-name { justify-content: center; width: 44px; height: 44px; border: 1.5px solid var(--accent); border-radius: 50%; color: var(--accent); font: 600 1.05rem/1 var(--serif); letter-spacing: .02em; transition: background .15s, color .15s; }
+.site-top .site-name:hover { background: var(--accent); color: #fff; }
 
 /* ── Home and "Trying new things" ──────────────────── */
 .front { max-width: 1120px; margin: 0 auto; padding: 16px 24px 0; }
