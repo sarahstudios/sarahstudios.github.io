@@ -48,7 +48,7 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .front h1 { margin: 0; max-width: 18em; font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.12; text-wrap: balance; }
 .front-lede { margin: 20px 0 0; max-width: 60ch; font-size: 1.1rem; color: #4a4741; text-wrap: pretty; }
 
-.post-card:hover h2, .post-list a:hover h2, .tile:hover h2, .feed li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.post-card:hover h2, .post-list a:hover h2, a.tile:hover h2, .feed li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* Intro beside the blog feed */
 .opening { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); gap: 28px 56px; align-items: center; }

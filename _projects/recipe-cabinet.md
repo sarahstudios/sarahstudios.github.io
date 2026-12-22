@@ -10,6 +10,7 @@ stack: ["Next.js", "Vercel", "Supabase", "pgvector", "Claude API", "Cursor"]
 ai_used: true
 ai_summary: "Claude reads recipes from links and photos, restyles them for gifting, and suggests dinner from a fridge photo"
 thumbnail: /assets/media/recipe-cabinet/thumb.svg
+coming_soon: true  # Locks this page. Delete this line when the write-up is ready.
 card:
   line: "Keeps my recipes and restyles them into giftable cards."
   status: "In design"

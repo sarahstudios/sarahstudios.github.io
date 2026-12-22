@@ -60,14 +60,14 @@ coming_next: "printing the mould and pressing some clay into it"
     </a>
     {% endif %}{% endfor %}
     {% for p in projects %}{% unless p.card.featured %}
-    <a class="tile" href="{{ p.url | relative_url }}" style="background: {{ p.card.colour }}">
+    {% if p.coming_soon %}<div class="tile" style="background: {{ p.card.colour }}">{% else %}<a class="tile" href="{{ p.url | relative_url }}" style="background: {{ p.card.colour }}">{% endif %}
       <img src="{{ p.thumbnail | relative_url }}" alt="">
       <div class="tile-text">
         <h2>{{ p.title }}</h2>
         <p>{{ p.card.line | default: p.tagline }}</p>
-        <p class="tile-status">{{ p.card.status }}</p>
+        <p class="tile-status">{{ p.card.status }}{% if p.coming_soon %} · Write-up coming soon{% endif %}</p>
       </div>
-    </a>
+    {% if p.coming_soon %}</div>{% else %}</a>{% endif %}
     {% endunless %}{% endfor %}
   </section>
 </div>
