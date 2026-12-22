@@ -96,11 +96,15 @@ Then there's the part that really got me. It built a little workshop where I cou
 | Designed in | Shapr3D | Claude |
 | Time spent designing | 3 hours, then I imported a canelé instead | 4 minutes |
 | Goes before it was right | 4 | 1 prompt so far |
-| Printing time | 3 hours | Not printed yet |
+| Printing time | 3 hours | About 4.5 hours (estimate) |
+
+I've opened Claude's file in Bambu Studio and sliced it, so it's ready to print. The estimate is about 4.5 hours for both parts, which is longer than my 3 hours. So the time I've saved is all in the design.
+
+{% include post-image.html src="sliced-in-bambu-studio.jpg" w="1395" h="927" alt="Bambu Studio showing the sliced mould and canelé on one print bed, with a total time of 4 hours 28 minutes and 173.13 g of filament" caption="Claude's mould and canelé, sliced in Bambu Studio. Total time: 4 hours 28 minutes." %}
 
 I still have one big question. **Does it make a good cup?** A mould can look perfect on screen and still be no use with clay, so the real test is the cup that comes out of it.
 
-It isn't a perfectly fair race. I've made this mould once already, so my prompt starts with everything I learnt the first time, including that two halves tear the clay. Claude doesn't have to find that out for itself. And only the design should get faster: 3D Builds gives me [a file to open in my printer's software](https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds), and after that the printing, pressing and firing are the same as before.
+It isn't a perfectly fair race. I've made this mould once already, so my prompt starts with everything I learnt the first time, including that two halves tear the clay. Claude doesn't have to find that out for itself. And only the design should get faster: 3D Builds gives me [a file to open in my printer's software](https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds), and after that the printing, pressing and firing are the same steps as before.
 
 ## Print your own
 
