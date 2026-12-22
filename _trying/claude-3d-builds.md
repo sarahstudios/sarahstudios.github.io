@@ -1,9 +1,12 @@
 ---
 layout: page
 title: "New feature, what can I make with it?"
-eyebrow: "Blog · 22 December 2026"
+eyebrow: "Trying new things · 22 December 2026"
 tagline: "I gave Claude 3D Builds a job I'd already done the long way: the mould for my canelé cups."
-permalink: /blog/claude-3d-builds/
+feature: "Claude 3D Builds"
+summary: "I asked Claude to remake the mould for my canelé cups in one prompt. The design took it 4 minutes."
+date: 2026-12-22
+thumbnail: /assets/media/blog/claude-3d-builds/finished-glazed-cup.jpg
 media: /assets/media/blog/claude-3d-builds/
 ---
 

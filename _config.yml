@@ -24,6 +24,9 @@ collections:
   projects:
     output: true
     permalink: /projects/:name/
+  trying:
+    output: true
+    permalink: /trying-new-things/:name/
 
 defaults:
   - scope:
