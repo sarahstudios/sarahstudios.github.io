@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
+{% if page.coming_soon %}
+{% include coming-soon.html %}
+{% else %}
 <article class="paper page-doc">
   <div class="wrap">
     <div class="cs-grid">
@@ -40,3 +43,4 @@ layout: default
     update(); window.addEventListener('scroll', update, { passive: true });
   })();
 </script>
+{% endif %}

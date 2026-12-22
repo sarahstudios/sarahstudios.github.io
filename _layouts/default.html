@@ -29,7 +29,7 @@
       <a href="https://github.com/{{ site.github }}">GitHub</a>
       {% if site.makerworld %}<a href="{{ site.makerworld }}">MakerWorld</a>{% endif %}
       {% if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
-      <a class="small-print-link" href="{{ '/small-print/' | relative_url }}">The small print</a>
+      {% assign small_print = site.html_pages | where: "url", "/small-print/" | first %}{% unless small_print.coming_soon %}<a class="small-print-link" href="{{ '/small-print/' | relative_url }}">The small print</a>{% endunless %}
     </nav>
   </footer>
 

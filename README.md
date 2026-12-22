@@ -22,7 +22,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
   - `{: .todo }` — yellow box. **Delete all of these before you share the link.**
 - Diagrams: a ```` ```mermaid ```` code block renders as a diagram.
 - `order:` sets the position on the home page. The project with `card: featured: true` goes first, in the wide card.
-- `coming_soon: true` locks a project: its page shows only a "coming soon" note, its home-page card and small-print name stop being links, and Google is asked to leave it out. Delete the line when the write-up is ready. The Markdown file itself is still readable in this public repo.
+- `coming_soon: true` locks a project or the small print (the footer link disappears too): its page shows only a "coming soon" note, its home-page card and small-print name stop being links, and Google is asked to leave it out. Delete the line when the write-up is ready. The Markdown file itself is still readable in this public repo.
 - `card:` holds the home-page card's short `line`, `status` and background `colour`.
 - Posts in `_trying/` appear in the home page feed and on The Curiosity Blog page, newest first. The "Coming next" line is `coming_next:` at the top of `index.html`; leave it empty to hide it.
 - Posts use `layout: post`. Blocks to reuse: `post-columns` (two columns), `post-pair` (a picture or video with its words beside it), and `post-steps` with `post-step` blocks plus `{% include post-steps.html label="..." %}` (one step at a time). See `_trying/claude-3d-builds.md`.

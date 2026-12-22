@@ -4,6 +4,7 @@ title: "The small print"
 eyebrow: "Across all my apps"
 tagline: "How I structure my apps: the options I choose between for storing your data and running the AI, why, and how they scale when an app needs to."
 permalink: /small-print/
+coming_soon: true  # Locks this page. Delete this line when it has been reviewed.
 ---
 
 These are small apps I build for myself, and anyone curious is welcome to try them. Each one is built from a few architecture options, chosen around two principles:
