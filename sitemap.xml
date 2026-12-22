@@ -1,0 +1,16 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for p in site.html_pages %}{% unless p.sitemap == false %}
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc></url>
+  {%- endunless %}{% endfor %}
+  {%- for post in site.trying %}
+  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.updated | default: post.date | date: '%Y-%m-%d' }}</lastmod></url>
+  {%- endfor %}
+  {%- for project in site.projects %}
+  <url><loc>{{ project.url | absolute_url }}</loc>{% if project.revised %}<lastmod>{{ project.revised | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
+  {%- endfor %}
+</urlset>
