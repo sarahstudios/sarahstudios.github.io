@@ -451,3 +451,7 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
 .model-views button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .post-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2em 0; }
 .paper-main .paper-body > p ~ h2:first-of-type { margin-top: 2.4em; }
+.post-callout { margin: 2em 0; padding: 24px clamp(20px, 4vw, 32px); border-radius: 16px; background: #f4e6dc; }
+.post-callout p { margin: 0 0 14px; }
+.post-callout p:last-child { margin-bottom: 0; }
+.post-callout .post-callout-title { margin-bottom: 6px; font: 600 1.35rem/1.25 var(--serif); }
