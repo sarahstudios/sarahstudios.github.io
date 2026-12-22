@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "I'm never buying anything again, I'll just 3D print it"
-eyebrow: "Trying new things, 22 December 2026"
+eyebrow: "The Curiosity Blog, 22 December 2026"
 tagline: "I gave Claude 3D Builds a job I'd already done the long way: the mould for my canelé cups."
 feature: "Claude 3D Builds"
 summary: "I asked Claude to remake the mould for my canelé cups in one prompt. The design took it 4 minutes."
