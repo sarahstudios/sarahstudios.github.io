@@ -1,0 +1,41 @@
+{% comment %} A 3D model readers can turn round. The viewer script only loads once the model is nearly on screen. {% endcomment %}
+<figure class="post-figure model-figure">
+<model-viewer src="{{ include.src | prepend: page.media | relative_url }}" poster="{{ include.poster | prepend: page.media | relative_url }}" alt="{{ include.alt | escape }}" camera-controls touch-action="pan-y" interaction-prompt="none" environment-image="legacy" tone-mapping="neutral" exposure="0.9" shadow-intensity="1" shadow-softness="0.8" camera-orbit="20deg 58deg 105%" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 180deg auto"></model-viewer>
+<div class="model-views" role="group" aria-label="Choose a view">
+<button type="button" data-orbit="20deg 58deg 105%" aria-pressed="true">Both parts</button>
+<button type="button" data-orbit="0deg 8deg 105%" aria-pressed="false">Into the mould</button>
+<button type="button" data-orbit="0deg 88deg 105%" aria-pressed="false">From the side</button>
+<button type="button" data-orbit="20deg 150deg 105%" aria-pressed="false">Underneath</button>
+</div>
+<figcaption>{{ include.caption }}</figcaption>
+</figure>
+<script>
+(function () {
+  var figure = document.currentScript.previousElementSibling;
+  var model = figure.querySelector('model-viewer');
+  var buttons = Array.prototype.slice.call(figure.querySelectorAll('button'));
+  function press(button) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === button); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      model.setAttribute('camera-orbit', b.dataset.orbit);
+      press(b);
+    });
+  });
+  model.addEventListener('camera-change', function (e) {
+    if (e.detail.source === 'user-interaction') press(null);
+  });
+  function load() {
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
+    document.head.appendChild(s);
+  }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var watcher = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); load(); }
+  }, { rootMargin: '600px' });
+  watcher.observe(figure);
+})();
+</script>
