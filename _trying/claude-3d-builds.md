@@ -91,7 +91,7 @@ Then there's the part that really got me. It built a little workshop where I cou
 
 <aside class="post-callout" aria-labelledby="try-it-yourself">
 <p class="post-callout-title" id="try-it-yourself">Now have a go yourself</p>
-<p>I’ve made my design public. Look round the model in the Editor, press some clay in Try it, and watch it print in Build it.</p>
+<p>I’ve made my design public. Look round the model in the Editor, press some clay in Try it, and watch it print in Build it. You’ll need to sign in to Claude to open it.</p>
 <p><a class="btn" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi">Play with my mould in Claude</a></p>
 </aside>
 
