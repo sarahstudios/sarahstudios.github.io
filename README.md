@@ -23,7 +23,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 - Diagrams: a ```` ```mermaid ```` code block renders as a diagram.
 - `order:` sets the position on the home page. The project with `card: featured: true` goes first, in the wide card.
 - `card:` holds the home-page card's short `line`, `status` and background `colour`.
-- Posts in `_trying/` appear under the "Trying new things" tab, newest first. The newest also shows under the intro on the home page.
+- Posts in `_trying/` appear in the home page feed and on the "Trying new things" page, newest first. The "Coming next" line is `coming_next:` at the top of `index.html`; leave it empty to hide it.
 
 Before sharing, search the repo for `TODO` to check nothing is left.
 

@@ -16,7 +16,7 @@ permalink: /trying-new-things/
   <a class="post-card" href="{{ post.url | relative_url }}">
     {% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="">{% endif %}
     <div class="post-card-text">
-      <p class="post-meta">{{ post.feature }}, {{ post.date | date: "%B %Y" }}</p>
+      <p class="post-meta">{{ post.date | date: "%-d %B %Y" }} · {{ post.feature }}</p>
       <h2>{{ post.title }}</h2>
       <p>{{ post.summary }}</p>
       <p class="post-more">Read the post</p>
@@ -25,7 +25,7 @@ permalink: /trying-new-things/
   {% if posts.size > 1 %}<ul class="post-list">{% endif %}
   {% else %}
     <li><a href="{{ post.url | relative_url }}">
-      <p class="post-meta">{{ post.feature }}, {{ post.date | date: "%B %Y" }}</p>
+      <p class="post-meta">{{ post.date | date: "%-d %B %Y" }} · {{ post.feature }}</p>
       <h2>{{ post.title }}</h2>
     </a></li>
   {% endif %}

@@ -1,22 +1,49 @@
 ---
 layout: default
 plain: true
+# Shown at the top of the blog feed. Leave empty to hide it.
+coming_next: "printing the mould and pressing some clay into it"
 ---
 <div class="front">
-  <h1>Hi, I'm Sarah. I've been experimenting with Claude and all its new features and tools.</h1>
-  <p class="front-lede">After ten-plus years helping companies get the most out of enterprise software, I'm finding out what I can build with it, starting with the problems in my own day.</p>
+  <div class="opening">
+    <div class="opening-text">
+      <h1>Hi, I'm Sarah.</h1>
+      <p class="opening-lead">I'm exploring how AI can change the way we work, live and build, one everyday problem and one new feature at a time.</p>
+      <p>I've spent the last ten-plus years helping companies get the most out of enterprise software. I sit with clients, work out what their business actually needs, and figure out how to make the software do it. When it really can't, I design the new feature and work with the engineers to get it built. I started out as one of those engineers, so I've seen it from both sides.</p>
+      <p>Lately I've been having fun seeing how fast I can go from idea to working app with AI. Claude Code is my top engineer, and it's superhumanly fast at building. That leaves me the parts I enjoy most: understanding the problem, shaping the solution, and sculpting how it looks and feels.</p>
+    </div>
 
-  {% if site.trying and site.trying.size > 0 %}
-  {% assign posts = site.trying | sort: "date" | reverse %}
-  {% assign post = posts.first %}
-  <a class="latest" href="{{ post.url | relative_url }}">
-    {% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="">{% endif %}
-    <span>
-      <span class="latest-feature">Just tried: {{ post.feature }}</span>
-      <span class="latest-title">{{ post.title }}</span>
-    </span>
-  </a>
-  {% endif %}
+    {% if site.trying and site.trying.size > 0 %}
+    {% assign posts = site.trying | sort: "date" | reverse %}
+    <section class="feed" aria-labelledby="feed-title">
+      <div class="feed-head">
+        <h2 id="feed-title">Trying new things</h2>
+        <a href="{{ '/trying-new-things/' | relative_url }}">All posts</a>
+        <p>What I make with each new Claude or AI feature.</p>
+      </div>
+      <div class="feed-scroll" tabindex="0" role="region" aria-label="Posts, newest first">
+        <ol>
+          {% if page.coming_next and page.coming_next != "" %}
+          <li class="feed-next"><p><strong>Coming next:</strong> {{ page.coming_next }}</p></li>
+          {% endif %}
+          {% for post in posts limit: 10 %}
+          <li{% if forloop.first %} class="feed-newest"{% endif %}>
+            <a href="{{ post.url | relative_url }}">
+              <div>
+                <p class="feed-date">{{ post.date | date: "%-d %B %Y" }}</p>
+                <p class="feed-feature">{{ post.feature }}</p>
+                <h3>{{ post.title }}</h3>
+              </div>
+              {% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="">{% endif %}
+              {% if forloop.first and post.summary %}<p class="feed-summary">{{ post.summary }}</p>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+    {% endif %}
+  </div>
 
   <section class="tiles" id="projects" aria-label="Projects">
     {% assign projects = site.projects | sort: "order" %}
