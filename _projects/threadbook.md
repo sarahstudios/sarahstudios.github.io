@@ -10,6 +10,10 @@ stack: ["Expo", "React Native", "TypeScript", "Supabase", "pgvector", "Claude AP
 ai_used: true
 ai_summary: "Claude tags each garment from a photo, and a stylist agent will suggest outfits from what you own"
 thumbnail: /assets/media/threadbook/thumb.svg
+card:
+  line: "My virtual wardrobe: better outfits from what I own."
+  status: "Version 2 in progress"
+  colour: "#f4e6dc"
 demo:
   video: /assets/media/threadbook/demo.mp4
   poster: /assets/media/threadbook/poster.png

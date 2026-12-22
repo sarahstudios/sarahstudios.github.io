@@ -10,21 +10,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <nav>
-        <a href="{{ '/' | relative_url }}#projects">Projects</a>
-        <a href="{{ '/small-print/' | relative_url }}">The small print</a>
-        <a class="nav-cta" href="#contact">Get in touch</a>
-      </nav>
+{% assign on_projects = false %}{% assign on_trying = false %}
+{% if page.url == '/' or page.collection == 'projects' %}{% assign on_projects = true %}{% elsif page.url contains '/trying-new-things/' %}{% assign on_trying = true %}{% endif %}
+<body{% if page.plain %} class="plain"{% endif %}>
+  <header class="site-top">
+    <div class="site-top-row">
+      <a class="site-name" href="{{ '/' | relative_url }}">{{ site.author }}</a>
+      <a href="#contact">Get in touch</a>
     </div>
+    <nav class="tabs" aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if on_projects %} class="on"{% endif %}{% if page.url == '/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ '/trying-new-things/' | relative_url }}"{% if on_trying %} class="on"{% endif %}{% if page.url == '/trying-new-things/' %} aria-current="page"{% endif %}>Trying new things</a>
+    </nav>
   </header>
 
   <main>
     {{ content }}
   </main>
 
+  {% if page.plain %}
+  <footer class="plain-footer" id="contact">
+    <nav aria-label="Find me">
+      {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
+      <a href="https://github.com/{{ site.github }}">GitHub</a>
+      {% if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
+      <a href="{{ '/small-print/' | relative_url }}">The small print</a>
+    </nav>
+  </footer>
+  {% else %}
   <footer class="site-footer" id="contact">
     <div class="wrap footer-grid">
       <div class="signoff-rule" aria-hidden="true"><span>❦</span></div>
@@ -43,9 +56,11 @@
         {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
         <a href="https://github.com/{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a>
         {% if site.email %}<a href="mailto:{{ site.email }}">Email <span aria-hidden="true">↗</span></a>{% endif %}
+        <a href="{{ '/small-print/' | relative_url }}">The small print <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </footer>
+  {% endif %}
 
   <!-- Renders ```mermaid code blocks as diagrams -->
   <script type="module">

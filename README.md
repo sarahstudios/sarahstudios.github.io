@@ -21,7 +21,9 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
   - `{: .decision }` — grey box, "Design decision" (for non-AI design choices)
   - `{: .todo }` — yellow box. **Delete all of these before you share the link.**
 - Diagrams: a ```` ```mermaid ```` code block renders as a diagram.
-- `order:` sets the position on the home page.
+- `order:` sets the position on the home page. The project with `card: featured: true` goes first, in the wide card.
+- `card:` holds the home-page card's short `line`, `status` and background `colour`.
+- Posts in `_trying/` appear under the "Trying new things" tab, newest first. The newest also shows under the intro on the home page.
 
 Before sharing, search the repo for `TODO` to check nothing is left.
 
