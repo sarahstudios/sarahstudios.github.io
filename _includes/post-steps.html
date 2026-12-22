@@ -1,0 +1,52 @@
+{% comment %} Shows the .post-step blocks just above it one at a time. Without JavaScript they all stay visible. Usage: {% raw %}{% include post-steps.html label="Steps for ..." %}{% endraw %} {% endcomment %}
+<script>
+(function () {
+  var box = document.currentScript.parentElement;
+  var steps = Array.prototype.slice.call(box.querySelectorAll('.post-step'));
+  var bar = document.createElement('div');
+  bar.className = 'post-tabs';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', '{{ include.label | escape }}');
+  function title(step) { return step.querySelector('h3').textContent.trim(); }
+  function show(n, move) {
+    steps.forEach(function (s, i) { s.hidden = i !== n; });
+    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); });
+    if (move) {
+      var heading = steps[n].querySelector('h3');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      if (heading.getBoundingClientRect().top < 0) steps[n].scrollIntoView({ block: 'start' });
+    }
+  }
+  function button(text, onClick, kind) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    if (kind) b.className = kind;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  var tabs = steps.map(function (step, i) {
+    var tab = button('', function () { show(i); });
+    var thumb = document.createElement('img');
+    thumb.src = step.dataset.thumb;
+    thumb.alt = '';
+    var text = document.createElement('span');
+    text.textContent = title(step);
+    tab.append(thumb, text);
+    bar.appendChild(tab);
+
+    var nav = document.createElement('div');
+    nav.className = 'post-step-nav';
+    if (i > 0) nav.appendChild(button('Back', function () { show(i - 1, true); }, 'btn btn-ghost'));
+    if (i < steps.length - 1) {
+      var next = title(steps[i + 1]).replace(/^\d+\.\s*/, '');
+      nav.appendChild(button('Next: ' + next.charAt(0).toLowerCase() + next.slice(1), function () { show(i + 1, true); }, 'btn'));
+    }
+    step.firstElementChild.appendChild(nav);
+    return tab;
+  });
+  box.insertBefore(bar, steps[0]);
+  show(0);
+})();
+</script>

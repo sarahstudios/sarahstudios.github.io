@@ -24,6 +24,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 - `order:` sets the position on the home page. The project with `card: featured: true` goes first, in the wide card.
 - `card:` holds the home-page card's short `line`, `status` and background `colour`.
 - Posts in `_trying/` appear in the home page feed and on the "Trying new things" page, newest first. The "Coming next" line is `coming_next:` at the top of `index.html`; leave it empty to hide it.
+- Posts use `layout: post`. Blocks to reuse: `post-columns` (two columns), `post-pair` (a picture or video with its words beside it), and `post-steps` with `post-step` blocks plus `{% include post-steps.html label="..." %}` (one step at a time). See `_trying/claude-3d-builds.md`.
 
 Before sharing, search the repo for `TODO` to check nothing is left.
 
