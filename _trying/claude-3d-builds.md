@@ -17,21 +17,21 @@ Dearest Reader,
 
 On 21 December, Anthropic released [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds). You describe an object, Claude designs it in 3D, and you can download a file to print. I've just tried it, and I'm so, so impressed by what it made.
 
-To find out what it can do, I gave it something I'd already made the long way: the mould for my canelé cups.
+To find out what it can do, I gave it something I'd already made the long manual way: the mould for my ceramic canelé cups.
 
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
 <a class="post-callout-play" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="792" height="594"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
-<p class="post-callout-title" id="try-it-yourself">Now have a go yourself</p>
-<p>Please just try for yourself, you will be amazed at what Claude made with a single prompt.</p>
-<p>I’ve made my design public. Look round the model in the Editor, press some clay in Try it, and watch it print in Build it. You’ll need to sign in to Claude to open it.</p>
+<p class="post-callout-title" id="try-it-yourself">Please try it yourself</p>
+<p>I am amazed at what Claude made with a single prompt! Please experience it for yourself.</p>
+<p>I’ve made my design public. Look round the model in the ‘Editor’, press some virtual clay in ‘Try it’, and watch it print in ‘Build it’. You’ll need to sign in to Claude to open it.</p>
 <p><a class="btn" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi">Play with my mould in Claude</a></p>
 </aside>
 </div>
 
 ## My canelé cups
 
-I make pottery, and one of my projects was a set of cups shaped like canelés, the little French cakes with fluted sides. To make them, I made my own mould and printed it at home on my Bambu Lab A1.
+I make pottery, and one of my projects was a set of cups shaped like canelés, small French pastries from the Bordeaux region, with a caramelised fluted exterior and custard-like centre. To make them, I made my own mould and printed it at home on my Bambu Lab A1.
 
 {% include post-image.html src="finished-glazed-cup.jpg" w="1300" h="1088" alt="A hand holding a small fluted cup with a glossy blue, green and bronze glaze" caption="One of the finished cups." %}
 
