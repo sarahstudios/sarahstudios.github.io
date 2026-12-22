@@ -30,6 +30,10 @@
 
   {% if page.plain %}
   <footer class="plain-footer" id="contact">
+    {% if page.url == '/' %}
+    <p class="signoff-yours">Yours, in pursuit of things working better,</p>
+    <p class="signoff-name">{{ site.author }}</p>
+    {% endif %}
     <nav aria-label="Find me">
       {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
       <a href="https://github.com/{{ site.github }}">GitHub</a>
