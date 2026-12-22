@@ -22,9 +22,9 @@ To find out what it can do, I gave it something I'd already made the long way: t
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
 <a class="post-callout-play" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="792" height="594"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
-<p class="post-callout-title" id="try-it-yourself">Now have a go yourself</p>
-<p>Please just try for yourself, you will be amazed at what Claude made with a single prompt.</p>
-<p>I’ve made my design public. Look round the model in the Editor, press some clay in Try it, and watch it print in Build it. You’ll need to sign in to Claude to open it.</p>
+<p class="post-callout-title" id="try-it-yourself">Please try it yourself</p>
+<p>I am amazed at what Claude made with a single prompt! Please experience it for yourself.</p>
+<p>I’ve made my design public. Look round the model in the ‘Editor’, press some virtual clay in ‘Try it’, and watch it print in ‘Build it’. You’ll need to sign in to Claude to open it.</p>
 <p><a class="btn" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi">Play with my mould in Claude</a></p>
 </aside>
 </div>
