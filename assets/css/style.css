@@ -435,3 +435,16 @@ html { scroll-behavior: smooth; }
 blockquote.decision { border-left-color: #6b665e; background: #f1eee8; }
 blockquote.decision::before { content: "◆ Design decision"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5a564f; margin-bottom: 4px; }
 .cs-apk-note { font-size: .78rem; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
+
+/* ── Blog posts: photos, videos and 3D models ─────── */
+.post-figure { margin: 1.4em 0 1.8em; }
+.post-figure img, .post-figure video { width: 100%; height: auto; border-radius: 10px; }
+.post-figure figcaption { color: var(--muted); font-size: .9rem; line-height: 1.5; margin-top: 8px; }
+.model-figure model-viewer { display: block; width: 100%; height: min(60vh, 460px); max-height: 95vw; background: #d9e2e1 center / contain no-repeat; border-radius: 10px; }
+.model-figure model-viewer:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.model-views { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.model-views button { font: 500 .92rem var(--sans); min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); color: var(--ink); cursor: pointer; }
+.model-views button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.model-views button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.post-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2em 0; }
+.paper-main .paper-body > p ~ h2:first-of-type { margin-top: 2.4em; }
