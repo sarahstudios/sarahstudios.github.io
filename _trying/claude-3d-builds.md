@@ -17,7 +17,7 @@ Dearest Reader,
 
 On 21 December, Anthropic released [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds). You describe an object, Claude designs it in 3D, and you can download a file to print. I've just tried it, and I'm so, so impressed by what it made.
 
-To find out what it can do, I gave it something I'd already made the long way: the mould for my canelé cups.
+To find out what it can do, I gave it something I'd already made the long manual way: the mould for my ceramic canelé cups.
 
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
