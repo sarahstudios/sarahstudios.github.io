@@ -47,7 +47,7 @@ I make pottery, and one of my projects was a set of cups shaped like canelés, s
 <div class="post-step" data-thumb="{{ 'bambu-studio-three-sizes.jpg' | prepend: page.media | relative_url }}">
 <div markdown="1">
 
-### 1. Get a canelé shape
+### 1. Design the canelé shape
 
 I spent 3 hours trying to design one in Shapr3D. In the end it was faster to import one that already existed, [this Cannelé by Valcol](https://www.thingiverse.com/thing:6615704) on Thingiverse. The catch was that I couldn't adjust it to my liking. I made it slightly larger than I wanted the cup to be, because my clay shrinks by about 10%.
 
