@@ -16,7 +16,6 @@
     <nav aria-label="Main">
       <a href="{{ '/' | relative_url }}#projects"{% if page.collection == 'projects' %} class="on"{% endif %}>Projects</a>
       <a href="{{ '/trying-new-things/' | relative_url }}"{% if page.url contains '/trying-new-things/' %} class="on"{% endif %}{% if page.url == '/trying-new-things/' %} aria-current="page"{% endif %}>Trying new things</a>
-      {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
     </nav>
   </header>
 
@@ -30,11 +29,13 @@
     <p class="signoff-yours">Yours, in pursuit of things working better,</p>
     <p class="signoff-name">{{ site.author }}</p>
     {% endif %}
-    <nav aria-label="Find me">
+    <nav aria-label="Contact me">
+      <p>Contact me</p>
       {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
       <a href="https://github.com/{{ site.github }}">GitHub</a>
+      {% if site.makerworld %}<a href="{{ site.makerworld }}">MakerWorld</a>{% endif %}
       {% if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
-      <a href="{{ '/small-print/' | relative_url }}">The small print</a>
+      <a class="small-print-link" href="{{ '/small-print/' | relative_url }}">The small print</a>
     </nav>
   </footer>
   {% else %}
@@ -51,10 +52,11 @@
           Manager of an Extremely High-Performing Engineering Team of One (Claude).
         </p>
       </div>
-      <nav class="find-me" aria-label="Find me">
-        <p class="signoff-yours">Find me at</p>
+      <nav class="find-me" aria-label="Contact me">
+        <p class="signoff-yours">Contact me</p>
         {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
         <a href="https://github.com/{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a>
+        {% if site.makerworld %}<a href="{{ site.makerworld }}">MakerWorld <span aria-hidden="true">↗</span></a>{% endif %}
         {% if site.email %}<a href="mailto:{{ site.email }}">Email <span aria-hidden="true">↗</span></a>{% endif %}
         <a href="{{ '/small-print/' | relative_url }}">The small print <span aria-hidden="true">→</span></a>
       </nav>
