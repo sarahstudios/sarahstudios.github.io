@@ -236,10 +236,6 @@ The files open straight in Bambu Studio, ready to slice and print. If you'd like
 
 <p class="post-downloads"><a class="btn" href="{{ 'canele-cup-press-mould.3mf' | prepend: page.media | relative_url }}" download>Download the 3MF (with print settings)</a> <a class="btn btn-ghost" href="{{ 'canele-cup-press-mould.stl' | prepend: page.media | relative_url }}" download>Download the STL (shape only)</a></p>
 
-Next I'll print it and press some clay into it. I'll come back with photos, even if it comes out wonky.
-
-Sarah
-
 </div>
 <div markdown="1">
 
@@ -247,6 +243,10 @@ I haven't printed or tested this mould yet, so treat it as an experiment and try
 
 - Smooth the clingfilm into every flute, because creases will show in the clay.
 - Don't push the printed canelé into the mould. It's exactly the same size as the hole, so it may jam.
+
+Next I'll print it and press some clay into it. I'll come back with photos, even if it comes out wonky.
+
+Sarah
 
 </div>
 </div>

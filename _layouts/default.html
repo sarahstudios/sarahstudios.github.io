@@ -7,12 +7,12 @@
   <meta name="description" content="{{ page.tagline | default: site.description | strip_newlines | escape }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <header class="site-top">
-    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.author }}</a>
+    <a class="site-name" href="{{ '/' | relative_url }}" aria-label="SK, {{ site.author }}, home">SK</a>
     <nav aria-label="Main">
       <a href="{{ '/' | relative_url }}#projects"{% if page.collection == 'projects' %} class="on"{% endif %}>Projects</a>
       <a href="{{ '/trying-new-things/' | relative_url }}"{% if page.url contains '/trying-new-things/' %} class="on"{% endif %}{% if page.url == '/trying-new-things/' %} aria-current="page"{% endif %}>Trying new things</a>
@@ -23,12 +23,7 @@
     {{ content }}
   </main>
 
-  {% if page.plain %}
   <footer class="plain-footer" id="contact">
-    {% if page.url == '/' %}
-    <p class="signoff-yours">Yours, in pursuit of things working better,</p>
-    <p class="signoff-name">{{ site.author }}</p>
-    {% endif %}
     <nav aria-label="Contact me">
       <p>Contact me</p>
       {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
@@ -38,31 +33,6 @@
       <a class="small-print-link" href="{{ '/small-print/' | relative_url }}">The small print</a>
     </nav>
   </footer>
-  {% else %}
-  <footer class="site-footer" id="contact">
-    <div class="wrap footer-grid">
-      <div class="signoff-rule" aria-hidden="true"><span>❦</span></div>
-      <div class="signoff">
-        <p class="signoff-yours">Yours, in pursuit of things working better,</p>
-        <p class="signoff-name">{{ site.author }}</p>
-        <p class="signoff-titles">
-          Architect of Solutions.<br>
-          Seeker of Everyday Gaps, Niggles and Inefficiencies.<br>
-          Designer, Builder, and Fixer of Life's Papercuts.<br>
-          Manager of an Extremely High-Performing Engineering Team of One (Claude).
-        </p>
-      </div>
-      <nav class="find-me" aria-label="Contact me">
-        <p class="signoff-yours">Contact me</p>
-        {% if site.linkedin %}<a href="{{ site.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
-        <a href="https://github.com/{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a>
-        {% if site.makerworld %}<a href="{{ site.makerworld }}">MakerWorld <span aria-hidden="true">↗</span></a>{% endif %}
-        {% if site.email %}<a href="mailto:{{ site.email }}">Email <span aria-hidden="true">↗</span></a>{% endif %}
-        <a href="{{ '/small-print/' | relative_url }}">The small print <span aria-hidden="true">→</span></a>
-      </nav>
-    </div>
-  </footer>
-  {% endif %}
 
   <!-- Renders ```mermaid code blocks as diagrams -->
   <script type="module">
