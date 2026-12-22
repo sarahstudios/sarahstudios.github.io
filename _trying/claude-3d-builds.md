@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "New feature, what can I make with it?"
+title: "I'm never buying anything again, I'll just 3D print it"
 eyebrow: "Trying new things · 22 December 2026"
 tagline: "I gave Claude 3D Builds a job I'd already done the long way: the mould for my canelé cups."
 feature: "Claude 3D Builds"
