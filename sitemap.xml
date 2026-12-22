@@ -10,7 +10,7 @@ sitemap: false
   {%- for post in site.trying %}
   <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.updated | default: post.date | date: '%Y-%m-%d' }}</lastmod></url>
   {%- endfor %}
-  {%- for project in site.projects %}
+  {%- for project in site.projects %}{% unless project.coming_soon %}
   <url><loc>{{ project.url | absolute_url }}</loc>{% if project.revised %}<lastmod>{{ project.revised | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
-  {%- endfor %}
+  {%- endunless %}{% endfor %}
 </urlset>

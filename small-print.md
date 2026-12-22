@@ -17,11 +17,11 @@ And one more: **simple, but designed to grow.** When an app needs a server, it g
 
 | App | Where your data lives | How the AI runs | Status |
 |---|---|---|---|
-| [Scroll Bureau]({{ '/projects/scroll-bureau/' | relative_url }}) | [On your phone](#on-phone) | No AI needed | Built |
-| [Ta-me-gotchi]({{ '/projects/tamegotchi/' | relative_url }}) | [Your own Notion](#notion) | [Your own Claude](#inside-claude), with a coach skill and a small toolkit I host | Designed. Today's app keeps its data on my phone |
-| [Threadbook]({{ '/projects/threadbook/' | relative_url }}) | [Cloud, private to you](#cloud-private) | [Your own Claude key](#byok): automatic tagging, then a [stylist agent](#app-remembers) | Part built. The agent is next |
-| [Recipe Cabinet]({{ '/projects/recipe-cabinet/' | relative_url }}) | [Cloud, private until you share](#cloud-private) | Claude, called from the app's server | Designed |
-| [Bark]({{ '/projects/bark/' | relative_url }}) | [Cloud, shared](#cloud-shared) | No AI | Web app live |
+| {% include project-link.html slug="scroll-bureau" name="Scroll Bureau" %} | [On your phone](#on-phone) | No AI needed | Built |
+| {% include project-link.html slug="tamegotchi" name="Ta-me-gotchi" %} | [Your own Notion](#notion) | [Your own Claude](#inside-claude), with a coach skill and a small toolkit I host | Designed. Today's app keeps its data on my phone |
+| {% include project-link.html slug="threadbook" name="Threadbook" %} | [Cloud, private to you](#cloud-private) | [Your own Claude key](#byok): automatic tagging, then a [stylist agent](#app-remembers) | Part built. The agent is next |
+| {% include project-link.html slug="recipe-cabinet" name="Recipe Cabinet" %} | [Cloud, private until you share](#cloud-private) | Claude, called from the app's server | Designed |
+| {% include project-link.html slug="bark" name="Bark" %} | [Cloud, shared](#cloud-shared) | No AI | Web app live |
 
 The questions I ask for each app are whether its data is **shared** between people, and whether it needs a **server** to work well. If neither is true, your data stays with you.
 
@@ -152,7 +152,7 @@ Every app follows the same habits:
 
 ## Built to grow: how Bark scales {#grow}
 
-Bark is the app where people share live data, so it's already built the way I'd build a real product. That foundation can keep growing without starting again. [Bark's own page]({{ '/projects/bark/' | relative_url }}) shows how the parts fit together.
+Bark is the app where people share live data, so it's already built the way I'd build a real product. That foundation can keep growing without starting again.{% assign bark = site.projects | where: "slug", "bark" | first %}{% unless bark.coming_soon %} [Bark's own page]({{ '/projects/bark/' | relative_url }}) shows how the parts fit together.{% endunless %}
 
 How it would scale from here, without starting again:
 

@@ -1,6 +1,18 @@
 ---
 layout: default
 ---
+{% if page.coming_soon %}
+<article class="paper">
+  <div class="wrap">
+    <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
+    <header class="paper-head">
+      <p class="eyebrow">Coming soon</p>
+      <h1>{{ page.title }}</h1>
+      <p class="tagline">I'm still working on this write-up. Come back soon to read it.</p>
+    </header>
+  </div>
+</article>
+{% else %}
 <article class="paper">
   <div class="wrap">
     <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
@@ -115,3 +127,4 @@ layout: default
     });
   })();
 </script>
+{% endif %}

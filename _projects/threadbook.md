@@ -10,6 +10,7 @@ stack: ["Expo", "React Native", "TypeScript", "Supabase", "pgvector", "Claude AP
 ai_used: true
 ai_summary: "Claude tags each garment from a photo, and a stylist agent will suggest outfits from what you own"
 thumbnail: /assets/media/threadbook/thumb.svg
+coming_soon: true  # Locks this page. Delete this line when the write-up is ready.
 card:
   line: "My virtual wardrobe: better outfits from what I own."
   status: "Version 2 in progress"
