@@ -42,7 +42,7 @@ I make pottery, and one of my projects was a set of cups shaped like canelés, s
 
 <section class="post-steps" markdown="1">
 
-## How I made the first ones
+## How I made the mould manually
 
 <div class="post-step" data-thumb="{{ 'bambu-studio-three-sizes.jpg' | prepend: page.media | relative_url }}">
 <div markdown="1">

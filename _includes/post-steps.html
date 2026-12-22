@@ -1,52 +1,59 @@
-{% comment %} Shows the .post-step blocks just above it one at a time. Without JavaScript they all stay visible. Usage: {% raw %}{% include post-steps.html label="Steps for ..." %}{% endraw %} {% endcomment %}
+{% comment %} Shows the .post-step blocks just above it one at a time, with a button for each step and a pair of arrows beside the section heading. Without JavaScript they all stay visible. Usage: {% raw %}{% include post-steps.html label="Steps for ..." %}{% endraw %} {% endcomment %}
 <script>
 (function () {
   var box = document.currentScript.parentElement;
   var steps = Array.prototype.slice.call(box.querySelectorAll('.post-step'));
+  var current = 0;
+
+  function make(tag, className, parent) {
+    var el = document.createElement(tag);
+    if (tag === 'button') el.type = 'button';
+    if (className) el.className = className;
+    parent.appendChild(el);
+    return el;
+  }
+  function show(n) {
+    if (n < 0 || n >= steps.length) return;
+    current = n;
+    steps.forEach(function (s, i) { s.hidden = i !== n; });
+    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); });
+    back.setAttribute('aria-disabled', n === 0);
+    next.setAttribute('aria-disabled', n === steps.length - 1);
+    count.textContent = (n + 1) + ' of ' + steps.length;
+  }
+  function arrow(label, path, change) {
+    var b = make('button', '', arrows);
+    b.setAttribute('aria-label', label);
+    b.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+    b.addEventListener('click', function () { show(current + change); });
+    return b;
+  }
+
+  var head = document.createElement('div');
+  head.className = 'post-steps-head';
+  box.insertBefore(head, box.firstElementChild);
+  head.appendChild(box.querySelector('h2'));
+  var arrows = make('div', 'post-arrows', head);
+  var back = arrow('Previous step', 'M19 12H5M11 6l-6 6 6 6', -1);
+  var count = make('span', '', arrows);
+  count.setAttribute('aria-live', 'polite');
+  var next = arrow('Next step', 'M5 12h14M13 6l6 6-6 6', 1);
+
   var bar = document.createElement('div');
   bar.className = 'post-tabs';
   bar.setAttribute('role', 'group');
   bar.setAttribute('aria-label', '{{ include.label | escape }}');
-  function title(step) { return step.querySelector('h3').textContent.trim(); }
-  function show(n, move) {
-    steps.forEach(function (s, i) { s.hidden = i !== n; });
-    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); });
-    if (move) {
-      var heading = steps[n].querySelector('h3');
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-      if (heading.getBoundingClientRect().top < 0) steps[n].scrollIntoView({ block: 'start' });
-    }
-  }
-  function button(text, onClick, kind) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = text;
-    if (kind) b.className = kind;
-    b.addEventListener('click', onClick);
-    return b;
-  }
+  box.insertBefore(bar, steps[0]);
   var tabs = steps.map(function (step, i) {
-    var tab = button('', function () { show(i); });
-    var thumb = document.createElement('img');
+    var tab = make('button', '', bar);
+    var thumb = make('img', '', tab);
     thumb.src = step.dataset.thumb;
     thumb.alt = '';
-    var text = document.createElement('span');
-    text.textContent = title(step);
-    tab.append(thumb, text);
-    bar.appendChild(tab);
-
-    var nav = document.createElement('div');
-    nav.className = 'post-step-nav';
-    if (i > 0) nav.appendChild(button('Back', function () { show(i - 1, true); }, 'btn btn-ghost'));
-    if (i < steps.length - 1) {
-      var next = title(steps[i + 1]).replace(/^\d+\.\s*/, '');
-      nav.appendChild(button('Next: ' + next.charAt(0).toLowerCase() + next.slice(1), function () { show(i + 1, true); }, 'btn'));
-    }
-    step.firstElementChild.appendChild(nav);
+    make('span', '', tab).textContent = step.querySelector('h3').textContent.trim();
+    tab.addEventListener('click', function () { show(i); });
     return tab;
   });
-  box.insertBefore(bar, steps[0]);
+  box.classList.add('is-stepped');
   show(0);
 })();
 </script>
