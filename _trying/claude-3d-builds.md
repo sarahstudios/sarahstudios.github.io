@@ -32,7 +32,7 @@ I make pottery, and one of my projects was a set of cups shaped like canelés, s
 
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
-<a class="post-callout-play" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="792" height="594"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+<a class="post-callout-play" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="853" height="640"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
 <p class="post-callout-title" id="try-it-yourself">Please try it yourself</p>
 <p>I am amazed at what Claude made with a single prompt! Please experience it for yourself.</p>
 <p>I’ve made my design public. Look round the model in the ‘Editor’, press some virtual clay in ‘Try it’, and watch it print in ‘Build it’. You’ll need to sign in to Claude to open it.</p>
@@ -185,7 +185,7 @@ It even has an animation of the printing, with the mould and the canelé growing
 
 <div class="post-pair">
 <div>
-{% include post-video.html src="try-it.mp4" poster="try-it.jpg" w="1062" h="602" alt="A 3D workshop scene where clay is pressed into the mould and a hand lifts the cup out onto a board" caption="Me playing with it in the Try it tab." %}
+{% include post-video.html src="try-it.mp4" poster="try-it.jpg" w="1408" h="640" alt="A 3D pottery studio where clay is pressed into the mould, a hand lifts the cup out onto a board, and the canelé shapes get picked up and knocked over" caption="Me playing with it in the Try it tab. I've since changed the background to a pottery studio." %}
 </div>
 <div markdown="1">
 
