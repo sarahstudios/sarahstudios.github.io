@@ -96,9 +96,9 @@ Then there's the part that really got me. It built a little workshop where I cou
 | Designed in | Shapr3D | Claude |
 | Time spent designing | 3 hours, then I imported a canelé instead | 4 minutes |
 | Goes before it was right | 4 | 1 prompt so far |
-| Printing time | 3 hours | About 4.5 hours (estimate) |
+| Printing time | Still checking | About 4.5 hours (estimate) |
 
-I've opened Claude's file in Bambu Studio and sliced it, so it's ready to print. The estimate is about 4.5 hours for both parts, which is longer than my 3 hours. So the time I've saved is all in the design.
+I've opened Claude's file in Bambu Studio and sliced it, so it's ready to print. The estimate is about 4.5 hours for both parts.
 
 {% include post-image.html src="sliced-in-bambu-studio.jpg" w="1395" h="927" alt="Bambu Studio showing the sliced mould and canelé on one print bed, with a total time of 4 hours 28 minutes and 173.13 g of filament" caption="Claude's mould and canelé, sliced in Bambu Studio. Total time: 4 hours 28 minutes." %}
 
