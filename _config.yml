@@ -13,7 +13,14 @@ makerworld: "https://makerworld.com/en/@sarahstudios"
 # If this repo is named <username>.github.io leave baseurl empty.
 # If it's a project repo (e.g. github.com/you/portfolio) set baseurl: "/portfolio"
 baseurl: ""
-url: ""
+url: "https://sarahstudios.github.io"
+
+# The code from Google Search Console's "HTML tag" option (only the part inside content="...").
+# It proves to Google that the site is yours, so leave it here once it's set.
+google_site_verification: ""
+
+# The picture shown when a page without its own `share_image` is shared. 1200 x 630.
+share_image: /assets/media/link-preview.png
 
 markdown: kramdown
 kramdown:

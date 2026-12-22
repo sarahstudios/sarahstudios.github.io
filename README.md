@@ -25,6 +25,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 - `card:` holds the home-page card's short `line`, `status` and background `colour`.
 - Posts in `_trying/` appear in the home page feed and on The Curiosity Blog page, newest first. The "Coming next" line is `coming_next:` at the top of `index.html`; leave it empty to hide it.
 - Posts use `layout: post`. Blocks to reuse: `post-columns` (two columns), `post-pair` (a picture or video with its words beside it), and `post-steps` with `post-step` blocks plus `{% include post-steps.html label="..." %}` (one step at a time). See `_trying/claude-3d-builds.md`.
+- For Google and link previews, a page can set `seo_title` (the title Google and the browser tab show, about 60 characters), `seo_description` (about 155) and `share_image` with `share_image_alt` (1200 x 630, JPG or PNG). Without them it uses `title`, `tagline` and the site's own picture. Shared links always show `title`. When a post changes a lot, add `updated: YYYY-MM-DD` so Google knows to look again. The sitemap fills itself in.
 
 Before sharing, search the repo for `TODO` to check nothing is left.
 
