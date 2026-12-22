@@ -31,7 +31,7 @@ To find out what it can do, I gave it something I'd already made the long manual
 
 ## My canelé cups
 
-I make pottery, and one of my projects was a set of cups shaped like canelés, the little French cakes with fluted sides. To make them, I made my own mould and printed it at home on my Bambu Lab A1.
+I make pottery, and one of my projects was a set of cups shaped like canelés, small French pastries from the Bordeaux region, with a caramelised fluted exterior and custard-like centre. To make them, I made my own mould and printed it at home on my Bambu Lab A1.
 
 {% include post-image.html src="finished-glazed-cup.jpg" w="1300" h="1088" alt="A hand holding a small fluted cup with a glossy blue, green and bronze glaze" caption="One of the finished cups." %}
 
