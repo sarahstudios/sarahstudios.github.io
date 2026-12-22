@@ -17,7 +17,7 @@ url: "https://sarahstudios.github.io"
 
 # The code from Google Search Console's "HTML tag" option (only the part inside content="...").
 # It proves to Google that the site is yours, so leave it here once it's set.
-google_site_verification: ""
+google_site_verification: "wDrNnFmAQRKY-CZG2mh0vGQXRSrBANdOmdOs0xvBc00"
 
 # The picture shown when a page without its own `share_image` is shared. 1200 x 630.
 share_image: /assets/media/link-preview.png
