@@ -98,7 +98,7 @@ These words get mixed up a lot. An **agent** does the thinking, a **skill** tell
 | Term | In plain English | Technically | Where I use it |
 |---|---|---|---|
 | **Model** | The AI itself. It reads something and answers | One request in, one response out, with nothing remembered in between | Claude Haiku tags each garment in Threadbook |
-| **Agent** | An AI that works towards a goal, choosing its own next step | A model in a loop: it asks for a tool, reads the result, and repeats until it can answer | Threadbook's stylist, and Ta-me-gotchi's coach |
+| **Agent** | An AI that works towards a goal, choosing its own next step | A model in a loop: it asks for a tool, reads the result, and repeats until it can answer | Threadbook's stylist and outfit rater, and Ta-me-gotchi's coach |
 | **Tool** | One thing the agent is allowed to do | A function with a name, a description and set inputs. The model asks for it, and my code runs it | Searching the wardrobe, or checking the weather |
 | **Skill** | A how-to guide for the AI | Instructions, and any files they need, that Claude loads when the job calls for them | The coach's rules for friends (planned) |
 | **MCP server** | A box of tools that any AI app can plug into | A program that offers tools over the Model Context Protocol, an open standard | The health toolkit (planned) |

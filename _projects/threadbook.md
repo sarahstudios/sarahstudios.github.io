@@ -143,7 +143,8 @@ architecture:
           - { name: "Photo store", tech: "private bucket, expiring links" }
           - { name: "Wardrobe", tech: "Postgres + pgvector" }
           - { name: "Claude key", tech: "encrypted in Vault" }
-          - { name: "Tagging function", tech: "runs when a photo arrives" }
+          - { name: "Tagging", tech: "Edge Function, runs when a photo arrives" }
+          - { name: "Find it online", tech: "Edge Function, looks up an item" }
           - { name: "Traces", tech: "steps, tokens, cost, time" }
       - link: "look-ups, traces"
         from: "Vercel"
@@ -152,14 +153,15 @@ architecture:
         across: true
         at: "3 / 6 / auto / 8"
       - zone: "Vercel"
-        what: "The hosted stylist"
+        what: "The hosted stylist and AI checks"
         kind: cloud
         at: "3 / 8 / auto / 13"
         parts:
-          - { name: "Stylist agent", tech: "Anthropic SDK tool runner" }
-          - { name: "Its tools", tech: "weather, wardrobe, photos, history" }
+          - { name: "Sign-in check", tech: "verifies the token, then reads your key" }
+          - { name: "Two agents", tech: "stylist + outfit rater, SDK tool runner" }
+          - { name: "Their tools", tech: "weather, wardrobe, photos, history" }
           - { name: "Outfit checks", tech: "plain code" }
-          - { name: "Single requests", tech: "shopping, labels, gaps" }
+          - { name: "Single requests", tech: "shopping, care labels, gaps" }
       - link: "photo in, tags out"
         from: "Supabase"
         to: "Anthropic"
@@ -191,13 +193,13 @@ architecture:
   terms:
     - name: "Agent"
       what: "An AI model that’s given a goal and some tools, and decides its own next step until the job is done."
-      here: "The stylist. Claude Sonnet runs in a loop through Anthropic’s SDK tool runner. Tagging isn’t an agent: it’s one request with one answer."
+      here: "There are two: the stylist, and the one that rates outfits. Both run in a loop through Anthropic’s SDK tool runner. Tagging, shopping checks, care labels and gap checks aren’t agents: each is one request with one answer."
     - name: "Tool"
       what: "One action an agent is allowed to ask for. The model asks, and ordinary code does the work and sends back the result."
-      here: "Checking the weather, searching the wardrobe, opening photos and reading wear history. They’re built into the stylist’s own code, so it doesn’t need MCP."
+      here: "Checking the weather, searching the wardrobe, opening photos and reading wear history. They’re built into the server’s own code, so it doesn’t need MCP."
     - name: "Hosted"
       what: "Running on a server on the internet, rather than on your phone."
-      here: "The agent runs on Vercel, and the data and tagging function on Supabase. That keeps your Claude key off the phone."
+      here: "The agents and single requests run on Vercel, and the data and tagging on Supabase. The phone sends proof that you’re signed in, and the server fetches your Claude key itself."
     - name: "Structured output"
       what: "Making the AI fill in a fixed form instead of replying in free text, so code can use the answer."
       here: "Haiku returns nearly 30 set fields for each garment."
