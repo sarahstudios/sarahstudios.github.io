@@ -28,7 +28,7 @@ coming_next: "glazing and firing the new canelé cups"
           <li class="feed-next"><p><strong>Coming next:</strong> {{ page.coming_next }}</p></li>
           {% endif %}
           {% for post in posts limit: 10 %}
-          <li{% if forloop.first %} class="feed-newest"{% endif %}>
+          <li>
             <a href="{{ post.url | relative_url }}">
               <div>
                 <p class="feed-date">{{ post.date | date: "%-d %B %Y" }}</p>
@@ -36,7 +36,7 @@ coming_next: "glazing and firing the new canelé cups"
                 <h3>{{ post.title }}</h3>
               </div>
               {% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="">{% endif %}
-              {% if forloop.first and post.summary %}<p class="feed-summary">{{ post.summary }}</p>{% endif %}
+              {% if post.summary %}<p class="feed-summary">{{ post.summary }}</p>{% endif %}
             </a>
           </li>
           {% endfor %}
