@@ -203,7 +203,7 @@ How juggling lots of health apps changes with one holistic app, and who does eac
 
 Ta-me-gotchi has two ways in, sharing one set of data. **Friends** use a coach packaged for their own Claude. **I** use my own Tamagotchi-style Android app. Both keep their logs and plans in the user's **own Notion**, and both ask the same small toolkit for the health maths. That's the full design, and the first part of it works today.
 
-Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening. A dashed box is planned, not built yet.
+A dashed outline means planned, not built yet.
 
 {% include architecture.html %}
 

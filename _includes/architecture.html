@@ -6,10 +6,35 @@
 {% capture arch_html %}
 {% assign arch = page.architecture %}
 <div class="arch">
+  {% if arch.overview %}
+  <section class="sys">
+    <h3>The whole system</h3>
+    <p class="sys-intro">Every part, what it’s built with, and how they connect.</p>
+    <div class="sys-grid">
+      {% for i in arch.overview.items %}
+      {% if i.zone %}
+      <div class="sys-zone lane-{{ i.kind }}{% if i.planned %} sys-planned{% endif %}" style="grid-area:{{ i.at }}">
+        <p class="sys-head"><strong>{{ i.zone }}</strong>{% if i.planned %} <span class="flow-soon">Planned</span>{% endif %}<span class="sys-what">{{ i.what }}</span></p>
+        <ul>
+          {% for p in i.parts %}<li{% if p.planned %} class="sys-planned"{% endif %}><b>{{ p.name }}</b><span class="sys-tech">{{ p.tech }}</span>{% if p.planned %}<span class="flow-soon">Planned</span>{% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+      {% else %}
+      <p class="sys-link sys-{{ i.dir }}{% if i.across %} sys-across{% endif %}{% if i.planned %} sys-planned{% endif %}" style="grid-area:{{ i.at }}"><i aria-hidden="true"></i><span><span class="sys-ends">{{ i.from }} {% if i.dir == "both" %}↔{% else %}→{% endif %} {{ i.to }}: </span>{{ i.link }}</span></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% if arch.overview.note %}<p class="flow-note">{{ arch.overview.note }}</p>{% endif %}
+  </section>
+  {% endif %}
+  {% if arch.overview %}
+  <h3 class="flows-title">Step by step</h3>
+  <p class="sys-intro">What happens when someone uses it. Each column is one part of the system, and the numbers show the order. The small type is the technical name for each step.</p>
+  {% endif %}
   {% for flow in arch.flows %}
   {% assign lanes = flow.lanes | default: arch.lanes %}
   <section class="flow{% if flow.planned %} flow-all-planned{% endif %}">
-    <h3 class="flow-title">{{ flow.title }}{% if flow.planned %} <span class="flow-status">Planned</span>{% elsif flow.status %} <span class="flow-status">{{ flow.status }}</span>{% endif %}</h3>
+    <h4 class="flow-title">{{ flow.title }}{% if flow.planned %} <span class="flow-status">Planned</span>{% elsif flow.status %} <span class="flow-status">{{ flow.status }}</span>{% endif %}</h4>
     <div class="flow-grid" style="--lanes:{{ lanes | size }}">
       {% for lane in lanes %}
       <div class="lane-bg lane-{{ lane.kind }}" style="grid-column:{{ forloop.index }}/{{ forloop.index | plus: 1 }}" aria-hidden="true"></div>
@@ -45,27 +70,6 @@
     {% if flow.note %}<p class="flow-note">{{ flow.note }}</p>{% endif %}
   </section>
   {% endfor %}
-  {% if arch.overview %}
-  <section class="sys">
-    <h3>The whole system</h3>
-    <p class="sys-intro">The steps above follow one action at a time. This shows every part at once, and how they connect.</p>
-    <div class="sys-grid">
-      {% for i in arch.overview.items %}
-      {% if i.zone %}
-      <div class="sys-zone lane-{{ i.kind }}{% if i.planned %} sys-planned{% endif %}" style="grid-area:{{ i.at }}">
-        <p class="sys-head"><strong>{{ i.zone }}</strong>{% if i.planned %} <span class="flow-soon">Planned</span>{% endif %}<span class="sys-what">{{ i.what }}</span></p>
-        <ul>
-          {% for p in i.parts %}<li{% if p.planned %} class="sys-planned"{% endif %}><b>{{ p.name }}</b><span class="sys-tech">{{ p.tech }}</span>{% if p.planned %}<span class="flow-soon">Planned</span>{% endif %}</li>{% endfor %}
-        </ul>
-      </div>
-      {% else %}
-      <p class="sys-link sys-{{ i.dir }}{% if i.across %} sys-across{% endif %}{% if i.planned %} sys-planned{% endif %}" style="grid-area:{{ i.at }}"><i aria-hidden="true"></i><span><span class="sys-ends">{{ i.from }} {% if i.dir == "both" %}↔{% else %}→{% endif %} {{ i.to }}: </span>{{ i.link }}</span></p>
-      {% endif %}
-      {% endfor %}
-    </div>
-    {% if arch.overview.note %}<p class="flow-note">{{ arch.overview.note }}</p>{% endif %}
-  </section>
-  {% endif %}
   {% if arch.terms %}
   <details class="arch-terms">
     <summary><span class="terms-title">The technical terms, and where they fit</span><span class="terms-list">{{ arch.terms | map: "name" | join: " · " }}</span></summary>

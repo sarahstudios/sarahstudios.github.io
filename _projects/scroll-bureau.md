@@ -167,7 +167,7 @@ How the moments behind my doomscrolling change with the app, and who does each s
 
 ## 4. Architecture
 
-Everything happens on the phone. There's no server, no account and no network connection. Each column below is one part of the phone, and the numbers show the order. The small type on each step is the technical name for what's happening.
+Everything happens on the phone. There's no server, no account and no network connection.
 
 {% include architecture.html %}
 

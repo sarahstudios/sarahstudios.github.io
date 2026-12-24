@@ -216,7 +216,7 @@ How storing and sharing my recipes changes with the app, and who does each step:
 
 Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the website talks to the AI for you.
 
-Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening. The boxes are dashed because this is all still planned.
+The outlines are dashed because this is all still planned.
 
 {% include architecture.html %}
 

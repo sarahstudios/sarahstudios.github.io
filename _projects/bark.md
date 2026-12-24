@@ -181,7 +181,7 @@ How those missed-meetup moments change with the app, and who does each step: pla
 
 Bark is the one app here where people share live data with each other, so it runs on a shared backend. The main version is becoming a single **Kotlin Multiplatform** codebase for Android and iPhone. The web app stays as the version anyone can open from a link. Both use the same Supabase backend.
 
-Here's what happens when you use it. Read each one by following the numbers. The small type on each step is the technical name for what's happening. A dashed box is planned, not built yet.
+A dashed outline means planned, not built yet.
 
 {% include architecture.html %}
 
