@@ -55,9 +55,9 @@ architecture:
         - { id: ai, kind: ai, name: "The coach", what: "The AI inside the app" }
       steps:
         - { lane: you, do: "Say what I ate, in my own words." }
-        - { lane: app, do: "Passes my message to the coach." }
-        - { lane: ai, do: "Works out what I ate and asks the app to log it." }
-        - { lane: app, do: "Checks the request, saves it, and updates the pet’s mood." }
+        - { lane: app, do: "Passes my message to the coach.", tech: "request to the model, with its tools" }
+        - { lane: ai, do: "Works out what I ate and asks the app to log it.", tech: "agent, tool call to log food" }
+        - { lane: app, do: "Checks the request, saves it, and updates the pet’s mood.", tech: "validation in code + JSON file" }
       note: "The log is a file on my phone for now. Next, the app will keep it in my Notion and use the same health toolkit as my friends."
     - title: "A friend asks for a plan"
       planned: true
@@ -68,16 +68,35 @@ architecture:
         - { id: notion, kind: other, name: "Their Notion", what: "Where their logs and plans live" }
       steps:
         - { lane: you, do: "Ask: “make me a plan to lose 5 kg by June”." }
-        - { lane: ai, do: "Reads their logs from Notion and drafts a plan.", with: "the coach skill" }
-        - { lane: toolkit, do: "Checks the plan against health limits, and passes or fails it with reasons.", with: "an MCP server on Vercel" }
-        - { lane: ai, do: "Fixes anything that failed, checks again, then saves the plan." }
-        - { lane: notion, do: "Keeps the plan beside their food log and workouts.", with: "the Notion connector" }
-  names:
-    - { name: "Notion", what: "A notes and tables app. Each person’s health data stays in their own account, where they can read, change or delete it." }
-    - { name: "Claude skill", what: "A set of instructions you add to Claude, so it knows how to do a particular job. Here, how to be the coach." }
-    - { name: "MCP server", what: "A set of tools an AI can call on. Mine does the health sums, so the AI doesn’t have to guess them." }
-    - { name: "Vercel", what: "A service that runs code on the internet. It’s where the health toolkit will live." }
-    - { name: "Health Connect", what: "Android’s shared store for health data. It gives my app my steps and weight." }
+        - { lane: ai, do: "Reads their logs from Notion and drafts a plan.", tech: "Claude + coach skill + Notion connector" }
+        - { lane: toolkit, do: "Checks the plan against health limits, and passes or fails it with reasons.", tech: "check_plan tool, hosted MCP server" }
+        - { lane: ai, do: "Fixes anything that failed, checks again, then saves the plan.", tech: "agent loop, then a tool call to save" }
+        - { lane: notion, do: "Keeps the plan beside their food log and workouts.", tech: "Notion database, by MCP connector" }
+  terms:
+    - name: "Agent"
+      what: "An AI model that’s given a goal and some tools, and decides its own next step until the job is done."
+      here: "The coach. In my app it runs inside the app. For friends, their own Claude becomes the coach."
+    - name: "Skill"
+      what: "Written instructions that teach Claude how to do one job. It’s know-how, not code running on a server."
+      here: "How to log food, how to plan and what the coach must never do. It tells Claude to run `check_plan` before saving."
+    - name: "Tool"
+      what: "One action an agent is allowed to ask for. The model asks, and ordinary code does the work and sends back the result."
+      here: "My app already has tools for logging food and saving plans. The planned toolkit adds `safe_targets`, `check_plan` and `food_lookup`, so the sums are done in code."
+    - name: "MCP server"
+      what: "A program that offers tools to any AI app that speaks MCP, the Model Context Protocol. MCP is the shared plug; the tools are what’s behind it."
+      here: "Mine will be written in Python and offer those three tools, so a friend’s Claude can use them without my writing a separate integration."
+    - name: "Connector"
+      what: "An MCP server you’ve added to your Claude account."
+      here: "Friends add two: Notion, for their data, and my health toolkit."
+    - name: "Hosted and stateless"
+      what: "Hosted means it runs on a server on the internet. Stateless means it remembers nothing between requests."
+      here: "The toolkit will run on Vercel. It uses the numbers for each sum, then forgets them, so I never hold anyone’s health data."
+    - name: "Guardrail"
+      what: "A limit that keeps the AI’s answers safe."
+      here: "In my app, code can block an unsafe plan. In a friend’s Claude, the skill is a strong instruction, not a lock."
+    - name: "Health Connect"
+      what: "Android’s shared store for health data."
+      here: "My app reads my steps and weight from it."
 ---
 
 * TOC
@@ -129,9 +148,11 @@ How juggling lots of health apps changes with one holistic app, and who does eac
 
 Ta-me-gotchi has two ways in, sharing one set of data. **Friends** use a coach packaged for their own Claude. **I** use my own Tamagotchi-style Android app. Both keep their logs and plans in the user's **own Notion**, and both ask the same small toolkit for the health maths. That's the full design, and the first part of it works today.
 
-Each column is one part of the system, and the numbers show the order. A dashed box is planned, not built yet.
+Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening. A dashed box is planned, not built yet.
 
 {% include architecture.html %}
+
+[Agent, tool, skill, MCP: what's the difference?]({{ '/small-print/' | relative_url }}#ai-terms) puts these side by side, with how I choose between them.
 
 The same parts in more detail, for anyone who wants the technical version:
 

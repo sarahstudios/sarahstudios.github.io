@@ -98,28 +98,47 @@ architecture:
     - title: "Adding a garment"
       steps:
         - { lane: you, do: "Photograph a garment and crop the picture." }
-        - { lane: app, do: "Lifts the garment off its background and straightens it.", with: "Google ML Kit" }
-        - { lane: cloud, do: "Stores the photo. Its arrival starts the tagging.", with: "Supabase" }
-        - { lane: ai, do: "Looks at the photo and fills in the tags, such as type, colours and season.", with: "Claude Haiku" }
-        - { lane: cloud, do: "Saves the tags in your wardrobe.", with: "Supabase" }
-        - { lane: app, do: "Shows the tagged garment, ready for you to check." }
+        - { lane: app, do: "Lifts the garment off its background and straightens it.", tech: "ML Kit segmentation, on-device" }
+        - { lane: cloud, do: "Stores the photo. Its arrival starts the tagging.", tech: "Supabase Storage, event-triggered function" }
+        - { lane: ai, do: "Looks at the photo and fills in the tags, such as type, colours and season.", tech: "Claude Haiku, vision + structured output" }
+        - { lane: cloud, do: "Saves the tags in your wardrobe.", tech: "Postgres row + pgvector embedding" }
+        - { lane: app, do: "Shows the tagged garment, ready for you to check.", tech: "live database update" }
     - title: "Asking what to wear"
       steps:
         - { lane: you, do: "Ask for an outfit: “office, then dinner out”." }
-        - { lane: app, do: "Sends your question to the stylist." }
-        - { lane: cloud, do: "Starts the stylist and gives it tools to look things up.", with: "Vercel" }
-        - { lane: ai, do: "Decides what it needs to know, such as the weather or your smart shoes.", with: "Claude Sonnet" }
-        - { lane: cloud, do: "Looks it up in the forecast and your wardrobe.", with: "a weather service and Supabase" }
-        - { lane: ai, do: "Puts outfits together from clothes you own.", with: "Claude Sonnet" }
-        - { lane: cloud, do: "Checks each outfit is complete and real, and records what the request cost.", with: "Vercel and Supabase" }
+        - { lane: app, do: "Sends your question to the stylist.", tech: "signed-in request to a hosted agent" }
+        - { lane: cloud, do: "Starts the stylist and gives it tools to look things up.", tech: "agent on Vercel, SDK tool runner" }
+        - { lane: ai, do: "Decides what it needs to know, such as the weather or your smart shoes.", tech: "Claude Sonnet, tool calls" }
+        - { lane: cloud, do: "Looks it up in the forecast and your wardrobe.", tech: "tool results: weather, wardrobe search" }
+        - { lane: ai, do: "Puts outfits together from clothes you own.", tech: "Claude Sonnet, final answer" }
+        - { lane: cloud, do: "Checks each outfit is complete and real, and records what the request cost.", tech: "validation in code + stored trace" }
         - { lane: app, do: "Shows you the outfits to like or dislike." }
       note: "Steps 4 and 5 repeat until the stylist has seen enough to answer."
-  names:
-    - { name: "Supabase", what: "An online service that stores the photos and wardrobe, and handles sign-in. Think of a locked filing cabinet where you only have the key to your own drawer." }
-    - { name: "Vercel", what: "A service that runs code on the internet, so the stylist doesn’t have to run on your phone." }
-    - { name: "Claude Haiku and Claude Sonnet", what: "Two AI models from Anthropic. Haiku is small, quick and cheap. Sonnet is better at harder thinking." }
-    - { name: "Stylist agent", what: "An AI that’s given a goal and some tools, and decides for itself which to use and when." }
-    - { name: "Google ML Kit", what: "Google’s image tools that run on the phone itself, so tidying up a photo doesn’t send it anywhere." }
+  terms:
+    - name: "Agent"
+      what: "An AI model that’s given a goal and some tools, and decides its own next step until the job is done."
+      here: "The stylist. Claude Sonnet runs in a loop through Anthropic’s SDK tool runner. Tagging isn’t an agent: it’s one request with one answer."
+    - name: "Tool"
+      what: "One action an agent is allowed to ask for. The model asks, and ordinary code does the work and sends back the result."
+      here: "Checking the weather, searching the wardrobe, opening photos and reading wear history. They’re built into the stylist’s own code, so it doesn’t need MCP."
+    - name: "Hosted"
+      what: "Running on a server on the internet, rather than on your phone."
+      here: "The agent runs on Vercel, and the data and tagging function on Supabase. That keeps your Claude key off the phone."
+    - name: "Structured output"
+      what: "Making the AI fill in a fixed form instead of replying in free text, so code can use the answer."
+      here: "Haiku returns nearly 30 set fields for each garment."
+    - name: "Embedding"
+      what: "A list of numbers that captures what something is like, so a computer can find similar things."
+      here: "Made from each garment’s tags by gte-small, a small open model, and searched with pgvector in Postgres."
+    - name: "Row-level security"
+      what: "Rules inside the database that decide which rows each person can see."
+      here: "Every request is limited to your own wardrobe, even if a screen has a bug."
+    - name: "Prompt caching"
+      what: "Reusing the part of a request the AI has already read, at a lower price."
+      here: "About 60% of the stylist’s input comes from the cache, at a tenth of the price."
+    - name: "Trace"
+      what: "A step-by-step record of what an AI request did."
+      here: "Each model turn and tool call is stored with its tokens, cost and time."
 ---
 
 * TOC
@@ -182,9 +201,11 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 
 Your phone handles the camera, the screens and tidying up photos. The rest happens online: one service stores your wardrobe, another runs an AI stylist that can look through it. Your phone never talks to the AI directly.
 
-Here are the two main things it does. Each column is one part of the system, and the numbers show the order.
+Here are the two main things it does. Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening.
 
 {% include architecture.html %}
+
+[Agent, tool, skill, MCP: what's the difference?]({{ '/small-print/' | relative_url }}#ai-terms) puts these side by side, with how I choose between them.
 
 The same parts in more detail, for anyone who wants the technical version:
 

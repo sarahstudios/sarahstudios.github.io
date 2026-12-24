@@ -39,7 +39,7 @@ journey:
     - what: "Something I keep for myself"
       why: "Because it's enjoyable, personal, or I wouldn't be comfortable giving it to an AI."
 
-# Section 4's swim lanes: who does what, in order. Say it in plain words; product names go in `with`.
+# Section 4's swim lanes: who does what, in order. `do` is plain words, `tech` is the technical version.
 architecture:
   lanes:                            # the columns. kind sets the colour: you, app, cloud, ai or other
     - { id: you, kind: you, name: "You", what: "What you do" }
@@ -49,10 +49,12 @@ architecture:
     - title: "Something a person does with the app"
       steps:
         - { lane: you, do: "What I do first." }
-        - { lane: app, do: "What the app does next.", with: "Product name" }
-        - { lane: ai, do: "What the AI does.", with: "Claude", planned: true }   # planned: not built yet
-  names:                            # each product name, explained in a sentence
-    - { name: "Product name", what: "What it is, for someone who has never heard of it." }
+        - { lane: app, do: "What the app does next.", tech: "Product or technique" }
+        - { lane: ai, do: "What the AI does.", tech: "Claude, tool calls", planned: true }   # planned: not built yet
+  terms:                            # what: the plain meaning. here: how this app uses it
+    - name: "Agent"
+      what: "What it means, for someone who has never heard of it."
+      here: "What it does in this app, in technical detail."
 ---
 
 * TOC

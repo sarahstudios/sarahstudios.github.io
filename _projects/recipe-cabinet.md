@@ -67,30 +67,47 @@ architecture:
       planned: true
       steps:
         - { lane: you, do: "Add a link, a screenshot or a photo of a handwritten card." }
-        - { lane: app, do: "Sends it to be read.", with: "Next.js on Vercel" }
-        - { lane: ai, do: "Picks out the ingredients, quantities, timings and steps.", with: "Claude" }
+        - { lane: app, do: "Sends it to be read.", tech: "Next.js server on Vercel" }
+        - { lane: ai, do: "Picks out the ingredients, quantities, timings and steps.", tech: "Claude, vision + structured output" }
         - { lane: you, do: "Check it, and change it to how you really make it." }
-        - { lane: store, do: "Keeps it, with every change saved as a new version.", with: "Supabase" }
+        - { lane: store, do: "Keeps it, with every change saved as a new version.", tech: "Postgres, versioned rows" }
     - title: "Giving a recipe as a gift"
       planned: true
       steps:
         - { lane: you, do: "Pick a recipe and a style, like cosy cottage." }
-        - { lane: store, do: "Finds your latest version.", with: "Supabase" }
-        - { lane: ai, do: "Rewrites the wording in that style.", with: "Claude" }
-        - { lane: app, do: "Puts your saved quantities and timings back in, and makes the card." }
-        - { lane: you, do: "Share it as an animated page or a picture." }
+        - { lane: store, do: "Finds your latest version.", tech: "Postgres query" }
+        - { lane: ai, do: "Rewrites the wording in that style.", tech: "Claude, wording only" }
+        - { lane: app, do: "Puts your saved quantities and timings back in, and makes the card.", tech: "template filled in by code" }
+        - { lane: you, do: "Share it as an animated page or a picture.", tech: "public web page or image export" }
     - title: "Deciding what’s for dinner"
       planned: true
       steps:
         - { lane: you, do: "Photograph your fridge." }
-        - { lane: ai, do: "Lists the ingredients it can see.", with: "Claude" }
-        - { lane: store, do: "Finds your own recipes that use them.", with: "Supabase" }
-        - { lane: app, do: "Shows your recipes first, then new ideas." }
-  names:
-    - { name: "Next.js", what: "A toolkit for building websites that behave like apps." }
-    - { name: "Vercel", what: "A service that puts the website on the internet and runs its code." }
-    - { name: "Supabase", what: "An online service that stores the recipes and photos and handles sign-in, so each person sees only their own cabinet." }
-    - { name: "Claude", what: "Anthropic’s AI. The website talks to it for you, so there’s nothing to install." }
+        - { lane: ai, do: "Lists the ingredients it can see.", tech: "Claude, vision" }
+        - { lane: store, do: "Finds your own recipes that use them.", tech: "pgvector similarity search" }
+        - { lane: app, do: "Shows your recipes first, then new ideas.", tech: "retrieval first, then generation" }
+  terms:
+    - name: "Hosted"
+      what: "Running on a server on the internet, rather than on your phone."
+      here: "The website and its server code run on Vercel, and the data on Supabase. Claude is only ever called from the server."
+    - name: "Single request, not an agent"
+      what: "The app asks the AI one question and gets one answer. An agent would choose its own steps."
+      here: "Reading, restyling and listing ingredients are each one fixed job, so the app stays in charge of the order."
+    - name: "Structured output"
+      what: "Making the AI fill in a fixed form instead of replying in free text, so code can use the answer."
+      here: "Ingredients, quantities, temperatures, timings and steps each get their own field."
+    - name: "Retrieval-augmented generation (RAG)"
+      what: "Finding the right information first, then giving it to the AI to work from."
+      here: "The fridge photo becomes a list of ingredients, which is matched to my own recipes before Claude suggests anything new."
+    - name: "Embedding"
+      what: "A list of numbers that captures what something is like, so a computer can find similar things."
+      here: "Stored with each recipe and searched with pgvector, inside the same Postgres database."
+    - name: "Prompt injection"
+      what: "Hiding instructions in a page to trick an AI that reads it."
+      here: "Imported pages are treated as text to read, never as instructions to follow."
+    - name: "Row-level security"
+      what: "Rules inside the database that decide which rows each person can see."
+      here: "Each cabinet is private, apart from recipes someone chooses to share."
 ---
 
 * TOC
@@ -132,7 +149,7 @@ How storing and sharing my recipes changes with the app, and who does each step:
 
 Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the website talks to the AI for you.
 
-Each column is one part of the system, and the numbers show the order. The boxes are dashed because this is all still planned.
+Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening. The boxes are dashed because this is all still planned.
 
 {% include architecture.html %}
 

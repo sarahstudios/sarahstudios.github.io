@@ -49,24 +49,40 @@ architecture:
     - title: "Letting friends know you’re free"
       steps:
         - { lane: you, do: "Say you’re up for meeting." }
-        - { lane: app, do: "Sends that to Bark’s database." }
-        - { lane: cloud, do: "Makes sure only your friends can see it, and sends out a notification.", with: "Supabase" }
-        - { lane: other, do: "Deliver it to each friend’s phone or browser.", with: "Firebase, Apple push and web push" }
+        - { lane: app, do: "Sends that to Bark’s database.", tech: "Supabase client, signed-in request" }
+        - { lane: cloud, do: "Makes sure only your friends can see it, and sends out a notification.", tech: "row-level security + Edge Function" }
+        - { lane: other, do: "Deliver it to each friend’s phone or browser.", tech: "Firebase, Apple push, web push" }
         - { lane: you, do: "Friends see it and decide whether to come." }
     - title: "Finding a place to meet"
       steps:
         - { lane: you, do: "Start typing the name of a place." }
-        - { lane: app, do: "Sends the search." }
-        - { lane: cloud, do: "Passes it on, keeps Bark’s Google key private and limits the cost.", with: "a Supabase function", planned: true }
-        - { lane: other, do: "Finds matching places.", with: "Google Places" }
-        - { lane: app, do: "Shows the place on a map.", with: "Google Maps or Apple MapKit" }
+        - { lane: app, do: "Sends the search.", tech: "session token groups the typing" }
+        - { lane: cloud, do: "Passes it on, keeps Bark’s Google key private and limits the cost.", tech: "Edge Function as an API proxy", planned: true }
+        - { lane: other, do: "Finds matching places.", tech: "Google Places API" }
+        - { lane: app, do: "Shows the place on a map.", tech: "Google Maps or Apple MapKit" }
       note: "Today the app asks Google directly. Step 3 is the part I’m adding."
-  names:
-    - { name: "Supabase", what: "An online service that stores Bark’s data and handles sign-in. Its rules decide who can see what, so only friends can see you." }
-    - { name: "Firebase, Apple push and web push", what: "The delivery services that make a notification appear on Android, on iPhone and in a browser." }
-    - { name: "Google Places", what: "Google’s directory of cafés, parks and other places. It charges per search, which is why step 3 watches the cost." }
-    - { name: "Vercel", what: "A service that puts websites on the internet. It hosts Bark’s web version." }
-    - { name: "Kotlin Multiplatform", what: "A way to write an app once and use most of it on both Android and iPhone." }
+  terms:
+    - name: "API"
+      what: "The agreed way one piece of software asks another for something."
+      here: "Bark uses other companies’ APIs for places, maps and notifications instead of building its own."
+    - name: "Proxy"
+      what: "A go-between that makes a request on the app’s behalf."
+      here: "It will hold the Google key, the limits and the retries in one place, so none of them sit in the app."
+    - name: "Edge Function"
+      what: "A small piece of code that runs on a server only when it’s needed."
+      here: "One on Supabase sends every notification today. The Places proxy will be another."
+    - name: "Row-level security"
+      what: "Rules inside the database that decide which rows each person can see."
+      here: "Only your friends can see that you’re free, whichever app or screen is asking."
+    - name: "Push notification"
+      what: "A message a server sends to a phone or browser, even when the app is closed."
+      here: "Each platform has its own delivery service: Firebase for Android, Apple’s for iPhone and web push for browsers."
+    - name: "Realtime"
+      what: "The server tells the app about a change, instead of the app asking again and again."
+      here: "Supabase Realtime makes friend requests appear straight away."
+    - name: "Kotlin Multiplatform"
+      what: "A way to write an app once and use most of it on both Android and iPhone."
+      here: "The logic is shared, while each phone keeps its own maps and notifications."
 ---
 
 * TOC
@@ -107,7 +123,7 @@ How those missed-meetup moments change with the app, and who does each step: pla
 
 Bark is the one app here where people share live data with each other, so it runs on a shared backend. The main version is becoming a single **Kotlin Multiplatform** codebase for Android and iPhone. The web app stays as the version anyone can open from a link. Both use the same Supabase backend.
 
-Here's what happens when you use it. Read each one by following the numbers. A dashed box is planned, not built yet.
+Here's what happens when you use it. Read each one by following the numbers. The small type on each step is the technical name for what's happening. A dashed box is planned, not built yet.
 
 {% include architecture.html %}
 

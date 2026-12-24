@@ -65,16 +65,24 @@ architecture:
     - title: "From minutes to money, all on your phone"
       steps:
         - { lane: you, do: "Enter your pay, pick the apps to track, and give permission to read your screen time." }
-        - { lane: app, do: "Saves your settings in its own private storage.", with: "DataStore" }
-        - { lane: android, do: "Counts the time you spend in each app, as it already does for every phone.", with: "UsageStatsManager" }
-        - { lane: app, do: "Reads today’s minutes and multiplies them by what your time is worth." }
-        - { lane: you, do: "See what today’s scrolling cost, in the app or on your home screen.", with: "Jetpack Compose and Glance" }
+        - { lane: app, do: "Saves your settings in its own private storage.", tech: "DataStore, app-private storage" }
+        - { lane: android, do: "Counts the time you spend in each app, as it already does for every phone.", tech: "UsageStatsManager" }
+        - { lane: app, do: "Reads today’s minutes and multiplies them by what your time is worth.", tech: "Kotlin, on-device calculation" }
+        - { lane: you, do: "See what today’s scrolling cost, in the app or on your home screen.", tech: "Jetpack Compose + Glance widget" }
       note: "If you use Android’s own backup, it can keep a copy of your settings in your Google account. Scroll Bureau itself sends nothing."
-  names:
-    - { name: "Usage Access", what: "The Android permission that lets an app read your screen time. Only you can switch it on, and you can switch it off at any time." }
-    - { name: "UsageStatsManager", what: "The part of Android that keeps the record of how long each app was open." }
-    - { name: "DataStore", what: "Android’s way for an app to save small things, like your settings, on the phone." }
-    - { name: "Jetpack Compose and Glance", what: "Android’s building blocks for drawing app screens (Compose) and home-screen widgets (Glance)." }
+  terms:
+    - name: "On-device"
+      what: "Everything runs on the phone, with nothing sent to a server."
+      here: "There’s no backend, no account and no network connection to secure."
+    - name: "Usage Access"
+      what: "The Android permission that lets an app read your screen time. Only you can switch it on, and you can switch it off at any time."
+      here: "A special permission, `PACKAGE_USAGE_STATS`, granted in Android Settings rather than in a pop-up."
+    - name: "System API"
+      what: "A part of Android that apps can ask for information."
+      here: "`UsageStatsManager` already keeps recent screen time, so the app reads it and never stores a copy."
+    - name: "Native app"
+      what: "An app built with the phone system’s own tools, rather than a website in a wrapper."
+      here: "Kotlin, with Jetpack Compose for screens, Glance for the widget and WorkManager for background work."
 ---
 
 * TOC
@@ -123,7 +131,7 @@ How the moments behind my doomscrolling change with the app, and who does each s
 
 ## 4. Architecture
 
-Everything happens on the phone. There's no server, no account and no network connection. Each column below is one part of the phone, and the numbers show the order.
+Everything happens on the phone. There's no server, no account and no network connection. Each column below is one part of the phone, and the numbers show the order. The small type on each step is the technical name for what's happening.
 
 {% include architecture.html %}
 

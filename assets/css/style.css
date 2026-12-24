@@ -516,9 +516,8 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
 .flow-num { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; border-radius: 50%; background: var(--lane); color: #fff; font-size: .8rem; font-weight: 600; line-height: 1; }
 .flow-top { display: flex; align-items: center; gap: 8px; }
 .flow-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.flow-with, .flow-soon { font-size: .78rem; line-height: 1.35; color: var(--muted); }
-.flow-with::before { content: "Uses "; }
-.flow-soon { color: var(--lane); font-weight: 600; }
+.flow-tech { align-self: stretch; margin-top: auto; padding-top: 7px; border-top: 1px solid var(--rule); font: .74rem/1.45 var(--mono); color: #55504a; overflow-wrap: anywhere; }
+.flow-soon { font-size: .78rem; line-height: 1.35; color: var(--lane); font-weight: 600; }
 .flow-link { position: relative; color: #6b665e; }
 .flow-link i { position: absolute; }
 .flow-across i { left: calc(100% / var(--n) - 13px); right: calc(100% / var(--n) - 13px); top: 50%; border-top: 2px solid; margin-top: -1px; }
@@ -528,20 +527,22 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
 .flow-down i::before { content: ""; position: absolute; left: 0; top: 15px; height: 14px; border-left: 2px solid; }
 .flow-down i::after { content: ""; position: absolute; left: -4px; top: 28px; border: 5px solid transparent; border-top: 8px solid; border-bottom: 0; }
 .paper-body .flow-note { margin: 10px 3px 0; font-size: .9rem; line-height: 1.5; color: #4a4741; }
-.paper-body .arch-names h3 { margin: 0 0 10px; }
-.arch-names dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
-.arch-names dt { font-weight: 600; font-size: .95rem; }
-.arch-names dd { margin: 0; font-size: .9rem; line-height: 1.5; color: #4a4741; }
+.paper-body .arch-terms h3 { margin: 0 0 10px; }
+.arch-terms dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+.arch-terms dt { font-weight: 600; font-size: .95rem; }
+.arch-terms dd { margin: 0; font-size: .9rem; line-height: 1.5; color: #4a4741; }
+.arch-terms .term-here { margin-top: 5px; padding-left: 10px; border-left: 2px solid #d5bfab; }
+.term-here b { font-weight: 600; color: var(--ink); }
 /* Too narrow for lanes: one list from top to bottom, and each card names its lane instead */
 @container (max-width: 620px) {
   .flow-grid { display: block; padding: 0; }
   .lane-bg, .lane-head { display: none; }
   .flow-card { margin: 0; background: var(--lane-soft); font-size: .95rem; padding: 12px 14px; }
   .flow-who { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; color: var(--lane); }
-  .flow-with, .flow-soon { font-size: .84rem; }
+  .flow-tech, .flow-soon { font-size: .8rem; }
   .flow-link { display: block; height: 24px; }
   .flow-link i, .flow-down i { left: 25px; right: auto; top: 3px; height: 12px; margin: 0; border: 0; border-left: 2px solid; }
   .flow-down i::before { display: none; }
   .flow-link i::after, .flow-down i::after { left: -6px; right: auto; top: 11px; border: 5px solid transparent; border-top: 8px solid; border-bottom: 0; }
-  .arch-names dl { grid-template-columns: minmax(0, 1fr); }
+  .arch-terms dl { grid-template-columns: minmax(0, 1fr); }
 }
