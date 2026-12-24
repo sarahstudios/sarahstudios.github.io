@@ -110,7 +110,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 
 <section markdown="1">
 
-## Claude's mould next to mine
+## All the moulds side by side
 
 <div class="post-pair">
 <div>
@@ -129,7 +129,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 </div>
 <div markdown="1">
 
-**My original.** The flutes just weren't as crisp. They aren't as indented, so there's less contrast between the ridges and the dips. That matters even more once a cup is glazed, because the flutes are what bring out the different colours.
+**My original.** This is the one that started it all. Its flutes are softer and shallower, so the glaze colours blend more gently.
 
 </div>
 </div>
@@ -140,7 +140,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 </div>
 <div markdown="1">
 
-**The cups they make.** The flutes on Claude's are so crisp and clear in comparison. The ridges on the top are very clear too, and they run into that slightly deeper dip.
+**The cups they make.** The flutes on Claude's are so crisp and clear. The ridges on the top are very clear too, and they run into that slightly deeper dip.
 
 </div>
 </div>
