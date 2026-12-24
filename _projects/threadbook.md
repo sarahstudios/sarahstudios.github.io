@@ -2,59 +2,58 @@
 title: "Threadbook"
 tagline: "My virtual wardrobe, kept like a book: better outfits from what I own, less fashion waste, and more conscious spending on clothes."
 order: 1
-status: "Version 2 in progress · not on a store"
+status: "Version 2 · Android app to download, not on a store"
 platform: "Android"
-revised: 2026-12-21
-build_note: "I'm rebuilding Threadbook on its own backend. Sign-in, the wardrobe and automatic tagging are built and in testing. The stylist agent behind outfit ideas, shopping checks and wardrobe gaps comes next, along with outfit ratings and care labels."
-stack: ["Expo", "React Native", "TypeScript", "Supabase", "pgvector", "Claude API", "Vercel"]
+revised: 2026-12-24
+stack: ["Expo", "React Native", "TypeScript", "Supabase", "pgvector", "Claude API", "Vercel", "Google ML Kit", "EAS Build"]
 ai_used: true
-ai_summary: "Claude tags each garment from a photo, and a stylist agent will suggest outfits from what you own"
+ai_summary: "Claude tags each garment in the background, and a stylist agent with tools suggests and rates outfits from what you own. Every request is traced and costed."
 thumbnail: /assets/media/threadbook/thumb.svg
 coming_soon: true  # Locks this page. Delete this line when the write-up is ready.
 card:
   line: "My virtual wardrobe: better outfits from what I own."
-  status: "Version 2 in progress"
+  status: "Version 2 · Android"
   colour: "#f4e6dc"
 demo:
   video: /assets/media/threadbook/demo.mp4
   poster: /assets/media/threadbook/poster.png
-  apk: ""   # e.g. https://github.com/YOU/YOU.github.io/releases/download/wardrobe-v0.1/wardrobe.apk
-  apk_sha256: ""
-  apk_note: "You sign in and add your own Claude key, so no API key ships in the APK."
-  caption: "Adding a garment, auto-tagging it, then asking for an outfit suggestion."
+  apk: "https://github.com/sarahstudios/sarahstudios.github.io/releases/download/threadbook-v2.0/threadbook-v2.0.apk"
+  apk_sha256: "8de905574795cef8ea0a07d0b4e3f2852b6018d380b2b23f9219686bf865034e"
+  apk_note: "Version 2.0 for Android 7.0 and later. Allow installs from your browser when your phone asks. You add your own Claude API key once. It's stored encrypted on the server and never sent back to the phone, so no API key ships in the APK."
+  caption: "Adding garments that tag themselves, asking for an outfit on a rainy office day, and opening the agent's trace."
 journey:
   moments:
     - moment: "Knowing what I own"
       group: "At home"
       today: "I don't really know what's in my wardrobe."
       steps:
-        - { by: me, step: "I photograph each item." }
-        - { by: ai, step: "It's tagged in the background: type, colour, season and fabric.", req: R-01 }
-        - { by: me, step: "I check the tags and fix any that are wrong." }
-        - { by: app, step: "I can browse and search my virtual wardrobe." }
+        - { by: me, step: "I photograph each item and crop it.", req: R-01 }
+        - { by: app, step: "The phone cuts the garment out of its background and straightens it, so the closet looks like a catalogue." }
+        - { by: ai, step: "Claude tags it in the background: type, colours, pattern, fabric, season, formality and more.", req: R-01 }
+        - { by: me, step: "I check the tags and correct anything that's off." }
     - moment: "Picking an outfit"
       group: "At home"
       today: "I find it hard to put good outfit combinations together."
       steps:
-        - { by: ai, step: "The app suggests outfits from what I own.", req: R-02 }
-        - { by: me, step: "I pick one, or mix my own." }
+        - { by: me, step: "I say what the day holds: \"office, then dinner out\"." }
+        - { by: ai, step: "The stylist agent checks the weather, searches my wardrobe and suggests outfits from what I own.", req: R-02 }
         - { by: me, step: "I like or dislike its suggestions.", req: R-07 }
-        - { by: ai, step: "It learns my style, so the next suggestions fit me better.", req: R-07 }
+        - { by: ai, step: "It reads my likes, dislikes and how I describe my style, so the next suggestions fit me better.", req: R-07 }
     - moment: "Checking the outfit"
       group: "At home"
       today: "I can't tell if my outfit works, or it feels like something's missing."
       steps:
-        - { by: me, step: "I photograph the outfit." }
-        - { by: app, step: "A guide on the camera crops my face out before anything is sent.", req: R-11 }
-        - { by: ai, step: "The app rates the outfit and suggests how to improve it.", req: R-04 }
+        - { by: me, step: "I photograph the outfit and crop my face out before anything is sent.", req: R-11 }
+        - { by: ai, step: "Claude scores it out of 10, point by point, says plainly what works and what doesn't, and finds pieces I own that would improve it.", req: R-04 }
+        - { by: app, step: "It's saved to my outfit diary for that day." }
         - { by: me, step: "I decide what to change." }
     - moment: "Tempted in a shop"
       group: "Out shopping"
       today: "I buy something I like, then find it doesn't go with anything I own."
       steps:
-        - { by: me, step: "I snap the item." }
-        - { by: ai, step: "The app checks what outfits it would make with my wardrobe.", req: R-03 }
-        - { by: me, step: "I decide whether to buy it." }
+        - { by: me, step: "I snap the item, and its price tag." }
+        - { by: ai, step: "The shopping assistant scores it out of 10 against my wardrobe: outfits it makes, near-duplicates I own, value for money.", req: R-03 }
+        - { by: me, step: "I ask follow-up questions, then decide whether to buy it." }
     - moment: "Checking the label"
       group: "Out shopping"
       today: "Clothes that felt nice in the shop turn itchy, sweaty or tired after a few wears. I don't know which materials to trust, apart from avoiding polyester."
@@ -66,19 +65,19 @@ journey:
       group: "Over time"
       today: "I don't know how much I spend on clothes, or how much I waste on clothes I never wear."
       steps:
-        - { by: app, step: "The app tracks spend, wears per item and the money sitting in unworn clothes.", req: R-05 }
+        - { by: app, step: "The app tracks spend, wears per item, cost per wear and the money sitting in unworn clothes.", req: R-05 }
     - moment: "Clearing out"
       group: "Over time"
       today: "I don't know which clothes I hardly ever wear."
       steps:
         - { by: app, step: "The app shows which clothes I wear least.", req: R-05 }
-        - { by: me, step: "I decide what to give away or throw out." }
+        - { by: me, step: "I decide what to give away, sell or let go." }
     - moment: "Filling the gaps"
       group: "Over time"
       today: "My outfits feel like they're lacking something, but I don't know what."
       steps:
-        - { by: ai, step: "The app looks across my wardrobe and suggests the pieces that would tie more outfits together.", req: R-06 }
-        - { by: me, step: "I decide whether to buy them." }
+        - { by: ai, step: "Claude looks across my wardrobe and suggests the few pieces that would tie the most outfits together.", req: R-06 }
+        - { by: me, step: "I put the ones I like on my wishlist, and decide later whether to buy them." }
   keep_human:
     - what: "The final say on what I wear"
       why: "Style is personal. The AI suggests and rates; I decide."
@@ -86,8 +85,10 @@ journey:
       why: "Browsing and finding something I love is part of the fun. The app only checks an item when I ask."
     - what: "What to give away or throw out"
       why: "The app shows what I wear least, but deciding what goes is mine."
+    - what: "Correcting the tags"
+      why: "Claude fills in the details, but I review each piece, because the wardrobe is only as useful as its tags."
     - what: "My face"
-      why: "Outfit photos are cropped before they're sent, so the AI only ever sees the clothes."
+      why: "Every photo goes through a cropper before it's uploaded, so the AI only ever sees the clothes."
 ---
 
 * TOC
@@ -143,15 +144,17 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-10 | AI explains the fabric blend from a photo of the care label: how it will feel, how it will wear, how to wash it, and whether it's worth the price | Functional | Could |
 | R-11 | Outfit photos are cropped to remove the face before being sent to the AI | Non-functional | Must |
 | R-12 | Each person signs in and can only ever see their own wardrobe | Non-functional | Must |
-| R-13 | AI answers are checked against a fixed test set whenever I change a prompt or model | Non-functional | Should |
+| R-13 | AI answers are checked against a fixed test set whenever I change a prompt or model | Non-functional | Could |
+| R-14 | Every AI request is traced: each step, tool call, token count, cost and time | Non-functional | Should |
 
 ## 4. Architecture
 
-Threadbook has its own backend. Your phone handles the camera and the screens. **Supabase** stores the wardrobe and tags each new photo in the background. A **stylist agent** on Vercel will do the styling: it's given tools to look through your wardrobe, and decides for itself what it needs to see.
+Threadbook has its own backend. Your phone handles the camera, the screens and tidying up photos. **Supabase** stores the wardrobe and tags each new photo in the background. A **stylist agent** on Vercel does the styling: it's given tools to look through your wardrobe, and decides for itself what it needs to see. The phone never calls Claude itself.
 
 ```mermaid
 flowchart TD
   U[You] --> App[Threadbook app]
+  App -->|cut-out and straighten| ML[Google ML Kit<br/>on the phone]
   App -->|new photo| DB[(Supabase<br/>photos, wardrobe,<br/>outfit log)]
   DB -->|new item starts it| T[Tagging function]
   T <-->|photo in, tags out| H[Claude Haiku]
@@ -159,21 +162,24 @@ flowchart TD
   DB -->|live update| App
   App -->|what should I wear?| A[Stylist agent<br/>on Vercel]
   A <-->|search, photos,<br/>wear history| DB
-  A <--> C[Claude]
+  A <--> C[Claude Sonnet]
   A --> WX[Weather]
+  A -->|cost and trace<br/>of every run| DB
 ```
 
 | Layer | Choice | Why | Status |
 |---|---|---|---|
-| App | Expo and React Native | One TypeScript codebase, and I could keep the screens from version 1 | Built, new screens still being connected |
+| App | Expo and React Native, built in the cloud with EAS | One TypeScript codebase, and a real installable app without Android Studio | Built |
 | Accounts | Supabase sign-in, with row-level security | The database itself makes sure you only see your own clothes (R-12) | Built |
-| Photos | A private Supabase storage bucket | Photos open only through links that expire | Built |
+| Photos | A private Supabase storage bucket, with a copy cached on the phone | Photos open only through links that expire, and browsing stays fast | Built |
+| Photo cut-outs | Google's ML Kit, on the phone | Lifts each garment off its background and straightens it, free and private | Built |
 | Wardrobe | Postgres, with pgvector for searching by similarity | Garments, outfits and wear counts belong in a proper database | Built |
-| Tagging | A Supabase function that runs when a photo arrives | You can photograph a pile of clothes without waiting for each one (R-01) | Deployed, in testing |
+| Tagging | A Supabase function that runs when a photo arrives | You can photograph a pile of clothes without waiting for each one (R-01) | Built |
 | Your Claude key | Encrypted in Supabase Vault | The phone can save a key but never read it back (R-09) | Built |
-| Stylist agent | Anthropic's SDK, on Vercel | Outfit ideas, shopping checks and wardrobe gaps (R-02, R-03, R-06) | Next |
-| Photo questions | One Claude call each, no agent | Outfit ratings and care labels (R-04, R-10) | Next |
-| Tracing and test sets | A record of every agent step, and a fixed set of test questions | To see what the agent did, what it cost and whether a change made it better (R-13) | Planned |
+| Stylist agent | Anthropic's SDK tool runner, on Vercel | Outfit ideas and ratings (R-02, R-04) | Built |
+| Single requests | One Claude call each, no agent | Shopping checks, care labels and wardrobe gaps (R-03, R-06, R-10) | Built |
+| Tracing | A record of every step of every request, viewable in the app | To see what the agent did, what it cost and how long it took (R-14) | Built |
+| Test sets | A fixed set of test questions, run on each change | To show whether a change made the answers better (R-13) | Later |
 
 ## 5. Solution design
 
@@ -193,32 +199,56 @@ Version 1 kept the wardrobe in your own Notion and worked out colours on the pho
 
 Where I can, I leave your data with you. [The small print]({{ '/small-print/' | relative_url }}#cloud-private) explains when I host it instead, and how it's protected.
 
+### Problems I solved along the way
+
+- **Garments that tag themselves.** Saving a garment writes it as "tagging" first, so it appears at once. The photo arriving starts the tagging function, and the app listens for changes and fills the closet in as tags arrive. If tagging fails, the piece is flagged for review instead of silently missing details.
+- **Correcting the AI.** Claude fills in nearly 30 fields. A small dot marks pieces I haven't reviewed yet, and my first save marks a piece "Reviewed".
+- **Rules in code, not just in the prompt.** The stylist is told what makes a complete outfit, but code checks every outfit it returns too. One with a made-up garment, or with no shoes, never reaches the phone.
+- **A tidy closet without the cloud.** Photos are cut out of their background on the phone, and straightened if they lie a little crooked. Claude still tags from the original photo, so colours stay true, and a switch shows the original if a cut-out goes wrong.
+- **Privacy.** Every photo goes through the app's own cropper before upload, so faces can be cropped out (R-11).
+
 ### How it meets the non-functional requirements
 
-- **R-08 (cost):** each person uses their own Claude key. Tagging uses Haiku, Claude's small and inexpensive model, and the cost of every run is recorded. The agent will fetch only the clothes it needs, not the whole wardrobe.
+- **R-08 (cost):** each person uses their own Claude key, and each task goes to the cheapest model that does it well (below). Every AI button shows an estimate before and the real cost after, and the settings page shows this month's spend by feature.
 - **R-09 (keys):** your key is encrypted on the server, used only to run your own requests, and never sent back to the phone.
 - **R-12 (privacy):** the rule that you only see your own wardrobe lives in the database, so a bug in a screen can't get round it.
+- **R-14 (tracing):** each request stores every turn (model, tokens, how much came from the cache, cost, time) and every tool call (what it asked, what came back, how long it took). The app shows them as a timeline.
 
 ## 6. AI integration
 
-Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and how cost and risk are kept in check.
+Section 2 shows where AI is and isn't used, step by step. This section covers how: which models, why, and what it costs. The figures are averages from my own first 55 requests (18 to 23 December 2026), read from the app's run log. Some features have only a handful of runs so far, so treat their figures as rough.
 
 > **Garment tagging → Claude Haiku, in the background.**
-> Tagging happens for every photo, it's repetitive, and the answer is narrow. So it goes to a small model with a fixed answer format, and you check the result. The same step turns the tags into an *embedding*, a list of numbers that lets the app find similar clothes. That part uses a small open model (gte-small) that runs inside Supabase.
+> Tagging happens for every photo, it's repetitive, and the answer is narrow. So it goes to a small model with a fixed answer format, and you check the result. It takes about 4 seconds and costs **$0.0006 a garment** (20 so far). At Sonnet's prices the same job would cost about 20 times as much. The same step turns the tags into an *embedding*, a list of numbers that lets the app find similar clothes, using a small open model (gte-small) that runs inside Supabase.
 {: .ai-decision }
 
-> **Outfit suggestions → an agent with tools.** *Next to be built.*
-> For *"what should I wear to a garden wedding on Saturday?"*, the agent can check the weather, search the wardrobe, look at a few photos, and see what I wore last time. Sending my whole wardrobe with every question would cost more, and get worse as the wardrobe grows. How this works is in [the small print]({{ '/small-print/' | relative_url }}#app-remembers).
+> **Outfit ideas and ratings → a Claude Sonnet agent with tools.**
+> For *"what should I wear to a garden wedding on Saturday?"*, the agent checks the weather, searches the wardrobe, looks at a few photos, and sees what I wore last time. Sending my whole wardrobe with every question would cost more, and get worse as the wardrobe grows. An outfit ideas request averages **$0.019 in about 9 seconds**, and a rating **$0.022 in about 12 seconds**. Around 60% of their input comes from the prompt cache, at a tenth of the price. How this works is in [the small print]({{ '/small-print/' | relative_url }}#tools).
 {: .ai-decision }
 
-> **Not everything needs an agent.** Rating an outfit or reading a care label is one photo and one answer, so each is a single request to Claude.
+> **Not everything needs an agent.** A shopping check, a care label or a wardrobe gaps check needs one look, not a search, so each is a single request to Claude. A shopping check costs about $0.016, a gaps check about $0.015, and a care label, read by Haiku, under $0.001.
 {: .ai-decision }
 
-> **Token costs.** Before committing, I worked out the cost per request and per month. It came out lower than I'd expected. Real figures from the recorded runs will go here once the agent is working.
+> **Token costs.** The first 55 requests cost **$0.77** in total. A busy month might be: tag 30 new garments, rate 30 outfits, ask for outfit ideas 20 times, check 8 things in shops and run 2 gap checks. That's about 30 × $0.0006 + 30 × $0.022 + 20 × $0.019 + 8 × $0.016 + 2 × $0.015 ≈ **$1.25 a month, roughly £1**, on your own key.
 {: .ai-decision }
 
-> **Checking it's any good.** I'm planning two test sets, one for tagging and one for outfits. They'll show whether Haiku is accurate enough, or whether some tags need a bigger model.
+> **Checking it's any good.** For now, the traces show me what each request did, and I review every tag. Test sets for tagging and outfits are next on the list (R-13), to show whether Haiku is accurate enough, or whether some tags need a bigger model.
 {: .ai-decision }
 
-> **Where I deliberately didn't use AI.** Spend, wears per item and unworn clothes are sums, so the database does them. They're instant, free and always add up.
+> **Where I deliberately didn't use AI.** Spend, wears per item and unworn clothes are sums, so the database does them. They're instant, free and always add up. Photo cut-outs use Google's ML Kit on the phone, with no language model.
 {: .not-ai }
+
+## 7. How I'd deploy this for a customer
+
+The customer would be a clothing resale or rental business, or a personal-styling service, offering "know your wardrobe" to its members.
+- **What I'd change:**
+  - Sign-in through their existing accounts.
+  - Their own Claude key on the server, with a monthly limit per member, instead of each person bringing a key.
+  - Their stock added to the agent's search tool, so it suggests what to buy or rent to complete an outfit.
+  - A proper email service for sign-in and password resets.
+- **What I'd measure:**
+  - Tag corrections per garment, which shows tagging quality.
+  - Liked versus disliked suggestions.
+  - Cost and time per request, from the traces.
+  - Whether members wear more of what they own, from cost per wear over time.
+- **What I'd add first:** an evaluation set built from reviewed garments, run on each change, so a prompt or model change can't quietly make tagging worse.

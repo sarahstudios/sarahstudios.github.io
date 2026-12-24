@@ -20,7 +20,7 @@ And one more: **simple, but designed to grow.** When an app needs a server, it g
 |---|---|---|---|
 | {% include project-link.html slug="scroll-bureau" name="Scroll Bureau" %} | [On your phone](#on-phone) | No AI needed | Built |
 | {% include project-link.html slug="tamegotchi" name="Ta-me-gotchi" %} | [Your own Notion](#notion) | [Your own Claude](#inside-claude), with a coach skill and a small toolkit I host | Designed. Today's app keeps its data on my phone |
-| {% include project-link.html slug="threadbook" name="Threadbook" %} | [Cloud, private to you](#cloud-private) | [Your own Claude key](#byok): automatic tagging, then a [stylist agent](#app-remembers) | Part built. The agent is next |
+| {% include project-link.html slug="threadbook" name="Threadbook" %} | [Cloud, private to you](#cloud-private) | [Your own Claude key](#byok): automatic tagging, and a [stylist agent](#tools) that suggests and rates outfits | Built. Android app to download |
 | {% include project-link.html slug="recipe-cabinet" name="Recipe Cabinet" %} | [Cloud, private until you share](#cloud-private) | Claude, called from the app's server | Designed |
 | {% include project-link.html slug="bark" name="Bark" %} | [Cloud, shared](#cloud-shared) | No AI | Web app live |
 
@@ -94,7 +94,7 @@ Running AI costs a little each time it's used. To keep these hobby apps sustaina
 
 ### Bring your own key {#byok}
 
-**Used by:** Threadbook. You add your own Claude key and pay Anthropic directly for what you use. The key is stored encrypted on the server, because tagging and the stylist agent run there. By default, Anthropic doesn't train on what's sent through a paid API key.
+**Used by:** Threadbook. You add your own Claude key and pay Anthropic directly for what you use. The key is stored encrypted on the server, because tagging and the stylist agent run there. By default, Anthropic doesn't train on what's sent through a paid API key. Every request's cost is recorded, and the app shows what you've spent this month.
 
 ### Inside your own Claude {#inside-claude}
 
@@ -111,7 +111,7 @@ I match each task to the smallest model that can do it well.
 
 And if plain code can do it, there's no model at all. Adding up a shopping list, counting wears and checking a calorie limit are all sums.
 
-> **Why not a model on the phone?** I tried it in Threadbook. It could pick out colours, but not reliably tag a garment, so Claude had to finish the job anyway. One good step beat two half steps.
+> **Why not a model on the phone?** I tried it in Threadbook. It could pick out colours, but not reliably tag a garment, so Claude had to finish the job anyway. One good step beat two half steps. What did stay on the phone is tidying up photos: Google's ML Kit cuts each garment out of its background, with no language model at all.
 {: .ai-decision }
 
 ### The app remembers, the AI reasons {#app-remembers}
@@ -124,15 +124,15 @@ Best for quick, simple requests. The app searches for likely items, sends the AI
 
 #### Pattern 2: Claude explores, with tools {#tools}
 
-Best for advanced reasoning. Claude gets **tools** to explore your data itself, and decides what it needs to see. This is the design for Threadbook's stylist agent. For *"What should I wear to a garden wedding on Saturday?"*:
+Best for advanced reasoning. Claude gets **tools** to explore your data itself, and decides what it needs to see. This is how Threadbook's stylist agent works. For *"What should I wear to a garden wedding on Saturday?"*:
 
 1. **Claude plans.** It checks the weather for Saturday and the dress code you mentioned.
 2. **Claude searches.** It looks through your wardrobe for dresses, light jackets and smart shoes, and checks what you wore to the last wedding.
 3. **Claude looks.** For a few strong candidates, it opens the photos, so it can judge colour, texture and how pieces work together.
-4. **Claude refines.** If something's missing, like shoes that match the jacket, it searches again.
+4. **Claude refines.** If something's missing, like shoes that match the jacket, it searches again. Before answering, it checks each outfit with a tool, and code makes sure every outfit is complete and uses only clothes you own.
 5. **Claude suggests** two or three outfits, explains why each works, and notes any gaps, without pushing you to buy.
 
-> **Why tools for the stylist.** A shortlist is only as good as the app's guess about what matters. With tools, Claude can weigh up style, occasion, weather and history together, and it only looks at the clothes it needs, which keeps the cost down as a wardrobe grows.
+> **Why tools for the stylist.** A shortlist is only as good as the app's guess about what matters. With tools, Claude can weigh up style, occasion, weather and history together, and it only looks at the clothes it needs, which keeps the cost down as a wardrobe grows. Every step is recorded, so in the app you can open any request and see each tool call, its cost and how long it took.
 {: .ai-decision }
 
 ### What the AI sees, and when {#what-leaves}
@@ -141,7 +141,7 @@ AI models run on their providers' servers, so the details of each request are pr
 
 | App | What the AI sees | Where the answer goes |
 |---|---|---|
-| **Threadbook** | Each new garment photo, to tag it. For a question, the clothes the agent looks up | Threadbook's database, visible only to you |
+| **Threadbook** | Each new garment photo, to tag it. An outfit photo you ask it to rate, after you've cropped out your face. For a question, the clothes the agent looks up | Threadbook's database, visible only to you |
 | **Ta-me-gotchi** (planned) | What you tell it, and the Notion pages it reads to answer, such as this week's food log | Your own Notion |
 | **Recipe Cabinet** (planned) | The recipe, page or photo you give it | Your own cabinet |
 
