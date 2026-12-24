@@ -170,11 +170,11 @@ The rest happens in the real world, with clay. Here's what comes next for my cup
 
 I'm excited to fire these, and I'll show you the finished cups later!
 
-If you'd like to print one too, [the files are on MakerWorld](https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery).
-
 Sarah
 
 </div>
 </div>
 
 </section>
+
+{% include post-download.html title="Print your own" text="Fancy making a canelé cup too? Get the 3D print files for this mould." href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery" site="MakerWorld" image="/assets/media/blog/claude-3d-builds-printed/second-print.jpg" alt="The 3D-printed mould and canelé shape on the printer" %}
