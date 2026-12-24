@@ -237,9 +237,7 @@ It isn't a perfectly fair race. I've made this mould once already, so my prompt 
 <div class="post-columns">
 <div markdown="1">
 
-If you'd like to make one too, the mould is on MakerWorld:
-
-<p class="post-downloads"><a class="btn" href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery">Get it on MakerWorld</a></p>
+{% include post-download.html title="Canelé cup press mould" text="Get the 3D print files for the latest version." href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery" site="MakerWorld" image="/assets/media/blog/claude-3d-builds-printed/second-print.jpg" alt="The 3D-printed mould and canelé shape on the printer" %}
 
 </div>
 <div markdown="1">

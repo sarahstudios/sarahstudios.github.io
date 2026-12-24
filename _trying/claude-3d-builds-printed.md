@@ -23,6 +23,8 @@ In [my last post]({{ '/trying-new-things/claude-3d-builds/' | relative_url }}), 
 
 I've now printed it, changed it, printed it again and pressed some clay into it. It looks great, and I must admit that Claude did an amazing job, and much more quickly too.
 
+{% include post-download.html title="Print your own" text="Get the 3D print files for this mould." href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery" site="MakerWorld" image="/assets/media/blog/claude-3d-builds-printed/second-print.jpg" alt="The 3D-printed mould and canelé shape on the printer" %}
+
 </div>
 <div>
 {% include post-image.html src="pressed-cup.jpg" w="1000" h="1086" alt="A hand holding a grey clay cup upside down, with crisp flutes running down its sides and over the top into a dip" caption="Pressed in Claude's mould. It's upside down here, so it looks like a canelé." %}
@@ -163,9 +165,7 @@ What I don't know yet is whether the slightly deeper dip stops the glaze from st
 
 I'm excited to fire these, and I'll show you the finished cups later!
 
-If you'd like to print one too, the mould is on MakerWorld:
-
-<p class="post-downloads"><a class="btn" href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery">Get the mould on MakerWorld</a></p>
+If you'd like to print one too, [the files are on MakerWorld](https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery).
 
 Sarah
 
