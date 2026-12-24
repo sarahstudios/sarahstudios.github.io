@@ -10,7 +10,7 @@ tagline: "I printed the mould from my last post, asked Claude for two changes, a
 feature: "Claude 3D Builds"
 summary: "I printed Claude's mould, asked for two changes, printed it again and pressed some clay. The flutes came out so crisp and clear."
 date: 2026-12-24
-thumbnail: /assets/media/blog/claude-3d-builds-printed/cups-compared.jpg
+thumbnail: /assets/media/blog/claude-3d-builds-printed/cups-side-by-side.jpg
 media: /assets/media/blog/claude-3d-builds-printed/
 ---
 
@@ -21,7 +21,7 @@ Dearest Reader,
 
 In [my last post]({{ '/trying-new-things/claude-3d-builds/' | relative_url }}), Claude 3D Builds designed a mould for my canelé cups from a single prompt. I ended with one big question: does it make a good cup?
 
-I've now printed it, changed it, printed it again and pressed some clay into it. It looks great, and I have to admit that Claude did a better job than I did, and much more quickly too.
+I've now printed it, changed it, printed it again and pressed some clay into it. It looks great, and I must admit that Claude did an amazing job, and much more quickly too.
 
 </div>
 <div>
@@ -134,7 +134,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 
 <div class="post-pair">
 <div>
-{% include post-image.html src="cups-compared.jpg" w="1300" h="731" alt="Two grey clay cups upside down in front of the canelé shapes they match. The left one has crisp, deep flutes and the right one has softer, shallower flutes" caption="Claude's on the left, my original on the right, each in front of its canelé." %}
+{% include post-image.html src="cups-side-by-side.jpg" w="1300" h="1051" alt="Two grey clay cups upside down in front of the canelé shapes they match. The left one has crisp, deep flutes and the right one has softer, shallower flutes" caption="Claude's on the left, my original on the right, each in front of its canelé." %}
 </div>
 <div markdown="1">
 
