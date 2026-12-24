@@ -163,9 +163,11 @@ What I don't know yet is whether the slightly deeper dip stops the glaze from st
 
 I'm excited to fire these, and I'll show you the finished cups later!
 
-<p class="post-downloads"><a class="btn" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi">See the new design in Claude</a></p>
+If you'd like to print one too, the mould is on MakerWorld:
 
-You'll need to sign in to Claude to open it.
+<p class="post-downloads"><a class="btn" href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery">Get the mould on MakerWorld</a> <a class="btn btn-ghost" href="https://claude.ai/artifact/PKT3FqvDpqxR9JfKn3L1mi">See the new design in Claude</a></p>
+
+You'll need to sign in to Claude to open the design.
 
 Sarah
 
