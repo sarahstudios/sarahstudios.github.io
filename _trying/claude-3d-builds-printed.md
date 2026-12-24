@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "I printed Claude's canelé mould, and it beats mine"
+title: "My canelé cups got their flutes back"
 seo_title: "Claude 3D Builds, printed: testing my canelé mould with clay"
 seo_description: "I printed the canelé cup mould Claude 3D Builds designed, asked for two fixes, printed it again and pressed clay into it. Here it is next to my original."
 share_image: /assets/media/blog/claude-3d-builds-printed/link-preview.jpg
@@ -8,7 +8,7 @@ share_image_alt: "Three 3D-printed moulds in a row, each with its fluted canelé
 eyebrow: "Curiouser and curiouser, 24 December 2026"
 tagline: "I printed the mould from my last post, asked Claude for two changes, and pressed some clay into it."
 feature: "Claude 3D Builds"
-summary: "I printed Claude's mould, asked for two changes, printed it again and pressed some clay. I have to admit it did a better job than I did."
+summary: "I printed Claude's mould, asked for two changes, printed it again and pressed some clay. The flutes came out so crisp and clear."
 date: 2026-12-24
 thumbnail: /assets/media/blog/claude-3d-builds-printed/cups-compared.jpg
 media: /assets/media/blog/claude-3d-builds-printed/
