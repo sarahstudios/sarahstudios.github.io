@@ -448,7 +448,7 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
 .post-body h2 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 1.8rem); }
 .post-body p, .post-body li { overflow-wrap: break-word; }
 .post-body p { margin: 0 0 14px; }
-.post-body ul { margin: 0 0 14px; padding-left: 20px; }
+.post-body ul, .post-body ol { margin: 0 0 14px; padding-left: 20px; }
 .post-body li { margin-bottom: 8px; }
 .post-body > section { padding: 36px 0; border-top: 1px solid var(--rule); }
 .post-body .post-figure { margin: 0; }
