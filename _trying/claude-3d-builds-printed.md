@@ -154,14 +154,19 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 <div class="post-columns">
 <div markdown="1">
 
-So far, yes! It took one prompt to get a mould, and one round of changes to get a mould I prefer to my own.
+Yes! Claude did a great job. It produced a really good canelé and mould from a single prompt, and afterwards I could easily prompt it to tweak the design for the changes I wanted.
 
-Claude did the designing. What it needs from you is access to a kiln and some knowledge of the ceramic process, like knowing that glaze can run and stick to the kiln shelf. You don't need much experience to press the clay in, so a beginner ceramicist could make one of these.
+To make one yourself, you need access to a kiln and some knowledge of the ceramic process. You don't need much experience to press the clay in, so a beginner ceramicist could make one of these.
 
 </div>
 <div markdown="1">
 
-What I don't know yet is whether the slightly deeper dip stops the glaze from sticking. The cups still have to dry and go through the kiln, so that's the next test.
+The rest happens in the real world, with clay. Here's what comes next for my cups:
+
+1. **Drying.** They firm up to leather hard, then dry out completely until they're bone dry.
+2. **Bisque firing.** The first trip through the kiln turns the clay into ceramic.
+3. **Glazing.** I add the glaze, and the flutes help bring out its different colours.
+4. **Glaze firing.** The second trip through the kiln melts the glaze into a smooth, glassy coat.
 
 I'm excited to fire these, and I'll show you the finished cups later!
 
