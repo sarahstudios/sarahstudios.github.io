@@ -50,7 +50,7 @@ I like the flutes to carry on over the top. The cup is a canelé turned upside d
 </div>
 </div>
 
-<div class="post-step" data-thumb="{{ 'second-print-top.jpg' | prepend: page.media | relative_url }}">
+<div class="post-step" data-thumb="{{ 'second-print-in-hand.jpg' | prepend: page.media | relative_url }}">
 <div markdown="1">
 
 ### 2. Ask for two changes
@@ -61,7 +61,7 @@ Claude curved the flutes over the edge and made the dip in the middle just a lit
 
 </div>
 <div class="post-photos">
-{% include post-image.html src="second-print-top.jpg" w="1154" h="1356" alt="A two-tone 3D-printed canelé shape with rounded flutes that curve over the top and run into a dip in the middle" caption="The second print. The flutes now run over the top and into the dip." %}
+{% include post-image.html src="second-print-in-hand.jpg" w="1200" h="1458" alt="A hand holding a two-tone 3D-printed canelé shape in front of a Christmas tree. Its rounded flutes curve over the top and run into a dip in the middle" caption="The second print. The flutes now run over the top and into the dip." %}
 </div>
 </div>
 
