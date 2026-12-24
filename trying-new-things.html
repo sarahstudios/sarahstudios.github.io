@@ -10,8 +10,8 @@ permalink: /trying-new-things/
 
   {% if site.trying and site.trying.size > 0 %}
   {% assign posts = site.trying | sort: "date" | reverse %}
+  <div class="post-cards">
   {% for post in posts %}
-  {% if forloop.first %}
   <a class="post-card" href="{{ post.url | relative_url }}">
     {% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="">{% endif %}
     <div class="post-card-text">
@@ -21,15 +21,8 @@ permalink: /trying-new-things/
       <p class="post-more">Read the post</p>
     </div>
   </a>
-  {% if posts.size > 1 %}<ul class="post-list">{% endif %}
-  {% else %}
-    <li><a href="{{ post.url | relative_url }}">
-      <p class="post-meta">{{ post.date | date: "%-d %B %Y" }} · {{ post.feature }}</p>
-      <h2>{{ post.title }}</h2>
-    </a></li>
-  {% endif %}
   {% endfor %}
-  {% if posts.size > 1 %}</ul>{% endif %}
+  </div>
   {% else %}
   <p class="front-lede">The first post is on its way.</p>
   {% endif %}
