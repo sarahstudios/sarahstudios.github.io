@@ -72,6 +72,61 @@ architecture:
         - { lane: toolkit, do: "Checks the plan against health limits, and passes or fails it with reasons.", tech: "check_plan tool, hosted MCP server" }
         - { lane: ai, do: "Fixes anything that failed, checks again, then saves the plan.", tech: "agent loop, then a tool call to save" }
         - { lane: notion, do: "Keeps the plan beside their food log and workouts.", tech: "Notion database, by MCP connector" }
+  overview:
+    note: "Today only the Android app exists, with its log on the phone."
+    items:
+      - zone: "A friend’s Claude"
+        what: "Their account, their plan"
+        kind: ai
+        at: "1 / 1 / auto / 7"
+        planned: true
+        parts:
+          - { name: "Coach", tech: "Claude, as the agent" }
+          - { name: "Coach skill", tech: "instructions and safety rules" }
+          - { name: "Two connectors", tech: "Notion + health toolkit" }
+      - zone: "My Android app"
+        what: "Native Kotlin"
+        kind: app
+        at: "1 / 7 / auto / 13"
+        parts:
+          - { name: "Pet and screens", tech: "mood worked out in code" }
+          - { name: "Coach", tech: "AI agent with tools" }
+          - { name: "Log", tech: "JSON file on the phone, for now" }
+          - { name: "Steps and weight", tech: "Health Connect" }
+      - link: "logs, plans and checks, over MCP"
+        from: "A friend’s Claude"
+        to: "Shared parts"
+        dir: both
+        at: "2 / 1 / auto / 7"
+        planned: true
+      - link: "the same logs, plans and checks"
+        from: "My app"
+        to: "Shared parts"
+        dir: both
+        at: "2 / 7 / auto / 13"
+        planned: true
+      - zone: "Shared by both"
+        what: "Same data layout, same health rules"
+        kind: cloud
+        at: "3 / 1 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Each person’s own Notion", tech: "Food log, Workouts, Plan, Stats" }
+          - { name: "Health toolkit", tech: "Python MCP server on Vercel, stateless" }
+          - { name: "Its three tools", tech: "safe_targets, check_plan, food_lookup" }
+      - link: "nutrition values"
+        from: "Health toolkit"
+        to: "Food database"
+        dir: both
+        at: "4 / 7 / auto / 13"
+        planned: true
+      - zone: "Open food database"
+        what: "Outside service"
+        kind: other
+        at: "5 / 7 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Nutrition values", tech: "used by food_lookup" }
   terms:
     - name: "Agent"
       what: "An AI model that’s given a goal and some tools, and decides its own next step until the job is done."

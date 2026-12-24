@@ -86,6 +86,73 @@ architecture:
         - { lane: ai, do: "Lists the ingredients it can see.", tech: "Claude, vision" }
         - { lane: store, do: "Finds your own recipes that use them.", tech: "pgvector similarity search" }
         - { lane: app, do: "Shows your recipes first, then new ideas.", tech: "retrieval first, then generation" }
+  overview:
+    items:
+      - zone: "Your phone"
+        what: "In the browser"
+        kind: app
+        at: "1 / 1 / auto / 8"
+        planned: true
+        parts:
+          - { name: "Your cabinet", tech: "recipes, week plan, shopping list" }
+      - zone: "A friend’s phone"
+        what: "In the browser"
+        kind: you
+        at: "1 / 8 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Shared recipe", tech: "no account needed" }
+      - link: "recipes, links and photos"
+        from: "Your phone"
+        to: "Vercel"
+        dir: both
+        at: "2 / 1 / auto / 8"
+        planned: true
+      - link: "opens a shared link"
+        from: "Friend"
+        to: "Vercel"
+        dir: both
+        at: "2 / 8 / auto / 13"
+        planned: true
+      - zone: "Vercel"
+        what: "The website and its server"
+        kind: cloud
+        at: "3 / 1 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Web app", tech: "Next.js" }
+          - { name: "Server code", tech: "the only part that calls Claude" }
+          - { name: "Recipe card", tech: "saved numbers filled in by code" }
+          - { name: "Shopping list", tech: "sums in plain code" }
+      - link: "recipes, versions, search"
+        from: "Vercel"
+        to: "Supabase"
+        dir: both
+        at: "4 / 1 / auto / 7"
+        planned: true
+      - link: "read, restyle, spot ingredients"
+        from: "Vercel"
+        to: "Anthropic"
+        dir: both
+        at: "4 / 7 / auto / 13"
+        planned: true
+      - zone: "Supabase"
+        what: "Accounts and data"
+        kind: cloud
+        at: "5 / 1 / auto / 7"
+        planned: true
+        parts:
+          - { name: "Accounts", tech: "sign-in + row-level security" }
+          - { name: "Recipes", tech: "Postgres, every version kept" }
+          - { name: "Recipe search", tech: "pgvector" }
+          - { name: "Photos", tech: "file storage" }
+      - zone: "Anthropic"
+        what: "Claude API"
+        kind: ai
+        at: "5 / 7 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Claude", tech: "single requests, no agent" }
   terms:
     - name: "Hosted"
       what: "Running on a server on the internet, rather than on your phone."

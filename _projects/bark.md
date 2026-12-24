@@ -61,6 +61,64 @@ architecture:
         - { lane: other, do: "Finds matching places.", tech: "Google Places API" }
         - { lane: app, do: "Shows the place on a map.", tech: "Google Maps or Apple MapKit" }
       note: "Today the app asks Google directly. Step 3 is the part I’m adding."
+  overview:
+    note: "Until the Places proxy is built, the apps call Google Places directly."
+    items:
+      - zone: "Phone app"
+        what: "Android and iPhone, in progress"
+        kind: app
+        at: "1 / 1 / auto / 7"
+        parts:
+          - { name: "Shared code", tech: "Kotlin Multiplatform" }
+          - { name: "Maps", tech: "Google Maps, Apple MapKit" }
+      - zone: "Web app"
+        what: "Live, hosted on Vercel"
+        kind: app
+        at: "1 / 7 / auto / 13"
+        parts:
+          - { name: "Website", tech: "React + TypeScript, PWA" }
+          - { name: "Maps", tech: "Google Maps" }
+      - link: "sign-in, friends’ data, live updates"
+        from: "Both apps"
+        to: "Supabase"
+        dir: both
+        at: "2 / 1 / auto / 13"
+      - zone: "Supabase"
+        what: "The shared backend"
+        kind: cloud
+        at: "3 / 1 / auto / 13"
+        parts:
+          - { name: "Accounts", tech: "sign-in" }
+          - { name: "Database", tech: "Postgres + row-level security" }
+          - { name: "Live updates", tech: "Supabase Realtime" }
+          - { name: "Push function", tech: "Edge Function" }
+          - { name: "Places proxy", tech: "Edge Function", planned: true }
+          - { name: "Monitoring", tech: "errors and alerts", planned: true }
+      - link: "place search"
+        from: "Supabase"
+        to: "Google Places"
+        dir: both
+        at: "4 / 1 / auto / 7"
+        planned: true
+      - link: "notifications"
+        from: "Supabase"
+        to: "Push services"
+        dir: down
+        at: "4 / 7 / auto / 13"
+      - zone: "Google Places"
+        what: "Outside service"
+        kind: other
+        at: "5 / 1 / auto / 7"
+        parts:
+          - { name: "Place search", tech: "billed by use" }
+      - zone: "Push services"
+        what: "Outside services"
+        kind: other
+        at: "5 / 7 / auto / 13"
+        parts:
+          - { name: "Android", tech: "Firebase" }
+          - { name: "iPhone", tech: "Apple push" }
+          - { name: "Browsers", tech: "web push" }
   terms:
     - name: "API"
       what: "The agreed way one piece of software asks another for something."

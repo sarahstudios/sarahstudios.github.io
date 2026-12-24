@@ -70,6 +70,42 @@ architecture:
         - { lane: app, do: "Reads today’s minutes and multiplies them by what your time is worth.", tech: "Kotlin, on-device calculation" }
         - { lane: you, do: "See what today’s scrolling cost, in the app or on your home screen.", tech: "Jetpack Compose + Glance widget" }
       note: "If you use Android’s own backup, it can keep a copy of your settings in your Google account. Scroll Bureau itself sends nothing."
+  overview:
+    items:
+      - zone: "Android"
+        what: "Your phone’s own system"
+        kind: other
+        at: "1 / 1 / auto / 5"
+        parts:
+          - { name: "Screen-time records", tech: "UsageStatsManager" }
+          - { name: "Permission", tech: "Usage Access" }
+      - link: "time in tracked apps"
+        from: "Android"
+        to: "Scroll Bureau"
+        dir: right
+        across: true
+        at: "1 / 5 / auto / 7"
+      - zone: "Scroll Bureau"
+        what: "The app, in native Kotlin"
+        kind: app
+        at: "1 / 7 / auto / 13"
+        parts:
+          - { name: "App screens", tech: "Jetpack Compose" }
+          - { name: "Home-screen widget", tech: "Glance" }
+          - { name: "Cost calculation", tech: "minutes × hourly value" }
+          - { name: "Background work", tech: "WorkManager" }
+          - { name: "Settings", tech: "DataStore, app-private" }
+      - link: "settings, only through Android’s own backup"
+        from: "Scroll Bureau"
+        to: "Google account"
+        dir: down
+        at: "2 / 7 / auto / 13"
+      - zone: "Your Google account"
+        what: "Outside the phone"
+        kind: cloud
+        at: "3 / 7 / auto / 13"
+        parts:
+          - { name: "Backup", tech: "settings only, never screen time" }
   terms:
     - name: "On-device"
       what: "Everything runs on the phone, with nothing sent to a server."

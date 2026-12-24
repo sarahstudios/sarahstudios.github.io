@@ -114,6 +114,80 @@ architecture:
         - { lane: cloud, do: "Checks each outfit is complete and real, and records what the request cost.", tech: "validation in code + stored trace" }
         - { lane: app, do: "Shows you the outfits to like or dislike." }
       note: "Steps 4 and 5 repeat until the stylist has seen enough to answer."
+  overview:
+    items:
+      - zone: "Your phone"
+        what: "Threadbook app"
+        kind: app
+        at: "1 / 1 / auto / 13"
+        parts:
+          - { name: "App screens", tech: "Expo, React Native, TypeScript" }
+          - { name: "Photo clean-up", tech: "Google ML Kit, on-device" }
+          - { name: "Photo cache", tech: "copies kept for fast browsing" }
+      - link: "sign-in, photos, live updates"
+        from: "Phone"
+        to: "Supabase"
+        dir: both
+        at: "2 / 1 / auto / 6"
+      - link: "outfit questions and answers"
+        from: "Phone"
+        to: "Vercel"
+        dir: both
+        at: "2 / 8 / auto / 13"
+      - zone: "Supabase"
+        what: "Data and background work"
+        kind: cloud
+        at: "3 / 1 / auto / 6"
+        parts:
+          - { name: "Accounts", tech: "sign-in + row-level security" }
+          - { name: "Photo store", tech: "private bucket, expiring links" }
+          - { name: "Wardrobe", tech: "Postgres + pgvector" }
+          - { name: "Claude key", tech: "encrypted in Vault" }
+          - { name: "Tagging function", tech: "runs when a photo arrives" }
+          - { name: "Traces", tech: "steps, tokens, cost, time" }
+      - link: "look-ups, traces"
+        from: "Vercel"
+        to: "Supabase"
+        dir: both
+        across: true
+        at: "3 / 6 / auto / 8"
+      - zone: "Vercel"
+        what: "The hosted stylist"
+        kind: cloud
+        at: "3 / 8 / auto / 13"
+        parts:
+          - { name: "Stylist agent", tech: "Anthropic SDK tool runner" }
+          - { name: "Its tools", tech: "weather, wardrobe, photos, history" }
+          - { name: "Outfit checks", tech: "plain code" }
+          - { name: "Single requests", tech: "shopping, labels, gaps" }
+      - link: "photo in, tags out"
+        from: "Supabase"
+        to: "Anthropic"
+        dir: both
+        at: "4 / 1 / auto / 6"
+      - link: "agent loop, single requests"
+        from: "Vercel"
+        to: "Anthropic"
+        dir: both
+        at: "4 / 8 / auto / 10"
+      - link: "forecast"
+        from: "Vercel"
+        to: "Weather service"
+        dir: both
+        at: "4 / 11 / auto / 13"
+      - zone: "Anthropic"
+        what: "Claude API, on your own key"
+        kind: ai
+        at: "5 / 1 / auto / 11"
+        parts:
+          - { name: "Claude Haiku", tech: "tagging, care labels" }
+          - { name: "Claude Sonnet", tech: "outfits, ratings, shopping" }
+      - zone: "Weather"
+        what: "Outside service"
+        kind: other
+        at: "5 / 11 / auto / 13"
+        parts:
+          - { name: "Forecast", tech: "by date" }
   terms:
     - name: "Agent"
       what: "An AI model that’s given a goal and some tools, and decides its own next step until the job is done."

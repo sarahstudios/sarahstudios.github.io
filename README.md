@@ -41,7 +41,8 @@ Section 4 of each project is drawn from the `architecture:` list at the top of t
 - `lanes:` are the columns. Each has an `id`, a `name`, `what` it is in a few words, and a `kind` that sets its colour: `you`, `app`, `cloud`, `ai` or `other`. Three or four fit best. A flow can have its own `lanes:` instead.
 - `flows:` are the things a person does with the app. Each has a `title`, its `steps`, and an optional `status` and `note`. Add `planned: true` if none of it is built yet.
 - `steps:` go in the order they happen. Each says which `lane` it's in and what it `do`es, in words anyone would understand. Put the technical version in `tech:` (it shows in small type), and add `planned: true` to a single step that isn't built yet.
-- `terms:` explains the technical terms. `what` is the plain-English meaning, and `here` is exactly how this app uses it.
+- `overview:` draws "The whole system" on a 12-column grid. Each item is either a `zone:` (a place where code or data lives, with its `parts:`) or a `link:` between two zones. `at:` is where it sits: row / first column / auto / end column. A link has `from:`, `to:` and a `dir:` (`both`, `down` or `right`); add `across: true` when its two zones share a row.
+- `terms:` explains the technical terms. `what` is the plain-English meaning, and `here` is exactly how this app uses it. They start collapsed.
 
 On a phone the columns become one list, top to bottom.
 
