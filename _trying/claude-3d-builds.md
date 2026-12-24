@@ -5,7 +5,7 @@ seo_title: "I tried Claude 3D Builds: a canelé mould in one prompt"
 seo_description: "I asked Claude 3D Builds to design a press mould for my canelé pottery cups. One prompt, 4 minutes, and files ready for a Bambu Lab A1. Not printed or tested yet."
 share_image: /assets/media/blog/claude-3d-builds/link-preview.jpg
 share_image_alt: "Claude's 3D design: an orange fluted canelé shape beside a cream one-piece press mould"
-eyebrow: "The Curiosity Blog, 22 December 2026"
+eyebrow: "Curiouser and curiouser, 22 December 2026"
 tagline: "I gave Claude 3D Builds a job I'd already done the long way: the mould for my canelé cups."
 feature: "Claude 3D Builds"
 summary: "I asked Claude to remake the mould for my canelé cups in one prompt. The design took it 4 minutes."
