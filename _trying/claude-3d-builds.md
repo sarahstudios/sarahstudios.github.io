@@ -237,14 +237,14 @@ It isn't a perfectly fair race. I've made this mould once already, so my prompt 
 <div class="post-columns">
 <div markdown="1">
 
-The files open straight in Bambu Studio, ready to slice and print. If you'd like to make one too, here they are:
+If you'd like to make one too, the mould is on MakerWorld:
 
-<p class="post-downloads"><a class="btn" href="{{ 'canele-cup-press-mould.3mf' | prepend: page.media | relative_url }}" download>Download the 3MF (with print settings)</a> <a class="btn btn-ghost" href="{{ 'canele-cup-press-mould.stl' | prepend: page.media | relative_url }}" download>Download the STL (shape only)</a></p>
+<p class="post-downloads"><a class="btn" href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery">Get it on MakerWorld</a></p>
 
 </div>
 <div markdown="1">
 
-**Update, 24 December:** I've printed it and pressed some clay! These files are the first version, with a flat top. I've since asked Claude for two changes, and [the follow-up]({{ '/trying-new-things/claude-3d-builds-printed/' | relative_url }}) shows how it turned out.
+**Update, 24 December:** I've printed it and pressed some clay! The design in this post is the first version, with a flat top. I've since asked Claude for two changes, and [the follow-up]({{ '/trying-new-things/claude-3d-builds-printed/' | relative_url }}) shows how it turned out.
 
 Claude had two more tips:
 
