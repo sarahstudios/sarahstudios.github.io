@@ -55,7 +55,7 @@ I like the flutes to carry on over the top. The cup is a canelé turned upside d
 
 I asked Claude to bring the flutes over the top. I also told it about a problem with my original cups: in the glaze firing, the glaze in the middle of the base ran a little and fused to the kiln shelf.
 
-Claude curved the flutes over the edge and made the dip in the middle deeper, to keep the glaze further from the shelf. On the finished cup it goes from about 2.4 mm deep to 6 mm.
+Claude curved the flutes over the edge and made the dip in the middle just a little bit deeper, to keep the glaze off the shelf.
 
 </div>
 <div class="post-photos">
@@ -127,7 +127,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 </div>
 <div markdown="1">
 
-**My original.** It works, but the flutes are shallow, so they come out soft in the clay.
+**My original.** The flutes just weren't as crisp. They aren't as indented, so there's less contrast between the ridges and the dips. That matters even more once a cup is glazed, because the flutes are what bring out the different colours.
 
 </div>
 </div>
@@ -154,12 +154,12 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 
 So far, yes! It took one prompt to get a mould, and one round of changes to get a mould I prefer to my own.
 
-I only spotted the flat top once I had the print in my hand. And Claude couldn't have known about the glaze sticking to the kiln shelf until I told it. It did the designing, but it still needed someone who'd made the cups before.
+Claude did the designing. What it needs from you is access to a kiln and some knowledge of the ceramic process, like knowing that glaze can run and stick to the kiln shelf. You don't need much experience to press the clay in, so a beginner ceramicist could make one of these.
 
 </div>
 <div markdown="1">
 
-What I don't know yet is whether the deeper dip stops the glaze from sticking. The cups still have to dry and go through the kiln, so that's the next test.
+What I don't know yet is whether the slightly deeper dip stops the glaze from sticking. The cups still have to dry and go through the kiln, so that's the next test.
 
 I'm excited to fire these, and I'll show you the finished cups later!
 
