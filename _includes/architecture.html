@@ -1,0 +1,57 @@
+{% comment %}
+  "How it works" swim lanes: one column per part of the system, numbered steps in the order they happen.
+  Fed by the page's `architecture:` front matter. See README, "Architecture swim lanes".
+  A step in a lane to the right of the last one stays on the same row; any other step starts a new row.
+{% endcomment %}
+{% capture arch_html %}
+{% assign arch = page.architecture %}
+<div class="arch">
+  {% for flow in arch.flows %}
+  {% assign lanes = flow.lanes | default: arch.lanes %}
+  <section class="flow{% if flow.planned %} flow-all-planned{% endif %}">
+    <h3 class="flow-title">{{ flow.title }}{% if flow.planned %} <span class="flow-status">Planned</span>{% elsif flow.status %} <span class="flow-status">{{ flow.status }}</span>{% endif %}</h3>
+    <div class="flow-grid" style="--lanes:{{ lanes | size }}">
+      {% for lane in lanes %}
+      <div class="lane-bg lane-{{ lane.kind }}" style="grid-column:{{ forloop.index }}/{{ forloop.index | plus: 1 }}" aria-hidden="true"></div>
+      <div class="lane-head lane-{{ lane.kind }}" style="grid-column:{{ forloop.index }}"><strong>{{ lane.name }}</strong><span>{{ lane.what }}</span></div>
+      {% endfor %}
+      <ol class="flow-steps">
+        {% assign row = 2 %}
+        {% assign prev = 0 %}
+        {% for s in flow.steps %}
+        {% for l in lanes %}{% if l.id == s.lane %}{% assign col = forloop.index %}{% assign lane = l %}{% endif %}{% endfor %}
+        <li>
+          {% if prev > 0 %}
+          {% if col > prev %}
+          {% assign n = col | minus: prev | plus: 1 %}
+          <span class="flow-link flow-across" style="grid-area:{{ row }}/{{ prev }}/auto/{{ col | plus: 1 }};--n:{{ n }}" aria-hidden="true"><i></i></span>
+          {% else %}
+          {% assign n = prev | minus: col | plus: 1 %}
+          <span class="flow-link flow-down" style="grid-area:{{ row | plus: 1 }}/{{ col }}/auto/{{ prev | plus: 1 }};--n:{{ n }}" aria-hidden="true"><i></i></span>
+          {% assign row = row | plus: 2 %}
+          {% endif %}
+          {% endif %}
+          <div class="flow-card lane-{{ lane.kind }}{% if s.planned %} flow-planned{% endif %}" style="grid-area:{{ row }}/{{ col }}">
+            <span class="flow-top"><b class="flow-num" aria-hidden="true">{{ forloop.index }}</b><span class="flow-who">{{ lane.name }}</span></span>
+            <span class="flow-do">{{ s.do }}</span>
+            {% if s.with %}<span class="flow-with">{{ s.with }}</span>{% endif %}
+            {% if s.planned %}<span class="flow-soon">Planned</span>{% endif %}
+          </div>
+        </li>
+        {% assign prev = col %}
+        {% endfor %}
+      </ol>
+    </div>
+    {% if flow.note %}<p class="flow-note">{{ flow.note }}</p>{% endif %}
+  </section>
+  {% endfor %}
+  {% if arch.names %}
+  <section class="arch-names">
+    <h3>The names, in plain English</h3>
+    <dl>
+      {% for n in arch.names %}<div><dt>{{ n.name }}</dt><dd>{{ n.what }}</dd></div>{% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+</div>
+{% endcapture %}{{ arch_html | strip_newlines }}

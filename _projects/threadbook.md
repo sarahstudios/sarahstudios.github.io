@@ -88,6 +88,38 @@ journey:
       why: "Claude fills in the details, but I review each piece, because the wardrobe is only as useful as its tags."
     - what: "My face"
       why: "Every photo goes through a cropper before it's uploaded, so the AI only ever sees the clothes."
+architecture:
+  lanes:
+    - { id: you, kind: you, name: "You", what: "What you do" }
+    - { id: app, kind: app, name: "The app", what: "On your phone" }
+    - { id: cloud, kind: cloud, name: "Behind the scenes", what: "Online services that store your wardrobe and run the stylist" }
+    - { id: ai, kind: ai, name: "The AI", what: "Claude, which looks and suggests" }
+  flows:
+    - title: "Adding a garment"
+      steps:
+        - { lane: you, do: "Photograph a garment and crop the picture." }
+        - { lane: app, do: "Lifts the garment off its background and straightens it.", with: "Google ML Kit" }
+        - { lane: cloud, do: "Stores the photo. Its arrival starts the tagging.", with: "Supabase" }
+        - { lane: ai, do: "Looks at the photo and fills in the tags, such as type, colours and season.", with: "Claude Haiku" }
+        - { lane: cloud, do: "Saves the tags in your wardrobe.", with: "Supabase" }
+        - { lane: app, do: "Shows the tagged garment, ready for you to check." }
+    - title: "Asking what to wear"
+      steps:
+        - { lane: you, do: "Ask for an outfit: “office, then dinner out”." }
+        - { lane: app, do: "Sends your question to the stylist." }
+        - { lane: cloud, do: "Starts the stylist and gives it tools to look things up.", with: "Vercel" }
+        - { lane: ai, do: "Decides what it needs to know, such as the weather or your smart shoes.", with: "Claude Sonnet" }
+        - { lane: cloud, do: "Looks it up in the forecast and your wardrobe.", with: "a weather service and Supabase" }
+        - { lane: ai, do: "Puts outfits together from clothes you own.", with: "Claude Sonnet" }
+        - { lane: cloud, do: "Checks each outfit is complete and real, and records what the request cost.", with: "Vercel and Supabase" }
+        - { lane: app, do: "Shows you the outfits to like or dislike." }
+      note: "Steps 4 and 5 repeat until the stylist has seen enough to answer."
+  names:
+    - { name: "Supabase", what: "An online service that stores the photos and wardrobe, and handles sign-in. Think of a locked filing cabinet where you only have the key to your own drawer." }
+    - { name: "Vercel", what: "A service that runs code on the internet, so the stylist doesn’t have to run on your phone." }
+    - { name: "Claude Haiku and Claude Sonnet", what: "Two AI models from Anthropic. Haiku is small, quick and cheap. Sonnet is better at harder thinking." }
+    - { name: "Stylist agent", what: "An AI that’s given a goal and some tools, and decides for itself which to use and when." }
+    - { name: "Google ML Kit", what: "Google’s image tools that run on the phone itself, so tidying up a photo doesn’t send it anywhere." }
 ---
 
 * TOC
@@ -148,23 +180,13 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 
 ## 4. Architecture
 
-Threadbook has its own backend. Your phone handles the camera, the screens and tidying up photos. **Supabase** stores the wardrobe and tags each new photo in the background. A **stylist agent** on Vercel does the styling: it's given tools to look through your wardrobe, and decides for itself what it needs to see. The phone never calls Claude itself.
+Your phone handles the camera, the screens and tidying up photos. The rest happens online: one service stores your wardrobe, another runs an AI stylist that can look through it. Your phone never talks to the AI directly.
 
-```mermaid
-flowchart TD
-  U[You] --> App[Threadbook app]
-  App -->|cut-out and straighten| ML[Google ML Kit<br/>on the phone]
-  App -->|new photo| DB[(Supabase<br/>photos, wardrobe,<br/>outfit log)]
-  DB -->|new item starts it| T[Tagging function]
-  T <-->|photo in, tags out| H[Claude Haiku]
-  T -->|tags| DB
-  DB -->|live update| App
-  App -->|what should I wear?| A[Stylist agent<br/>on Vercel]
-  A <-->|search, photos,<br/>wear history| DB
-  A <--> C[Claude Sonnet]
-  A --> WX[Weather]
-  A -->|cost and trace<br/>of every run| DB
-```
+Here are the two main things it does. Each column is one part of the system, and the numbers show the order.
+
+{% include architecture.html %}
+
+The same parts in more detail, for anyone who wants the technical version:
 
 | Layer | Choice | Why | Status |
 |---|---|---|---|

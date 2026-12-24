@@ -39,6 +39,34 @@ journey:
       why: "Friendships aren't something to optimise. The app shows who's around; I decide who to see."
     - what: "Sharing my location"
       why: "I decide when my location is shared, and with whom."
+architecture:
+  lanes:
+    - { id: you, kind: you, name: "You and friends", what: "What people do" }
+    - { id: app, kind: app, name: "Bark", what: "The app, on a phone or in a browser" }
+    - { id: cloud, kind: cloud, name: "Behind the scenes", what: "Bark’s online database and rules" }
+    - { id: other, kind: other, name: "Google and Apple", what: "Services Bark borrows" }
+  flows:
+    - title: "Letting friends know you’re free"
+      steps:
+        - { lane: you, do: "Say you’re up for meeting." }
+        - { lane: app, do: "Sends that to Bark’s database." }
+        - { lane: cloud, do: "Makes sure only your friends can see it, and sends out a notification.", with: "Supabase" }
+        - { lane: other, do: "Deliver it to each friend’s phone or browser.", with: "Firebase, Apple push and web push" }
+        - { lane: you, do: "Friends see it and decide whether to come." }
+    - title: "Finding a place to meet"
+      steps:
+        - { lane: you, do: "Start typing the name of a place." }
+        - { lane: app, do: "Sends the search." }
+        - { lane: cloud, do: "Passes it on, keeps Bark’s Google key private and limits the cost.", with: "a Supabase function", planned: true }
+        - { lane: other, do: "Finds matching places.", with: "Google Places" }
+        - { lane: app, do: "Shows the place on a map.", with: "Google Maps or Apple MapKit" }
+      note: "Today the app asks Google directly. Step 3 is the part I’m adding."
+  names:
+    - { name: "Supabase", what: "An online service that stores Bark’s data and handles sign-in. Its rules decide who can see what, so only friends can see you." }
+    - { name: "Firebase, Apple push and web push", what: "The delivery services that make a notification appear on Android, on iPhone and in a browser." }
+    - { name: "Google Places", what: "Google’s directory of cafés, parks and other places. It charges per search, which is why step 3 watches the cost." }
+    - { name: "Vercel", what: "A service that puts websites on the internet. It hosts Bark’s web version." }
+    - { name: "Kotlin Multiplatform", what: "A way to write an app once and use most of it on both Android and iPhone." }
 ---
 
 * TOC
@@ -79,19 +107,11 @@ How those missed-meetup moments change with the app, and who does each step: pla
 
 Bark is the one app here where people share live data with each other, so it runs on a shared backend. The main version is becoming a single **Kotlin Multiplatform** codebase for Android and iPhone. The web app stays as the version anyone can open from a link. Both use the same Supabase backend.
 
-This is the design I'm building towards:
+Here's what happens when you use it. Read each one by following the numbers. A dashed box is planned, not built yet.
 
-```mermaid
-flowchart TD
-  K[Android and iPhone app<br/>Kotlin Multiplatform] --> S[(Supabase<br/>sign-in, database,<br/>row-level security)]
-  W[Web app<br/>React, on Vercel] --> S
-  K --> PX[Places proxy<br/>Supabase function]
-  W --> PX
-  PX --> GP[Google Places]
-  S --> PU[Push function<br/>Supabase]
-  PU --> N[Firebase, Apple<br/>and web push]
-  S --> M[Error monitoring<br/>and alerts]
-```
+{% include architecture.html %}
+
+The same parts in more detail, for anyone who wants the technical version:
 
 | Part | Today | Next |
 |---|---|---|
@@ -109,16 +129,10 @@ Bark depends on other companies' services more than any of my other apps, so mos
 
 - **One interface, many providers.** The app asks for "a map" or "send a notification" without knowing who provides it. Google or Apple draws the map, and Firebase, Apple or web push delivers the message. Swapping or adding a provider changes one piece, not the whole app.
 
-```mermaid
-flowchart LR
-  A[Bark] --> MI{Map}
-  A --> NI{Notification}
-  MI --> GM[Google Maps<br/>Android and web]
-  MI --> AM[Apple MapKit<br/>iPhone]
-  NI --> FB[Firebase<br/>Android]
-  NI --> AP[Apple push<br/>iPhone]
-  NI --> WP[Web push<br/>browsers]
-```
+| | Android | iPhone | Browser |
+|---|---|---|---|
+| **Maps come from** | Google Maps | Apple MapKit | Google Maps |
+| **Notifications come from** | Firebase | Apple push | Web push |
 
 - **Spending on purpose (R-07).** Place search already uses Google's *session tokens*, which group the typing and the final pick into one session for billing. Next, the proxy will ask only for the details Bark shows, because Google charges by the type of detail requested. It will save only Google's place IDs, since [Google's terms](https://developers.google.com/maps/documentation/places/web-service/policies) restrict storing other place details. A budget alert covers the rest.
 - **Failing gracefully (R-06).** A map service being down shouldn't stop two friends getting coffee. If place search fails, you'll be able to type the place yourself.

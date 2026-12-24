@@ -56,6 +56,41 @@ journey:
   keep_human:
     - what: "Creating and tweaking recipes"
       why: "Cooking and adapting recipes is the joy. The AI can change how my recipe is worded, never what's in it."
+architecture:
+  lanes:
+    - { id: you, kind: you, name: "You", what: "What you do" }
+    - { id: app, kind: app, name: "Recipe Cabinet", what: "The website, on your phone" }
+    - { id: store, kind: cloud, name: "Your cabinet", what: "Online storage for your recipes" }
+    - { id: ai, kind: ai, name: "The AI", what: "Claude, which reads and rewords" }
+  flows:
+    - title: "Saving a recipe"
+      planned: true
+      steps:
+        - { lane: you, do: "Add a link, a screenshot or a photo of a handwritten card." }
+        - { lane: app, do: "Sends it to be read.", with: "Next.js on Vercel" }
+        - { lane: ai, do: "Picks out the ingredients, quantities, timings and steps.", with: "Claude" }
+        - { lane: you, do: "Check it, and change it to how you really make it." }
+        - { lane: store, do: "Keeps it, with every change saved as a new version.", with: "Supabase" }
+    - title: "Giving a recipe as a gift"
+      planned: true
+      steps:
+        - { lane: you, do: "Pick a recipe and a style, like cosy cottage." }
+        - { lane: store, do: "Finds your latest version.", with: "Supabase" }
+        - { lane: ai, do: "Rewrites the wording in that style.", with: "Claude" }
+        - { lane: app, do: "Puts your saved quantities and timings back in, and makes the card." }
+        - { lane: you, do: "Share it as an animated page or a picture." }
+    - title: "Deciding what’s for dinner"
+      planned: true
+      steps:
+        - { lane: you, do: "Photograph your fridge." }
+        - { lane: ai, do: "Lists the ingredients it can see.", with: "Claude" }
+        - { lane: store, do: "Finds your own recipes that use them.", with: "Supabase" }
+        - { lane: app, do: "Shows your recipes first, then new ideas." }
+  names:
+    - { name: "Next.js", what: "A toolkit for building websites that behave like apps." }
+    - { name: "Vercel", what: "A service that puts the website on the internet and runs its code." }
+    - { name: "Supabase", what: "An online service that stores the recipes and photos and handles sign-in, so each person sees only their own cabinet." }
+    - { name: "Claude", what: "Anthropic’s AI. The website talks to it for you, so there’s nothing to install." }
 ---
 
 * TOC
@@ -95,17 +130,13 @@ How storing and sharing my recipes changes with the app, and who does each step:
 
 ## 4. Architecture
 
-Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the app calls Claude from the server.
+Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the website talks to the AI for you.
 
-```mermaid
-flowchart TD
-  U[You, on your phone] --> W[Recipe Cabinet<br/>Next.js on Vercel]
-  X[Link, screenshot or<br/>handwritten card] --> W
-  W <--> C[Claude API]
-  W <--> DB[(Supabase<br/>sign-in, recipes, versions,<br/>photos, recipe search)]
-  W --> SH[Shared recipe<br/>animated page or image]
-  SH --> FR[Friends and family]
-```
+Each column is one part of the system, and the numbers show the order. The boxes are dashed because this is all still planned.
+
+{% include architecture.html %}
+
+The same parts in more detail, for anyone who wants the technical version:
 
 | Layer | Choice | Why |
 |---|---|---|

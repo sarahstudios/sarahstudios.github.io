@@ -38,6 +38,21 @@ journey:
   keep_human:                       # things you'd never hand to the AI
     - what: "Something I keep for myself"
       why: "Because it's enjoyable, personal, or I wouldn't be comfortable giving it to an AI."
+
+# Section 4's swim lanes: who does what, in order. Say it in plain words; product names go in `with`.
+architecture:
+  lanes:                            # the columns. kind sets the colour: you, app, cloud, ai or other
+    - { id: you, kind: you, name: "You", what: "What you do" }
+    - { id: app, kind: app, name: "The app", what: "On your phone" }
+    - { id: ai, kind: ai, name: "The AI", what: "Claude" }
+  flows:
+    - title: "Something a person does with the app"
+      steps:
+        - { lane: you, do: "What I do first." }
+        - { lane: app, do: "What the app does next.", with: "Product name" }
+        - { lane: ai, do: "What the AI does.", with: "Claude", planned: true }   # planned: not built yet
+  names:                            # each product name, explained in a sentence
+    - { name: "Product name", what: "What it is, for someone who has never heard of it." }
 ---
 
 * TOC
@@ -66,6 +81,8 @@ How the key moments change with the app, and who does each step: the AI, plain a
 | R-04 | | | Won't |
 
 ## 4. Architecture
+
+{% include architecture.html %}
 ## 5. Solution design
 ## 6. AI integration
 

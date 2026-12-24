@@ -20,7 +20,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
   - `{: .not-ai }` — teal box, "Deliberately not AI"
   - `{: .decision }` — grey box, "Design decision" (for non-AI design choices)
   - `{: .todo }` — yellow box. **Delete all of these before you share the link.**
-- Diagrams: a ```` ```mermaid ```` code block renders as a diagram.
+- Architecture diagrams are swim lanes, drawn from `architecture:` in the front matter (see below). For any other diagram, a ```` ```mermaid ```` code block still works.
 - `order:` sets the position on the home page. The project with `card: featured: true` goes first, in the wide card.
 - `coming_soon: true` locks a project or the small print (the footer link disappears too): its page shows only a "coming soon" note, its home-page card and small-print name stop being links, and Google is asked to leave it out. Delete the line when the write-up is ready. The Markdown file itself is still readable in this public repo.
 - `card:` holds the home-page card's short `line`, `status` and background `colour`.
@@ -33,6 +33,17 @@ Before sharing, search the repo for `TODO` to check nothing is left.
 ### "Today vs. with the app" journey
 
 Section 2 of each project is drawn from the `journey:` list at the top of the file (see the template). Each **moment** covers one pain point: what happens **today**, then the **steps** in order, each tagged with who does it: `ai`, `app` (plain code) or `me` (stays human). Add an optional `group:` (e.g. "At home", "Out shopping") to sort moments under headings; each moment opens and closes, and the first starts open. `keep_human:` adds the "Kept human, on purpose" cards. Put `{% include journey.html %}` where you want it to appear.
+
+### Architecture swim lanes
+
+Section 4 of each project is drawn from the `architecture:` list at the top of the file. Put `{% include architecture.html %}` where you want it.
+
+- `lanes:` are the columns. Each has an `id`, a `name`, `what` it is in a few words, and a `kind` that sets its colour: `you`, `app`, `cloud`, `ai` or `other`. Three or four fit best. A flow can have its own `lanes:` instead.
+- `flows:` are the things a person does with the app. Each has a `title`, its `steps`, and an optional `status` and `note`. Add `planned: true` if none of it is built yet.
+- `steps:` go in the order they happen. Each says which `lane` it's in and what it `do`es, in words anyone would understand. Put the product name in `with:`, and add `planned: true` to a single step that isn't built yet.
+- `names:` explains each product name in a sentence.
+
+On a phone the columns become one list, top to bottom.
 
 ## 3. Adding demo media
 

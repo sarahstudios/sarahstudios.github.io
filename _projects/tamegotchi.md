@@ -45,6 +45,39 @@ journey:
       why: "Health reports and anything that needs a diagnosis go to a doctor, not the AI."
     - what: "The final call on food and exercise"
       why: "The AI guides; I decide what fits my day."
+architecture:
+  flows:
+    - title: "I log my lunch in my app"
+      status: "Works today"
+      lanes:
+        - { id: you, kind: you, name: "Me", what: "What I do" }
+        - { id: app, kind: app, name: "Ta-me-gotchi", what: "The app on my phone" }
+        - { id: ai, kind: ai, name: "The coach", what: "The AI inside the app" }
+      steps:
+        - { lane: you, do: "Say what I ate, in my own words." }
+        - { lane: app, do: "Passes my message to the coach." }
+        - { lane: ai, do: "Works out what I ate and asks the app to log it." }
+        - { lane: app, do: "Checks the request, saves it, and updates the pet’s mood." }
+      note: "The log is a file on my phone for now. Next, the app will keep it in my Notion and use the same health toolkit as my friends."
+    - title: "A friend asks for a plan"
+      planned: true
+      lanes:
+        - { id: you, kind: you, name: "A friend", what: "What they do" }
+        - { id: ai, kind: ai, name: "The coach", what: "Their own Claude, with my instructions added" }
+        - { id: toolkit, kind: cloud, name: "Health toolkit", what: "My small online service for the health maths" }
+        - { id: notion, kind: other, name: "Their Notion", what: "Where their logs and plans live" }
+      steps:
+        - { lane: you, do: "Ask: “make me a plan to lose 5 kg by June”." }
+        - { lane: ai, do: "Reads their logs from Notion and drafts a plan.", with: "the coach skill" }
+        - { lane: toolkit, do: "Checks the plan against health limits, and passes or fails it with reasons.", with: "an MCP server on Vercel" }
+        - { lane: ai, do: "Fixes anything that failed, checks again, then saves the plan." }
+        - { lane: notion, do: "Keeps the plan beside their food log and workouts.", with: "the Notion connector" }
+  names:
+    - { name: "Notion", what: "A notes and tables app. Each person’s health data stays in their own account, where they can read, change or delete it." }
+    - { name: "Claude skill", what: "A set of instructions you add to Claude, so it knows how to do a particular job. Here, how to be the coach." }
+    - { name: "MCP server", what: "A set of tools an AI can call on. Mine does the health sums, so the AI doesn’t have to guess them." }
+    - { name: "Vercel", what: "A service that runs code on the internet. It’s where the health toolkit will live." }
+    - { name: "Health Connect", what: "Android’s shared store for health data. It gives my app my steps and weight." }
 ---
 
 * TOC
@@ -94,18 +127,13 @@ How juggling lots of health apps changes with one holistic app, and who does eac
 
 ## 4. Architecture
 
-Ta-me-gotchi has two ways in, sharing one set of data. **Friends** use a coach packaged for their own Claude. **I** use my own Tamagotchi-style Android app. Both keep their logs and plans in the user's **own Notion**, and both ask the same small toolkit for the health maths.
+Ta-me-gotchi has two ways in, sharing one set of data. **Friends** use a coach packaged for their own Claude. **I** use my own Tamagotchi-style Android app. Both keep their logs and plans in the user's **own Notion**, and both ask the same small toolkit for the health maths. That's the full design, and the first part of it works today.
 
-```mermaid
-flowchart TD
-  F[A friend] --> C[Their own Claude<br/>+ coach skill]
-  Me[Me] --> A[Ta-me-gotchi app<br/>Android]
-  C <-->|Notion connector| N[(Own Notion<br/>Food log, Workouts,<br/>Plan, Stats)]
-  A <--> N
-  C --> T[Coach toolkit<br/>my MCP server]
-  A --> T
-  H[Health Connect<br/>steps, weight] --> A
-```
+Each column is one part of the system, and the numbers show the order. A dashed box is planned, not built yet.
+
+{% include architecture.html %}
+
+The same parts in more detail, for anyone who wants the technical version:
 
 | Part | What it does | Status |
 |---|---|---|
