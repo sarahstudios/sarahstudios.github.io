@@ -2,7 +2,7 @@
 layout: post
 title: "I'm never buying anything again, I'll just 3D print it"
 seo_title: "I tried Claude 3D Builds: a canelé mould in one prompt"
-seo_description: "I asked Claude 3D Builds to design a press mould for my canelé pottery cups. One prompt, 4 minutes, and files ready for a Bambu Lab A1. Not printed or tested yet."
+seo_description: "I asked Claude 3D Builds to design a press mould for my canelé pottery cups. One prompt, 4 minutes, and files ready for a Bambu Lab A1. I've since printed it."
 share_image: /assets/media/blog/claude-3d-builds/link-preview.jpg
 share_image_alt: "Claude's 3D design: an orange fluted canelé shape beside a cream one-piece press mould"
 eyebrow: "Curiouser and curiouser, 22 December 2026"
@@ -10,6 +10,7 @@ tagline: "I gave Claude 3D Builds a job I'd already done the long way: the mould
 feature: "Claude 3D Builds"
 summary: "I asked Claude to remake the mould for my canelé cups in one prompt. The design took it 4 minutes."
 date: 2026-12-22
+updated: 2026-12-24
 thumbnail: /assets/media/blog/claude-3d-builds/finished-glazed-cup.jpg
 media: /assets/media/blog/claude-3d-builds/
 ---
@@ -243,12 +244,12 @@ The files open straight in Bambu Studio, ready to slice and print. If you'd like
 </div>
 <div markdown="1">
 
-I haven't printed or tested this mould yet, so treat it as an experiment and try one cup before you make a batch. Claude had two more tips:
+**Update, 24 December:** I've printed it and pressed some clay! These files are the first version, with a flat top. I've since asked Claude for two changes, and [the follow-up]({{ '/trying-new-things/claude-3d-builds-printed/' | relative_url }}) shows how it turned out.
+
+Claude had two more tips:
 
 - Smooth the clingfilm into every flute, because creases will show in the clay.
 - Don't push the printed canelé into the mould. It's exactly the same size as the hole, so it may jam.
-
-Next I'll print it and press some clay into it. I'll come back with photos, even if it comes out wonky.
 
 Sarah
 
