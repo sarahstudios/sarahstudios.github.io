@@ -24,7 +24,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 - `order:` sets the position on the home page. The project with `card: featured: true` goes first, in the wide card.
 - `coming_soon: true` locks a project or the small print (the footer link disappears too): its page shows only a "coming soon" note, its home-page card and small-print name stop being links, and Google is asked to leave it out. Delete the line when the write-up is ready. The Markdown file itself is still readable in this public repo.
 - `card:` holds the home-page card's short `line`, `status` and background `colour`.
-- Posts in `_trying/` appear in the home page feed and on The Curiosity Blog page, newest first. The "Coming next" line is `coming_next:` at the top of `index.html`; leave it empty to hide it.
+- Posts in `_trying/` appear in the home page feed and on the "Curiouser and curiouser" blog page, newest first. The "Coming next" line is `coming_next:` at the top of `index.html`; leave it empty to hide it.
 - Posts use `layout: post`. Blocks to reuse: `post-columns` (two columns), `post-pair` (a picture or video with its words beside it), and `post-steps` with `post-step` blocks plus `{% include post-steps.html label="..." %}` (one step at a time). See `_trying/claude-3d-builds.md`.
 - For Google and link previews, a page can set `seo_title` (the title Google and the browser tab show, about 60 characters), `seo_description` (about 155) and `share_image` with `share_image_alt` (1200 x 630, JPG or PNG). Without them it uses `title`, `tagline` and the site's own picture. Shared links always show `title`. When a post changes a lot, add `updated: YYYY-MM-DD` so Google knows to look again. The sitemap fills itself in.
 
