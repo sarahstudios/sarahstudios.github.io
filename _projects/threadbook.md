@@ -277,8 +277,6 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 
 Your phone handles the camera, the screens and tidying up photos. The rest happens online: one service stores your wardrobe, another runs an AI stylist that can look through it. Your phone never talks to the AI directly.
 
-Here are the two main things it does. Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening.
-
 {% include architecture.html %}
 
 [Agent, tool, skill, MCP: what's the difference?]({{ '/small-print/' | relative_url }}#ai-terms) puts these side by side, with how I choose between them.
