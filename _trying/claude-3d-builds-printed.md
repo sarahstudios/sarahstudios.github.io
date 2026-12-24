@@ -19,9 +19,9 @@ media: /assets/media/blog/claude-3d-builds-printed/
 
 Dearest Reader,
 
-In [my last post]({{ '/trying-new-things/claude-3d-builds/' | relative_url }}), Claude 3D Builds designed a mould for my canelé cups from a single prompt. I ended with one big question: does it make a good cup?
+In [my last post]({{ '/trying-new-things/claude-3d-builds/' | relative_url }}), Claude 3D Builds designed a mould for my canelé cups from a single prompt. I ended with one big question: could a mould that Claude designed in a few minutes stand up to the real world and make a good cup?
 
-I've now printed it, changed it, printed it again and pressed some clay into it. It looks great, and I must admit that Claude did an amazing job, and much more quickly too.
+I've now printed it, changed it, printed it again and pressed some clay into it. It looks great! Claude did an amazing job, and in a matter of minutes too.
 
 {% include post-download.html title="Print your own" text="Get the 3D print files for this mould." href="https://makerworld.com/en/models/3906296-canele-cup-press-mould-for-pottery" site="MakerWorld" image="/assets/media/blog/claude-3d-builds-printed/second-print.jpg" alt="The 3D-printed mould and canelé shape on the printer" %}
 
@@ -57,7 +57,7 @@ I like the flutes to carry on over the top. The cup is a canelé turned upside d
 
 I asked Claude to bring the flutes over the top. I also told it about a problem with my original cups: in the glaze firing, the glaze in the middle of the base ran a little and fused to the kiln shelf.
 
-Claude curved the flutes over the edge and made the dip in the middle just a little bit deeper, to keep the glaze off the shelf.
+It only took one more prompt. Claude curved the flutes over the edge and made the dip in the middle just a little bit deeper, to keep the glaze off the shelf.
 
 </div>
 <div class="post-photos">
@@ -70,7 +70,7 @@ Claude curved the flutes over the edge and made the dip in the middle just a lit
 
 ### 3. Print it again
 
-I ran out of filament halfway through, so the first half is bone white and the second half is ivory white.
+The fluted top looked just right after the correction. I ran out of filament halfway through, so the first half is bone white and the second half is ivory white.
 
 </div>
 <div class="post-photos">
@@ -129,7 +129,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 </div>
 <div markdown="1">
 
-**My original.** This is the one that started it all. Its flutes are softer and shallower, so the glaze colours blend more gently.
+**My original.** This is the one that started it all. Its flutes are shallower and less pronounced.
 
 </div>
 </div>
@@ -140,7 +140,7 @@ I put clingfilm over the mould and held it in place with an elastic band, which 
 </div>
 <div markdown="1">
 
-**The cups they make.** The flutes on Claude's are so crisp and clear. The ridges on the top are very clear too, and they run into that slightly deeper dip.
+**The cups they make.** The flutes on Claude's are so crisp and clear. The ridges on the top are very clear too, and they run into that slightly deeper dip. Because the ridges are so pronounced, the glaze should show a bigger contrast between its colours.
 
 </div>
 </div>
