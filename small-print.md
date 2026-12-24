@@ -91,6 +91,21 @@ It keeps as little as possible, for as short a time as possible. How it scales f
 
 Running AI costs a little each time it's used. To keep these hobby apps sustainable, you mostly bring the AI yourself, in one of two ways. Just curious? I'm adding a demo recording to each project page, so you can see an app without setting anything up.
 
+### Agent, tool, skill, MCP: what's the difference? {#ai-terms}
+
+These words get mixed up a lot. An **agent** does the thinking, a **skill** tells it how, **tools** let it act, and **MCP** is how it plugs into tools someone else made.
+
+| Term | In plain English | Technically | Where I use it |
+|---|---|---|---|
+| **Model** | The AI itself. It reads something and answers | One request in, one response out, with nothing remembered in between | Claude Haiku tags each garment in Threadbook |
+| **Agent** | An AI that works towards a goal, choosing its own next step | A model in a loop: it asks for a tool, reads the result, and repeats until it can answer | Threadbook's stylist and outfit rater, and Ta-me-gotchi's coach |
+| **Tool** | One thing the agent is allowed to do | A function with a name, a description and set inputs. The model asks for it, and my code runs it | Searching the wardrobe, or checking the weather |
+| **Skill** | A how-to guide for the AI | Instructions, and any files they need, that Claude loads when the job calls for them | The coach's rules for friends (planned) |
+| **MCP server** | A box of tools that any AI app can plug into | A program that offers tools over the Model Context Protocol, an open standard | The health toolkit (planned) |
+| **Hosted** | It runs on a server, not on your phone | Deployed to a cloud service and called over the internet | The stylist on Vercel, and the tagging function on Supabase |
+
+**How I choose.** If plain code can do it, I use plain code. If one question gets the answer, I send one request to a model. I only build an agent when the steps depend on what it finds along the way. Tools stay inside the app when only that app needs them, as in Threadbook. They go in an MCP server when someone else's Claude needs them too, as in Ta-me-gotchi.
+
 ### Bring your own key {#byok}
 
 **Used by:** Threadbook. You add your own Claude key and pay Anthropic directly for what you use. The key is stored encrypted on the server, because tagging and the stylist agent run there. By default, Anthropic doesn't train on what's sent through a paid API key. Every request's cost is recorded, and the app shows what you've spent this month.

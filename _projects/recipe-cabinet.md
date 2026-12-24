@@ -56,6 +56,125 @@ journey:
   keep_human:
     - what: "Creating and tweaking recipes"
       why: "Cooking and adapting recipes is the joy. The AI can change how my recipe is worded, never what's in it."
+architecture:
+  lanes:
+    - { id: you, kind: you, name: "You", what: "What you do" }
+    - { id: app, kind: app, name: "Recipe Cabinet", what: "The website, on your phone" }
+    - { id: store, kind: cloud, name: "Your cabinet", what: "Online storage for your recipes" }
+    - { id: ai, kind: ai, name: "The AI", what: "Claude, which reads and rewords" }
+  flows:
+    - title: "Saving a recipe"
+      planned: true
+      steps:
+        - { lane: you, do: "Add a link, a screenshot or a photo of a handwritten card." }
+        - { lane: app, do: "Sends it to be read.", tech: "Next.js server on Vercel" }
+        - { lane: ai, do: "Picks out the ingredients, quantities, timings and steps.", tech: "Claude, vision + structured output" }
+        - { lane: you, do: "Check it, and change it to how you really make it." }
+        - { lane: store, do: "Keeps it, with every change saved as a new version.", tech: "Postgres, versioned rows" }
+    - title: "Giving a recipe as a gift"
+      planned: true
+      steps:
+        - { lane: you, do: "Pick a recipe and a style, like cosy cottage." }
+        - { lane: store, do: "Finds your latest version.", tech: "Postgres query" }
+        - { lane: ai, do: "Rewrites the wording in that style.", tech: "Claude, wording only" }
+        - { lane: app, do: "Puts your saved quantities and timings back in, and makes the card.", tech: "template filled in by code" }
+        - { lane: you, do: "Share it as an animated page or a picture.", tech: "public web page or image export" }
+    - title: "Deciding what’s for dinner"
+      planned: true
+      steps:
+        - { lane: you, do: "Photograph your fridge." }
+        - { lane: ai, do: "Lists the ingredients it can see.", tech: "Claude, vision" }
+        - { lane: store, do: "Finds your own recipes that use them.", tech: "pgvector similarity search" }
+        - { lane: app, do: "Shows your recipes first, then new ideas.", tech: "retrieval first, then generation" }
+  overview:
+    items:
+      - zone: "Your phone"
+        what: "In the browser"
+        kind: app
+        at: "1 / 1 / auto / 8"
+        planned: true
+        parts:
+          - { name: "Your cabinet", tech: "recipes, week plan, shopping list" }
+      - zone: "A friend’s phone"
+        what: "In the browser"
+        kind: you
+        at: "1 / 8 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Shared recipe", tech: "no account needed" }
+      - link: "recipes, links and photos"
+        from: "Your phone"
+        to: "Vercel"
+        dir: both
+        at: "2 / 1 / auto / 8"
+        planned: true
+      - link: "opens a shared link"
+        from: "Friend"
+        to: "Vercel"
+        dir: both
+        at: "2 / 8 / auto / 13"
+        planned: true
+      - zone: "Vercel"
+        what: "The website and its server"
+        kind: cloud
+        at: "3 / 1 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Web app", tech: "Next.js" }
+          - { name: "Server code", tech: "the only part that calls Claude" }
+          - { name: "Recipe card", tech: "saved numbers filled in by code" }
+          - { name: "Shopping list", tech: "sums in plain code" }
+      - link: "recipes, versions, search"
+        from: "Vercel"
+        to: "Supabase"
+        dir: both
+        at: "4 / 1 / auto / 7"
+        planned: true
+      - link: "read, restyle, spot ingredients"
+        from: "Vercel"
+        to: "Anthropic"
+        dir: both
+        at: "4 / 7 / auto / 13"
+        planned: true
+      - zone: "Supabase"
+        what: "Accounts and data"
+        kind: cloud
+        at: "5 / 1 / auto / 7"
+        planned: true
+        parts:
+          - { name: "Accounts", tech: "sign-in + row-level security" }
+          - { name: "Recipes", tech: "Postgres, every version kept" }
+          - { name: "Recipe search", tech: "pgvector" }
+          - { name: "Photos", tech: "file storage" }
+      - zone: "Anthropic"
+        what: "Claude API"
+        kind: ai
+        at: "5 / 7 / auto / 13"
+        planned: true
+        parts:
+          - { name: "Claude", tech: "single requests, no agent" }
+  terms:
+    - name: "Hosted"
+      what: "Running on a server on the internet, rather than on your phone."
+      here: "The website and its server code run on Vercel, and the data on Supabase. Claude is only ever called from the server."
+    - name: "Single request, not an agent"
+      what: "The app asks the AI one question and gets one answer. An agent would choose its own steps."
+      here: "Reading, restyling and listing ingredients are each one fixed job, so the app stays in charge of the order."
+    - name: "Structured output"
+      what: "Making the AI fill in a fixed form instead of replying in free text, so code can use the answer."
+      here: "Ingredients, quantities, temperatures, timings and steps each get their own field."
+    - name: "Retrieval-augmented generation (RAG)"
+      what: "Finding the right information first, then giving it to the AI to work from."
+      here: "The fridge photo becomes a list of ingredients, which is matched to my own recipes before Claude suggests anything new."
+    - name: "Embedding"
+      what: "A list of numbers that captures what something is like, so a computer can find similar things."
+      here: "Stored with each recipe and searched with pgvector, inside the same Postgres database."
+    - name: "Prompt injection"
+      what: "Hiding instructions in a page to trick an AI that reads it."
+      here: "Imported pages are treated as text to read, never as instructions to follow."
+    - name: "Row-level security"
+      what: "Rules inside the database that decide which rows each person can see."
+      here: "Each cabinet is private, apart from recipes someone chooses to share."
 ---
 
 * TOC
@@ -95,17 +214,13 @@ How storing and sharing my recipes changes with the app, and who does each step:
 
 ## 4. Architecture
 
-Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the app calls Claude from the server.
+Recipe Cabinet will be a web app, so friends can open a shared recipe from a link with nothing to install. Everyone gets their own cabinet, and the website talks to the AI for you.
 
-```mermaid
-flowchart TD
-  U[You, on your phone] --> W[Recipe Cabinet<br/>Next.js on Vercel]
-  X[Link, screenshot or<br/>handwritten card] --> W
-  W <--> C[Claude API]
-  W <--> DB[(Supabase<br/>sign-in, recipes, versions,<br/>photos, recipe search)]
-  W --> SH[Shared recipe<br/>animated page or image]
-  SH --> FR[Friends and family]
-```
+Each column is one part of the system, and the numbers show the order. The small type on each step is the technical name for what's happening. The boxes are dashed because this is all still planned.
+
+{% include architecture.html %}
+
+The same parts in more detail, for anyone who wants the technical version:
 
 | Layer | Choice | Why |
 |---|---|---|

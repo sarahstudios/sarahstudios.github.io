@@ -38,6 +38,23 @@ journey:
   keep_human:                       # things you'd never hand to the AI
     - what: "Something I keep for myself"
       why: "Because it's enjoyable, personal, or I wouldn't be comfortable giving it to an AI."
+
+# Section 4's swim lanes: who does what, in order. `do` is plain words, `tech` is the technical version.
+architecture:
+  lanes:                            # the columns. kind sets the colour: you, app, cloud, ai or other
+    - { id: you, kind: you, name: "You", what: "What you do" }
+    - { id: app, kind: app, name: "The app", what: "On your phone" }
+    - { id: ai, kind: ai, name: "The AI", what: "Claude" }
+  flows:
+    - title: "Something a person does with the app"
+      steps:
+        - { lane: you, do: "What I do first." }
+        - { lane: app, do: "What the app does next.", tech: "Product or technique" }
+        - { lane: ai, do: "What the AI does.", tech: "Claude, tool calls", planned: true }   # planned: not built yet
+  terms:                            # what: the plain meaning. here: how this app uses it
+    - name: "Agent"
+      what: "What it means, for someone who has never heard of it."
+      here: "What it does in this app, in technical detail."
 ---
 
 * TOC
@@ -66,6 +83,8 @@ How the key moments change with the app, and who does each step: the AI, plain a
 | R-04 | | | Won't |
 
 ## 4. Architecture
+
+{% include architecture.html %}
 ## 5. Solution design
 ## 6. AI integration
 

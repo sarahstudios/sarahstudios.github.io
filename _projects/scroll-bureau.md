@@ -56,6 +56,69 @@ journey:
       why: "Understanding how much time I've spent, in terms of money, is what makes me pause to think whether to continue. The choice is always mine."
     - what: "My usage history"
       why: "The app reads up to a week of screen time from Android's own records, but never saves a copy of its own. Close the app and nothing about my habits has been written down."
+architecture:
+  lanes:
+    - { id: you, kind: you, name: "You", what: "What you do and see" }
+    - { id: app, kind: app, name: "Scroll Bureau", what: "The app" }
+    - { id: android, kind: other, name: "Android", what: "Your phone’s own system" }
+  flows:
+    - title: "From minutes to money, all on your phone"
+      steps:
+        - { lane: you, do: "Enter your pay, pick the apps to track, and give permission to read your screen time." }
+        - { lane: app, do: "Saves your settings in its own private storage.", tech: "DataStore, app-private storage" }
+        - { lane: android, do: "Counts the time you spend in each app, as it already does for every phone.", tech: "UsageStatsManager" }
+        - { lane: app, do: "Reads today’s minutes and multiplies them by what your time is worth.", tech: "Kotlin, on-device calculation" }
+        - { lane: you, do: "See what today’s scrolling cost, in the app or on your home screen.", tech: "Jetpack Compose + Glance widget" }
+      note: "If you use Android’s own backup, it can keep a copy of your settings in your Google account. Scroll Bureau itself sends nothing."
+  overview:
+    items:
+      - zone: "Android"
+        what: "Your phone’s own system"
+        kind: other
+        at: "1 / 1 / auto / 5"
+        parts:
+          - { name: "Screen-time records", tech: "UsageStatsManager" }
+          - { name: "Permission", tech: "Usage Access" }
+      - link: "time in tracked apps"
+        from: "Android"
+        to: "Scroll Bureau"
+        dir: right
+        across: true
+        at: "1 / 5 / auto / 7"
+      - zone: "Scroll Bureau"
+        what: "The app, in native Kotlin"
+        kind: app
+        at: "1 / 7 / auto / 13"
+        parts:
+          - { name: "App screens", tech: "Jetpack Compose" }
+          - { name: "Home-screen widget", tech: "Glance" }
+          - { name: "Cost calculation", tech: "minutes × hourly value" }
+          - { name: "Background work", tech: "WorkManager" }
+          - { name: "Settings", tech: "DataStore, app-private" }
+      - link: "settings, only through Android’s own backup"
+        from: "Scroll Bureau"
+        to: "Google account"
+        dir: down
+        at: "2 / 7 / auto / 13"
+      - zone: "Your Google account"
+        what: "Outside the phone"
+        kind: cloud
+        at: "3 / 7 / auto / 13"
+        parts:
+          - { name: "Backup", tech: "settings only, never screen time" }
+  terms:
+    - name: "On-device"
+      what: "Everything runs on the phone, with nothing sent to a server."
+      here: "There’s no backend, no account and no network connection to secure."
+    - name: "Usage Access"
+      what: "The Android permission that lets an app read your screen time. Only you can switch it on, and you can switch it off at any time."
+      here: "A special permission, `PACKAGE_USAGE_STATS`, granted in Android Settings rather than in a pop-up."
+    - name: "System API"
+      what: "A part of Android that apps can ask for information."
+      here: "`UsageStatsManager` already keeps recent screen time, so the app reads it and never stores a copy."
+    - name: "Native app"
+      what: "An app built with the phone system’s own tools, rather than a website in a wrapper."
+      here: "Kotlin, with Jetpack Compose for screens, Glance for the widget and WorkManager for background work."
 ---
 
 * TOC
@@ -104,16 +167,9 @@ How the moments behind my doomscrolling change with the app, and who does each s
 
 ## 4. Architecture
 
-Everything happens on the phone. There's no server, no account and no network connection.
+Everything happens on the phone. There's no server, no account and no network connection. Each column below is one part of the phone, and the numbers show the order. The small type on each step is the technical name for what's happening.
 
-```mermaid
-flowchart LR
-  OS[Android usage stats<br/>Usage Access permission] -->|today's time in tracked apps| CALC[Cost calculation<br/>time x hourly value]
-  SET[(Settings<br/>private app storage)] -->|pay, currency,<br/>allowance, tracked apps| CALC
-  CALC --> UI[App screen]
-  CALC --> W[Home-screen widget]
-  SET -.->|Android's own backup| G[The user's Google account]
-```
+{% include architecture.html %}
 
 | Permission | What it's for | Notes |
 |---|---|---|
