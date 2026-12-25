@@ -27,13 +27,13 @@ You can walk through it, switch on the lamps, run the taps and open the doors. Y
 
 It’s very much a work in progress, so here’s what works so far, and all the places I’d like to take it.
 
-{% include post-video.html src="full-tour.mp4" poster="opening-poster.jpg" w="1280" h="720" alt="A tour of the 3D flat. The lamps come on one by one, seen from above. Then a walk through every room from morning to night: doors open, the shower and kitchen tap run, a cat gets petted, the TV comes on, the sun sets over the balcony, a lounge chair is moved around, and the lamps are switched on" caption="The full tour: every room, from morning to night." %}
+{% include post-video.html src="full-tour.mp4" sound=true poster="opening-poster.jpg" w="1280" h="720" alt="A tour of the 3D flat. The lamps come on one by one, seen from above. Then a walk through every room from morning to night: doors open, the shower and kitchen tap run, a cat gets petted, the TV comes on, the sun sets over the balcony, a lounge chair is moved around, and the lamps are switched on" caption="The full tour: every room, from morning to night." %}
 
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
 <a class="post-callout-play" href="https://claude.ai/artifact/3VYr2Bmy55xekxrsjnwUpT" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="853" height="640"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
 <p class="post-callout-title" id="try-it-yourself">Please try it yourself</p>
-<p>Tap things to use them. Press and hold to move them. Nothing you change is saved, so go on, put the sofa in the bathroom.</p>
+<p>Tap things to use them. Press and hold to move them. Nothing you change is saved, so enjoy rearranging my furniture.</p>
 <p><a class="btn" href="https://claude.ai/artifact/3VYr2Bmy55xekxrsjnwUpT">Play with my flat</a></p>
 </aside>
 </div>
@@ -103,7 +103,7 @@ And then, the cats. Add a photo of your own cat or dog and it copies their colou
 
 ### 4. Oh yes, the rug
 
-Remember the rug? I can now paste the link to one I’ve spotted online, and see it on my own floor. Claude works out the size, shape and colour, puts it in the same spot as my old one, and I flick between the two. The four I’m trying out here are actual rugs you can buy from H&M.
+Remember the rug? I can now paste the link to one I’ve spotted online, and see it on my own floor. Claude works out the size, shape and colour, puts it in the same spot as my old one, and I flick between the two. The four I’m trying out here are actual rugs you can buy from H&M: a [checked cotton one](https://www2.hm.com/en_gb/productpage.1342565001.html), [Alba in brown](https://www2.hm.com/en_gb/productpage.1382181002.html), [Granada in striped wool](https://www2.hm.com/en_gb/productpage.1388279001.html) and [Rodos, the shaggy one](https://www2.hm.com/en_gb/productpage.1290323001.html).
 
 Because it’s in my flat, in my light and next to my own things, I get a much better feel for it than I would from a shop photo.
 
