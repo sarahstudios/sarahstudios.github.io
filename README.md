@@ -50,8 +50,6 @@ On a phone the columns become one list, top to bottom.
 
 Put files in `assets/media/<app>/` using the paths in each project's front matter (`demo.mp4`, `poster.png`, `thumb.png`, or `demo.gif`). A missing file shows a "coming soon" placeholder instead of a broken player.
 
-To make a home page card play when someone points at it (or scrolls to it on a phone), add `assets/media/home/<project>.mp4`: 5 to 10 silent seconds, about 440 px wide. The 3D canelé beside the intro is `assets/media/home/canele.bin`, a lighter copy of the canelé in `canele-mould.glb`; `canele.webp` is the still shown before it loads or when animations are off.
-
 - **Prefer MP4 over GIF.** It's often 10× smaller and sharper. Record on the phone (Android's built-in screen recorder), then compress:
   `ffmpeg -i raw.mp4 -vf "scale=720:-2" -c:v libx264 -crf 28 -preset veryfast -an demo.mp4`
 - Aim for under 10 MB and 20–40 seconds: one happy-path journey, ideally showing the AI moment.

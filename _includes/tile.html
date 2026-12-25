@@ -1,12 +1,10 @@
 {% comment %}
-  One app card on the home page. Add assets/media/home/<project>.mp4 (a few silent seconds) and the card plays it.
+  One app card on the home page.
   The view-transition names pair the card with the top of its project page, so one grows into the other.
 {% endcomment %}
 {% assign p = include.p %}
-{% assign clip_path = "/assets/media/home/" | append: p.slug | append: ".mp4" %}
-{% assign clip = nil %}{% unless p.coming_soon %}{% assign clip = site.static_files | where: "path", clip_path | first %}{% endunless %}
 {% assign tag = "a" %}{% if p.coming_soon %}{% assign tag = "div" %}{% endif %}
-<{{ tag }} class="tile{% if p.card.featured %} tile-featured{% endif %}"{% unless p.coming_soon %} href="{{ p.url | relative_url }}"{% endunless %}{% if clip %} data-wakes{% endif %} style="background: {{ p.card.colour }}{% unless p.coming_soon %}; view-transition-name: card-{{ p.slug }}; view-transition-class: card{% endunless %}">
+<{{ tag }} class="tile{% if p.card.featured %} tile-featured{% endif %}"{% unless p.coming_soon %} href="{{ p.url | relative_url }}"{% endunless %} style="background: {{ p.card.colour }}{% unless p.coming_soon %}; view-transition-name: card-{{ p.slug }}; view-transition-class: card{% endunless %}">
   {% capture text %}
   <div class="tile-text">
     <h2><span{% unless p.coming_soon %} style="view-transition-name: title-{{ p.slug }}; view-transition-class: card-title"{% endunless %}>{{ p.title }}</span></h2>
@@ -18,10 +16,9 @@
   {% if p.card.featured %}{{ text }}{% endif %}
   <div class="tile-picture"{% unless p.coming_soon %} style="view-transition-name: picture-{{ p.slug }}; view-transition-class: card-picture"{% endunless %}>
     {% if p.card.featured %}
-    <div class="tile-phone"><img src="{{ p.demo.poster | default: p.thumbnail | relative_url }}" alt="">{% if clip %}<video data-src="{{ clip_path | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>{% endif %}</div>
+    <div class="tile-phone"><img src="{{ p.demo.poster | default: p.thumbnail | relative_url }}" alt=""></div>
     {% else %}
     <img src="{{ p.thumbnail | relative_url }}" alt="">
-    {% if clip %}<div class="tile-phone"><video data-src="{{ clip_path | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>{% endif %}
     {% endif %}
   </div>
   {% unless p.card.featured %}{{ text }}{% endunless %}
