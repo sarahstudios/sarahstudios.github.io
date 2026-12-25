@@ -15,6 +15,10 @@ coming_next: "glazing and firing the new canelé cups"
       <p>I share my side projects here. If one catches your eye or could be useful to you, I'd love to hear from you!</p>
     </div>
 
+    <div class="opening-side">
+    <div class="canele" data-model="{{ '/assets/media/home/canele.bin' | relative_url }}">
+      <img src="{{ '/assets/media/home/canele.webp' | relative_url }}" alt="A dark, glossy canelé" width="560" height="560">
+    </div>
     {% if site.trying and site.trying.size > 0 %}
     {% assign posts = site.trying | sort: "date" | reverse %}
     <section class="feed" aria-labelledby="feed-title">
@@ -45,30 +49,14 @@ coming_next: "glazing and firing the new canelé cups"
       </div>
     </section>
     {% endif %}
+    </div>
   </div>
 
   <section class="tiles" id="projects" aria-label="Projects">
     {% assign projects = site.projects | sort: "order" %}
-    {% for p in projects %}{% if p.card.featured %}
-    <a class="tile tile-featured" href="{{ p.url | relative_url }}" style="background: {{ p.card.colour }}">
-      <div class="tile-text">
-        <h2>{{ p.title }}</h2>
-        <p>{{ p.card.line | default: p.tagline }}</p>
-        <p class="tile-status">{{ p.card.status }}</p>
-        <p class="tile-more">{% if p.demo.video %}Watch the demo{% else %}Read more{% endif %}</p>
-      </div>
-      <div class="tile-screen"><img src="{{ p.demo.poster | default: p.thumbnail | relative_url }}" alt=""></div>
-    </a>
-    {% endif %}{% endfor %}
-    {% for p in projects %}{% unless p.card.featured %}
-    {% if p.coming_soon %}<div class="tile" style="background: {{ p.card.colour }}">{% else %}<a class="tile" href="{{ p.url | relative_url }}" style="background: {{ p.card.colour }}">{% endif %}
-      <img src="{{ p.thumbnail | relative_url }}" alt="">
-      <div class="tile-text">
-        <h2>{{ p.title }}</h2>
-        <p>{{ p.card.line | default: p.tagline }}</p>
-        <p class="tile-status">{{ p.card.status }}{% if p.coming_soon %} · Write-up coming soon{% endif %}</p>
-      </div>
-    {% if p.coming_soon %}</div>{% else %}</a>{% endif %}
-    {% endunless %}{% endfor %}
+    {% for p in projects %}{% if p.card.featured %}{% include tile.html p=p %}{% endif %}{% endfor %}
+    {% for p in projects %}{% unless p.card.featured %}{% include tile.html p=p %}{% endunless %}{% endfor %}
   </section>
 </div>
+<script type="module" src="{{ '/assets/js/canele.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

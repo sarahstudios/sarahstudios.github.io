@@ -64,7 +64,10 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 }
 .feed { --line: #d5bfab; display: flex; flex-direction: column; height: 530px; overflow: hidden; border-radius: 16px; background: #f6ebe1; }
 /* Beside the intro, the feed is as tall as the text; its posts scroll instead of stretching it */
-@media (min-width: 761px) { .feed { align-self: stretch; height: auto; min-height: 530px; contain: size; } }
+@media (min-width: 761px) {
+  .opening-side { align-self: stretch; display: flex; flex-direction: column; }
+  .feed { flex: 1; height: auto; min-height: 400px; contain: size; }
+}
 .feed-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; padding: 14px 24px 12px 26px; border-bottom: 1px solid #e3d3c4; }
 .feed-head h2 { margin: 0; font-size: 1.5rem; }
 .feed-head a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; color: var(--ink); text-underline-offset: 4px; }
@@ -94,7 +97,8 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; scroll-margin-top: 20px; }
 .tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #efe6d6; color: var(--ink); text-decoration: none; }
-.tile > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.tile-picture { position: relative; overflow: hidden; }
+.tile-picture > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
 .tile-text { padding: 20px 28px 28px; }
 .tile h2 { margin: 0; font-size: 1.6rem; }
 .tile p { margin: 6px 0 0; line-height: 1.45; }
@@ -104,8 +108,19 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .tile-featured h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .tile-featured p { font-size: 1.15rem; line-height: 1.5; margin-top: 12px; }
 .tile-featured .tile-more { margin-top: 24px; font-size: 1.05rem; font-weight: 600; color: var(--note); text-decoration: underline; text-underline-offset: 4px; }
-.tile-screen { height: 440px; overflow: hidden; }
-.tile-screen img { width: 260px; height: 550px; margin: 40px auto 0; object-fit: cover; border: 9px solid var(--ink); border-radius: 34px; }
+.tile-featured .tile-picture { height: 440px; }
+.tile-phone { position: relative; width: 260px; height: 550px; margin: 40px auto 0; overflow: hidden; border: 9px solid var(--ink); border-radius: 34px; background: var(--ink); }
+.tile-phone img, .tile-phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
+.tile-phone video { opacity: 0; transition: opacity .35s; }
+.is-playing .tile-phone video { opacity: 1; }
+.tile-featured .tile-phone { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.tile-featured.is-awake .tile-phone { transform: translateY(-14px); }
+/* On an illustrated card the phone waits below the picture and slides up over it */
+.tile-picture > img { transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .5s; }
+.tile-picture > img + .tile-phone { position: absolute; top: 9%; left: 50%; width: 42%; height: auto; aspect-ratio: 9/19.5; margin: 0 0 0 -21%; border-width: 7px; border-radius: 28px; visibility: hidden; transform: translateY(115%); transition: transform .7s cubic-bezier(.2, .8, .2, 1), visibility 0s .7s; }
+.tile-picture > img + .tile-phone video { border-radius: 21px; }
+.is-playing .tile-picture > img + .tile-phone { visibility: visible; transform: none; transition-delay: 0s; }
+.is-playing .tile-picture > img:first-child { transform: scale(1.06); opacity: .45; }
 
 .post-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .post-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #f4e6dc; color: var(--ink); text-decoration: none; }
@@ -606,4 +621,46 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
   .paper-body .sys-link, .paper-body .sys-link.sys-across { min-height: 0; padding: 0 12px; display: block; text-align: left; font-size: .9rem; }
   .sys-link i { display: none; }
   .sys-ends { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; color: var(--ink); }
+}
+
+/* ── Motion: the canelé, and cards that open into their page ── */
+.opening { position: relative; }
+.canele { position: relative; z-index: 1; flex: none; width: 260px; height: 260px; margin: -14px auto -28px; }
+.canele::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 8%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(60, 25, 8, .5), rgba(60, 25, 8, 0)); }
+.canele img, .canele canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.canele canvas { opacity: 0; cursor: grab; touch-action: pan-y; }
+.canele canvas:active { cursor: grabbing; }
+.canele.is-live canvas { opacity: 1; }
+.canele.is-live img { visibility: hidden; }
+@media (max-width: 760px) {
+  .opening h1 { padding-right: 150px; min-height: 132px; display: flex; align-items: center; }
+  .canele { position: absolute; top: -10px; right: -12px; width: 160px; height: 160px; margin: 0; }
+}
+
+.case-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; margin-top: 14px; overflow: hidden; border-radius: 16px; }
+.case-top-text { padding: 36px clamp(24px, 4.5vw, 52px); }
+.case-top h1 { margin: 6px 0 12px; }
+.case-top h1 span, .tile h2 span { display: inline-block; }
+.case-top .eyebrow { color: #57524a; }
+.case-top-picture { align-self: end; }
+.case-top-picture > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+/* the drawing's own ground fades into the card */
+@media (min-width: 761px) { .case-top-picture > img { -webkit-mask-image: linear-gradient(to right, transparent, #000 8%); mask-image: linear-gradient(to right, transparent, #000 8%); } }
+.case-top-picture.has-phone { height: 340px; overflow: hidden; }
+@media (max-width: 760px) {
+  .case-top { grid-template-columns: minmax(0, 1fr); }
+  .case-top-text { padding: 24px 22px 26px; }
+  .case-top-picture { order: -1; }
+  .case-top-picture.has-phone { height: 270px; }
+}
+
+/* Page-to-page motion is turned on in _layouts/default.html, ahead of the fonts, so a slow font can't cancel it */
+::view-transition-group(.card), ::view-transition-group(.card-picture), ::view-transition-group(.card-title) { animation-duration: .55s; animation-timing-function: cubic-bezier(.3, .75, .2, 1); }
+::view-transition-group(.card) { overflow: clip; border-radius: 16px; }
+::view-transition-old(.card), ::view-transition-new(.card), ::view-transition-old(.card-picture), ::view-transition-new(.card-picture) { width: 100%; height: 100%; object-fit: cover; object-position: top; animation-duration: .4s; }
+::view-transition-old(.card), ::view-transition-new(.card) { object-position: left top; }
+::view-transition-old(.card-title), ::view-transition-new(.card-title) { width: auto; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .tile-phone, .tile-picture > img { transition: none; }
 }
