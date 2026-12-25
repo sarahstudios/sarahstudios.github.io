@@ -9,7 +9,7 @@ A Jekyll site that GitHub Pages builds for you. No local install needed: edit Ma
 2. Upload everything in this folder to the repo (drag-and-drop on github.com works, or `git push`).
 3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → `main` / `root` → Save.
 4. Wait about a minute, then open `https://YOUR-USERNAME.github.io`.
-5. Edit `_config.yml`: your name, email, LinkedIn, GitHub username, MakerWorld profile.
+5. Edit `_config.yml`: your name, email, LinkedIn, GitHub username, MakerWorld profile, Instagram and TikTok handles.
 
 ## 2. Writing a case study
 

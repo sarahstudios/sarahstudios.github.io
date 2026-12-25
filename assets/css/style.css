@@ -133,6 +133,9 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .plain-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-size: .95rem; }
 .plain-footer a:hover { color: var(--accent); }
 .plain-footer nav p { display: flex; align-items: center; min-height: 44px; margin: 0; font-weight: 600; font-size: .95rem; }
+.plain-footer .social-icons { display: inline-flex; margin: 0 -12px; }
+.plain-footer .social-icons a { justify-content: center; width: 44px; }
+.plain-footer .social-icons svg { width: 20px; height: 20px; fill: currentColor; }
 .plain-footer .small-print-link { margin-left: auto; color: var(--muted); }
 @media (max-width: 600px) { .plain-footer nav p { flex-basis: 100%; min-height: 0; padding-top: 8px; } .plain-footer .small-print-link { flex-basis: 100%; margin-left: 0; } }
 
