@@ -50,6 +50,7 @@
             </li>
             {% endfor %}
           </ol>
+          {% for c in page.demo.clips %}{% if c.moment == m.moment %}{% assign clip_file = site.static_files | where: "path", c.video | first %}{% if clip_file %}<button type="button" class="jwatch" data-open-demo="{{ c.id }}">▶ Watch it in the app</button>{% endif %}{% endif %}{% endfor %}
         </div>
       </div>
     </details>
