@@ -69,7 +69,7 @@ Did I need any of this to choose a rug? Absolutely not. Did I add it anyway? Of 
 - **Water.** The taps run, the shower steams, and yes, the toilet flushes.
 - **Doors.** They all open, even the fridge.
 
-I like it best at night. You can wander down the hallway, step out onto the balcony, or leave the kitchen tap running without anyone telling you off.
+I like it best at night, by lamplight. Wander down the hallway, run the kitchen tap, then step out onto the balcony and look back at the warm glow inside.
 
 </div>
 <div class="post-photos">
