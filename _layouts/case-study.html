@@ -8,15 +8,22 @@ layout: default
   <div class="wrap">
     <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
 
+    {% comment %} The home page card grows into this. The names match the ones in _includes/tile.html. {% endcomment %}
+    <header class="case-top" id="case-top" style="background: {{ page.card.colour }}; view-transition-name: card-{{ page.slug }}; view-transition-class: card">
+      <div class="case-top-text">
+        <p class="eyebrow">Project{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
+        <h1><span style="view-transition-name: title-{{ page.slug }}; view-transition-class: card-title">{{ page.title }}</span></h1>
+        <p class="tagline">{{ page.tagline }}</p>
+        {% if page.build_note %}<p class="build-note"><strong>Where it's at:</strong> {{ page.build_note }}</p>{% endif %}
+      </div>
+      <div class="case-top-picture{% if page.card.featured %} has-phone{% endif %}" style="view-transition-name: picture-{{ page.slug }}; view-transition-class: card-picture">
+        {% if page.card.featured %}<div class="tile-phone"><img src="{{ page.demo.poster | default: page.thumbnail | relative_url }}" alt=""></div>{% else %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}
+      </div>
+    </header>
+
     <div class="cs-grid">
       {% include sidebar.html %}
       <div class="paper-main">
-        <header class="paper-head">
-          <p class="eyebrow">Project{% if page.ai_used %} · <span class="ai-pill">AI-integrated</span>{% endif %}</p>
-          <h1>{{ page.title }}</h1>
-          <p class="tagline">{{ page.tagline }}</p>
-          {% if page.build_note %}<p class="build-note"><strong>Where it's at:</strong> {{ page.build_note }}</p>{% endif %}
-        </header>
         <div class="paper-body">
         {{ content }}
         </div>

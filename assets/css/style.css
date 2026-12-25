@@ -94,7 +94,8 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; scroll-margin-top: 20px; }
 .tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #efe6d6; color: var(--ink); text-decoration: none; }
-.tile > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.tile-picture { position: relative; overflow: hidden; }
+.tile-picture > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
 .tile-text { padding: 20px 28px 28px; }
 .tile h2 { margin: 0; font-size: 1.6rem; }
 .tile p { margin: 6px 0 0; line-height: 1.45; }
@@ -104,8 +105,9 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .tile-featured h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .tile-featured p { font-size: 1.15rem; line-height: 1.5; margin-top: 12px; }
 .tile-featured .tile-more { margin-top: 24px; font-size: 1.05rem; font-weight: 600; color: var(--note); text-decoration: underline; text-underline-offset: 4px; }
-.tile-screen { height: 440px; overflow: hidden; }
-.tile-screen img { width: 260px; height: 550px; margin: 40px auto 0; object-fit: cover; border: 9px solid var(--ink); border-radius: 34px; }
+.tile-featured .tile-picture { height: 440px; }
+.tile-phone { position: relative; width: 260px; height: 550px; margin: 40px auto 0; overflow: hidden; border: 9px solid var(--ink); border-radius: 34px; background: var(--ink); }
+.tile-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
 
 .post-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .post-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #f4e6dc; color: var(--ink); text-decoration: none; }
@@ -606,4 +608,32 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
   .paper-body .sys-link, .paper-body .sys-link.sys-across { min-height: 0; padding: 0 12px; display: block; text-align: left; font-size: .9rem; }
   .sys-link i { display: none; }
   .sys-ends { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; color: var(--ink); }
+}
+
+/* ── Cards that open into their project page ───── */
+.case-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; margin-top: 14px; overflow: hidden; border-radius: 16px; }
+.case-top-text { padding: 36px clamp(24px, 4.5vw, 52px); }
+.case-top h1 { margin: 6px 0 12px; }
+.case-top h1 span, .tile h2 span { display: inline-block; }
+.case-top .eyebrow { color: #57524a; }
+.case-top-picture { align-self: end; }
+.case-top-picture > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+/* the drawing's own ground fades into the card */
+@media (min-width: 761px) { .case-top-picture > img { -webkit-mask-image: linear-gradient(to right, transparent, #000 8%); mask-image: linear-gradient(to right, transparent, #000 8%); } }
+.case-top-picture.has-phone { height: 340px; overflow: hidden; }
+@media (max-width: 760px) {
+  .case-top { grid-template-columns: minmax(0, 1fr); }
+  .case-top-text { padding: 24px 22px 26px; }
+  .case-top-picture { order: -1; }
+  .case-top-picture.has-phone { height: 270px; }
+}
+
+/* Page-to-page motion is turned on in _layouts/default.html, ahead of the fonts, so a slow font can't cancel it */
+::view-transition-group(.card), ::view-transition-group(.card-picture), ::view-transition-group(.card-title) { animation-duration: .55s; animation-timing-function: cubic-bezier(.3, .75, .2, 1); }
+::view-transition-group(.card) { overflow: clip; border-radius: 16px; }
+::view-transition-old(.card), ::view-transition-new(.card), ::view-transition-old(.card-picture), ::view-transition-new(.card-picture) { width: 100%; height: 100%; object-fit: cover; object-position: top; animation-duration: .4s; }
+::view-transition-old(.card), ::view-transition-new(.card) { object-position: left top; }
+::view-transition-old(.card-title), ::view-transition-new(.card-title) { width: auto; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

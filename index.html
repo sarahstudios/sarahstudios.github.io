@@ -49,26 +49,7 @@ coming_next: "glazing and firing the new canelé cups"
 
   <section class="tiles" id="projects" aria-label="Projects">
     {% assign projects = site.projects | sort: "order" %}
-    {% for p in projects %}{% if p.card.featured %}
-    <a class="tile tile-featured" href="{{ p.url | relative_url }}" style="background: {{ p.card.colour }}">
-      <div class="tile-text">
-        <h2>{{ p.title }}</h2>
-        <p>{{ p.card.line | default: p.tagline }}</p>
-        <p class="tile-status">{{ p.card.status }}</p>
-        <p class="tile-more">{% if p.demo.video %}Watch the demo{% else %}Read more{% endif %}</p>
-      </div>
-      <div class="tile-screen"><img src="{{ p.demo.poster | default: p.thumbnail | relative_url }}" alt=""></div>
-    </a>
-    {% endif %}{% endfor %}
-    {% for p in projects %}{% unless p.card.featured %}
-    {% if p.coming_soon %}<div class="tile" style="background: {{ p.card.colour }}">{% else %}<a class="tile" href="{{ p.url | relative_url }}" style="background: {{ p.card.colour }}">{% endif %}
-      <img src="{{ p.thumbnail | relative_url }}" alt="">
-      <div class="tile-text">
-        <h2>{{ p.title }}</h2>
-        <p>{{ p.card.line | default: p.tagline }}</p>
-        <p class="tile-status">{{ p.card.status }}{% if p.coming_soon %} · Write-up coming soon{% endif %}</p>
-      </div>
-    {% if p.coming_soon %}</div>{% else %}</a>{% endif %}
-    {% endunless %}{% endfor %}
+    {% for p in projects %}{% if p.card.featured %}{% include tile.html p=p %}{% endif %}{% endfor %}
+    {% for p in projects %}{% unless p.card.featured %}{% include tile.html p=p %}{% endunless %}{% endfor %}
   </section>
 </div>
