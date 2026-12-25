@@ -252,6 +252,12 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
 .demo-modal .cs-phone { width: min(260px, 60vw); max-height: 80vh; }
 .demo-modal-text h2 { margin: 0 0 8px; }
 .demo-modal-text p { margin: 0; color: #4a4741; }
+.demo-clips { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 16px; }
+.demo-clips button, .jwatch { font: inherit; font-size: .88rem; color: var(--accent); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 12px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.demo-clips button:hover, .jwatch:hover, .demo-clips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.demo-clips button[aria-pressed="true"] { font-weight: 600; }
+.demo-clips button:focus-visible, .jwatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jwatch { margin-top: 14px; }
 .demo-close { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--muted); cursor: pointer; }
 .demo-close:hover { color: var(--ink); }
 @media (max-width: 860px) {

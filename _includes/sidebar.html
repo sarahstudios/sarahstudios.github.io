@@ -3,13 +3,15 @@
 {% assign gif = nil %}{% if d.gif %}{% assign gif = site.static_files | where: "path", d.gif | first %}{% endif %}
 {% assign poster = nil %}{% if d.poster %}{% assign poster = site.static_files | where: "path", d.poster | first %}{% endif %}
 {% assign thumb = site.static_files | where: "path", page.thumbnail | first %}
+{% assign clips = "" | split: "" %}{% for c in d.clips %}{% assign f = site.static_files | where: "path", c.video | first %}{% if f %}{% assign clips = clips | push: c %}{% endif %}{% endfor %}
+{% if clips.size > 0 %}{% assign first_clip = clips | first %}{% assign video = first_clip.video %}{% assign poster = first_clip.poster %}{% endif %}
 {% if video or gif %}{% assign has_demo = true %}{% else %}{% assign has_demo = false %}{% endif %}
 <aside class="cs-side" aria-label="Project overview">
 
   {% if has_demo %}
   <button type="button" class="cs-demo" data-open-demo>
     <span class="cs-demo-thumb">{% if thumb %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}</span>
-    <span class="cs-demo-text"><strong>▶ Watch the demo</strong><small>Recorded on a real device</small></span>
+    <span class="cs-demo-text"><strong>▶ Watch the demo{% if clips.size > 1 %}s{% endif %}</strong><small>{% if clips.size > 1 %}{{ clips.size }} clips, recorded{% else %}Recorded{% endif %} on a real device</small></span>
   </button>
   {% else %}
   <div class="cs-demo cs-demo-soon">
@@ -42,7 +44,7 @@
   <div class="demo-modal-inner">
     <div class="cs-phone">
       {% if video %}
-        <video src="{{ d.video | relative_url }}" {% if poster %}poster="{{ d.poster | relative_url }}"{% endif %}
+        <video src="{% if first_clip %}{{ first_clip.video | relative_url }}{% else %}{{ d.video | relative_url }}{% endif %}" {% if poster %}poster="{% if first_clip %}{{ first_clip.poster | relative_url }}{% else %}{{ d.poster | relative_url }}{% endif %}"{% endif %}
                loop playsinline controls preload="none" aria-label="Screen recording of {{ page.title }}"></video>
       {% else %}
         <img src="{{ d.gif | relative_url }}" alt="Screen recording of {{ page.title }}" loading="lazy">
@@ -50,20 +52,41 @@
     </div>
     <div class="demo-modal-text">
       <h2>{{ page.title }}</h2>
-      <p>{{ d.caption | default: "Recorded on a real device. The app isn't on a store yet, so this is the quickest way to see it working." }}</p>
+      {% if clips.size > 1 %}
+      <div class="demo-clips" role="group" aria-label="Choose a clip">
+        {% for c in clips %}<button type="button" data-clip="{{ c.id }}" data-src="{{ c.video | relative_url }}" data-poster="{{ c.poster | relative_url }}" data-caption="{{ c.caption | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.title }}</button>{% endfor %}
+      </div>
+      {% endif %}
+      <p class="demo-caption" aria-live="polite">{{ first_clip.caption | default: d.caption | default: "Recorded on a real device. The app isn't on a store yet, so this is the quickest way to see it working." }}</p>
     </div>
   </div>
 </dialog>
 <script>
   (function () {
     var dlg = document.querySelector('.demo-modal');
-    var open = document.querySelector('[data-open-demo]');
-    if (!dlg || !open) return;
+    if (!dlg) return;
     var vid = dlg.querySelector('video');
     function close() { dlg.close(); }
-    open.addEventListener('click', function () {
+    function play() { if (vid) { vid.currentTime = 0; vid.play().catch(function () {}); } }
+    var clips = dlg.querySelectorAll('[data-clip]');
+    function pick(id) {
+      clips.forEach(function (b) {
+        var on = b.dataset.clip === id;
+        b.setAttribute('aria-pressed', on);
+        if (!on || vid.getAttribute('src') === b.dataset.src) return;
+        vid.poster = b.dataset.poster;
+        vid.src = b.dataset.src;
+        dlg.querySelector('.demo-caption').textContent = b.dataset.caption;
+      });
+    }
+    clips.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.clip); play(); }); });
+    /* The sidebar card opens the pop-up; a journey card's Watch button opens it at its own clip. */
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-open-demo]');
+      if (!o) return;
+      if (o.dataset.openDemo) pick(o.dataset.openDemo);
       dlg.showModal();
-      if (vid) { vid.currentTime = 0; vid.play().catch(function () {}); }
+      play();
     });
     dlg.querySelector('[data-close-demo]').addEventListener('click', close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });

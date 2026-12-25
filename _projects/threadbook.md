@@ -14,12 +14,23 @@ card:
   status: "Version 2 · Android"
   colour: "#f4e6dc"
 demo:
-  video: /assets/media/threadbook/demo.mp4
-  poster: /assets/media/threadbook/poster.png
+  # One entry per clip. "moment" adds a Watch button to the journey card of that name.
+  clips:
+    - id: outfit
+      title: "Picking an outfit"
+      moment: "Picking an outfit"
+      video: /assets/media/threadbook/outfit-suggestion.mp4
+      poster: /assets/media/threadbook/outfit-suggestion-poster.jpg
+      caption: "I say it's Christmas dinner with family. The stylist suggests three outfits from my wardrobe, with a tip for each and what the request cost."
+    - id: label
+      title: "Checking the label"
+      moment: "Checking the label"
+      video: /assets/media/threadbook/care-label.mp4
+      poster: /assets/media/threadbook/care-label-poster.jpg
+      caption: "I pick a photo of a jumper's care label and add its price. The app says whether the fabric is worth it, how it will feel and wear, and how to look after it. My other photos are blurred."
   apk: "https://github.com/sarahstudios/sarahstudios.github.io/releases/download/threadbook-v2.0/threadbook-v2.0.apk"
   apk_sha256: "8de905574795cef8ea0a07d0b4e3f2852b6018d380b2b23f9219686bf865034e"
   apk_note: "Version 2.0 for Android 7.0 and later. Allow installs from your browser when your phone asks. You add your own Claude API key once. It's stored encrypted on the server and never sent back to the phone, so no API key ships in the APK."
-  caption: "Adding garments that tag themselves, asking for an outfit on a rainy office day, and opening the agent's trace."
 journey:
   moments:
     - moment: "Knowing what I own"
