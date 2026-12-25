@@ -103,7 +103,7 @@ And then, the cats. Add a photo of your own cat or dog and it copies their colou
 
 ### 4. Oh yes, the rug
 
-Remember the rug? I can now paste the link to one I’ve spotted online, and see it on my own floor. Claude works out the size, shape and colour, puts it in the same spot as my old one, and I flick between the two.
+Remember the rug? I can now paste the link to one I’ve spotted online, and see it on my own floor. Claude works out the size, shape and colour, puts it in the same spot as my old one, and I flick between the two. The four I’m trying out here are actual rugs you can buy from H&M.
 
 Because it’s in my flat, in my light and next to my own things, I get a much better feel for it than I would from a shop photo.
 
@@ -111,7 +111,7 @@ When I move things around, it shows the gaps on each side in centimetres. If a c
 
 </div>
 <div class="post-photos">
-{% include post-image.html class="post-figure-wide" src="rugs-at-night.jpg" w="1400" h="1522" alt="My living room at night with five rugs: the one I have, a checked cotton one, a brown one, a striped wool one and a shaggy one with arches" caption="My own rug at the top, and four I’m thinking about." %}
+{% include post-image.html class="post-figure-wide" src="rugs-at-night.jpg" w="1400" h="1522" alt="My living room at night with five rugs: the one I have, a checked cotton one, a brown one, a striped wool one and a shaggy one with arches" caption="My own rug at the top, and four from H&M that I’m thinking about." %}
 {% include post-image.html class="post-figure-wide" src="moving-the-chair.jpg" w="1400" h="875" alt="A lounge chair being moved, with the gap on each side shown in centimetres" caption="Moving a chair, with the gaps measured." %}
 </div>
 </div>
