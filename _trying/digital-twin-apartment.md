@@ -27,7 +27,7 @@ You can walk through it, switch on the lamps, run the taps and open the doors. Y
 
 It’s very much a work in progress, so here’s what works so far, and all the places I’d like to take it.
 
-{% include post-video.html src="opening.mp4" poster="opening-poster.jpg" w="1280" h="720" alt="The 3D flat seen from above as night falls and the lamps come on one by one" caption="What you see when you first open it." %}
+{% include post-video.html src="full-tour.mp4" poster="opening-poster.jpg" w="1280" h="720" alt="A tour of the 3D flat. The lamps come on one by one, seen from above. Then a walk through every room from morning to night: doors open, the shower and kitchen tap run, a cat gets petted, the TV comes on, the sun sets over the balcony, a lounge chair is moved around, and the lamps are switched on" caption="The full tour: every room, from morning to night." %}
 
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
@@ -73,7 +73,6 @@ I like it best at night. You can wander down the hallway, step out onto the balc
 
 </div>
 <div class="post-photos">
-{% include post-video.html class="post-figure-wide" src="walkthrough.mp4" poster="walkthrough-poster.jpg" w="1280" h="720" alt="A walk through every room of the 3D flat from morning to night: doors open, the taps run, both cats get petted, the TV comes on, the sun sets over the balcony and the lamps light up" caption="A walk through the flat, from morning to night." %}
 {% include post-image.html class="post-figure-wide" src="lamps-off-and-on.jpg" w="1400" h="435" alt="A bedroom at night, before and after two bedside lamps are switched on" caption="Bedside lamps, off and on." %}
 {% include post-image.html class="post-figure-half" src="hallway.jpg" w="1400" h="875" alt="Looking down the hallway at night, with a ginger cat walking past" caption="Down the hallway." %}
 {% include post-image.html class="post-figure-half" src="balcony-door.jpg" w="1400" h="875" alt="The balcony door swinging open at dusk, with two cats beside it" caption="Out to the balcony." %}
