@@ -22,6 +22,12 @@ demo:
       video: /assets/media/threadbook/outfit-suggestion.mp4
       poster: /assets/media/threadbook/outfit-suggestion-poster.jpg
       caption: "I say it's Christmas dinner with family. The stylist suggests three outfits from my wardrobe, with a tip for each and what the request cost. The wait is sped up."
+    - id: rating
+      title: "Checking the outfit"
+      moment: "Checking the outfit"
+      video: /assets/media/threadbook/outfit-rating.mp4
+      poster: /assets/media/threadbook/outfit-rating-poster.jpg
+      caption: "I add a mirror photo and crop my face out. Claude scores the outfit, suggests changes, and I add its ideas to my wishlist. My diary then shows the ratings by week and month. Slow parts are sped up, and my other photos are blurred."
     - id: label
       title: "Checking the label"
       moment: "Checking the label"
