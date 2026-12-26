@@ -27,7 +27,7 @@ demo:
       moment: "Checking the outfit"
       video: /assets/media/threadbook/outfit-rating.mp4
       poster: /assets/media/threadbook/outfit-rating-poster.jpg
-      caption: "I add a mirror photo and crop my face out. Claude scores the outfit, suggests changes, and I add its ideas to my wishlist. My diary then shows the ratings by week and month. Slow parts are sped up, and my other photos are blurred."
+      caption: "I add a mirror photo and crop my face out. Claude scores the outfit, suggests changes, and I add its ideas to my wishlist. I save the pieces to my closet, and the rating goes in my diary. Slow parts are sped up, and my face and other photos are blurred."
     - id: label
       title: "Checking the label"
       moment: "Checking the label"
