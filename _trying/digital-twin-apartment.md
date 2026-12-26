@@ -7,7 +7,7 @@ share_image: /assets/media/blog/digital-twin-apartment/link-preview.jpg
 share_image_alt: "A 3D model of a living room at night, with the stove and a corner lamp lit and a cat asleep on the sofa"
 eyebrow: "Curiouser and curiouser, 25 December 2026"
 tagline: "I wanted to see if a new rug would match my flat. I got a little carried away."
-feature: "Claude artifacts"
+feature: "Claude 3D Builds"
 summary: "I wanted to see if a new rug would match my flat. I got a little carried away, and now my whole home is in 3D."
 date: 2026-12-25
 thumbnail: /assets/media/blog/digital-twin-apartment/living-room-stove.jpg
