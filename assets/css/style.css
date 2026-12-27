@@ -109,6 +109,13 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .tile-phone { position: relative; width: 260px; height: 550px; margin: 40px auto 0; overflow: hidden; border: 9px solid var(--ink); border-radius: 34px; background: var(--ink); }
 .tile-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
 
+/* A short silent film in place of a picture, shown whole */
+.tile-film { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.tile-film .tile-picture { height: auto; }
+.tile-film video, .has-film video { width: 100%; height: auto; aspect-ratio: 7/5; }
+.tile-film .tile-picture, .case-top-picture.has-film { align-self: stretch; background: #353743; }
+@media (min-width: 761px) { .tile-film video, .has-film video { height: 100%; object-fit: cover; } }
+
 /* When the last card would sit alone in its row, it takes the whole row */
 @media (min-width: 761px) {
   .tile:last-child:nth-child(even) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; column-gap: 24px; }
@@ -124,7 +131,7 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .post-card .post-meta { margin: 0; }
 .post-card .post-more { margin-top: auto; padding-top: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) {
-  .opening, .tiles, .tile-featured, .post-cards { grid-template-columns: minmax(0, 1fr); }
+  .opening, .tiles, .tile-featured, .tile-film, .post-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Footer */
@@ -432,13 +439,6 @@ html { scroll-behavior: smooth; }
 blockquote.decision { border-left-color: #6b665e; background: #f1eee8; }
 blockquote.decision::before { content: "◆ Design decision"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5a564f; margin-bottom: 4px; }
 .cs-apk-note { font-size: .78rem; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-
-/* A demo filmed sideways shows whole, without the phone around it */
-.demo-wide { width: min(960px, 92vw); max-width: none; }
-.demo-wide .demo-modal-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.demo-wide .demo-screen { margin-top: 12px; }
-.demo-wide video { width: 100%; height: auto; max-height: 65vh; border-radius: 12px; background: #111; }
-@media (max-width: 860px) { .demo-wide { padding: 32px 16px 20px; } }
 
 /* ── Blog posts: photos, videos and 3D models ─────── */
 .post-figure { margin: 1.4em 0 1.8em; }
