@@ -13,6 +13,7 @@ card:
   line: "My virtual wardrobe: better outfits from what I own."
   status: "Version 2 · Android"
   colour: "#f4e6dc"
+  screen: /assets/media/threadbook/home-card.jpg  # An app screen, shown in a phone on the home page
 demo:
   # One entry per clip. "moment" adds a Watch button to the journey card of that name.
   clips:

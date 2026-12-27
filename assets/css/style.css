@@ -109,6 +109,15 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .tile-phone { position: relative; width: 260px; height: 550px; margin: 40px auto 0; overflow: hidden; border: 9px solid var(--ink); border-radius: 34px; background: var(--ink); }
 .tile-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
 
+/* An app screen in a phone, with the text beside it */
+.tile-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.tile-screen .tile-text { padding: 28px 8px 28px 28px; }
+.tile-screen .tile-text p { text-wrap: pretty; }
+/* The picture takes the card's height, and the phone runs off the bottom edge */
+.tile-screen .tile-picture { container-type: size; align-self: stretch; min-height: 370px; display: flex; flex-direction: column; padding-top: 28px; }
+.tile-screen .tile-phone { flex: none; width: min(210px, 100cqw - 24px); height: auto; margin: auto auto -14px; border-width: 6px; border-radius: 26px; }
+.tile-screen .tile-phone img { position: static; display: block; height: auto; border-radius: 20px; }
+
 /* A short silent film in place of a picture, shown whole */
 .tile-film { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 .tile-film .tile-picture { height: auto; }
@@ -132,6 +141,8 @@ pre { background: #f1ede5; padding: 16px; border-radius: 8px; overflow-x: auto; 
 .post-card .post-more { margin-top: auto; padding-top: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) {
   .opening, .tiles, .tile-featured, .tile-film, .post-cards { grid-template-columns: minmax(0, 1fr); }
+  .tile-screen .tile-text { padding: 24px 4px 24px 24px; }
+  .tile-screen .tile-picture { min-height: 300px; }
 }
 
 /* Footer */
