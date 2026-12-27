@@ -1,7 +1,7 @@
 ---
 title: "Threadbook"
 tagline: "My virtual wardrobe, kept like a book: better outfits from what I own, less fashion waste, and more conscious spending on clothes."
-order: 1
+order: 3
 status: "Version 2 · Android app to download, not on a store"
 platform: "Android"
 revised: 2026-12-24

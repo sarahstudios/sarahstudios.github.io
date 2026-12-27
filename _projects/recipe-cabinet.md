@@ -1,7 +1,7 @@
 ---
 title: "Recipe Cabinet"
 tagline: "Stores my recipes and uses an LLM to restyle them into printable, giftable cards."
-order: 5
+order: 6
 status: "In design · sign-in prototype only"
 platform: "Web app, designed for phones"
 revised: 2026-12-21
