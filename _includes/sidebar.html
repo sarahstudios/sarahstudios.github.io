@@ -39,10 +39,10 @@
 </aside>
 
 {% if has_demo %}
-<dialog class="demo-modal" aria-label="{{ page.title }} demo">
+<dialog class="demo-modal{% if d.wide %} demo-wide{% endif %}" aria-label="{{ page.title }} demo">
   <button type="button" class="demo-close" data-close-demo aria-label="Close demo">×</button>
   <div class="demo-modal-inner">
-    <div class="cs-phone">
+    <div class="{% if d.wide %}demo-screen{% else %}cs-phone{% endif %}">
       {% if video %}
         <video src="{% if first_clip %}{{ first_clip.video | relative_url }}{% else %}{{ d.video | relative_url }}{% endif %}" {% if poster %}poster="{% if first_clip %}{{ first_clip.poster | relative_url }}{% else %}{{ d.poster | relative_url }}{% endif %}"{% endif %}
                loop playsinline controls preload="none" aria-label="Screen recording of {{ page.title }}"></video>

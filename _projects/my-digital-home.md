@@ -15,6 +15,7 @@ card:
   status: "Invite only"
   colour: "#e2e5f0"
 demo:
+  wide: true
   video: /assets/media/blog/digital-twin-apartment/full-tour.mp4
   poster: /assets/media/blog/digital-twin-apartment/opening-poster.jpg
   made: "A tour of the example home"
