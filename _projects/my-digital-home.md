@@ -97,9 +97,9 @@ architecture:
 
 ## 1. Problem statement from client (aka. Myself)
 
-I wanted a new rug, and I wanted to see if it would match my flat before I bought it. I got [just a little carried away]({{ '/trying-new-things/digital-twin-apartment/' | relative_url }}), and ended up with a 3D copy of my whole home.
+I wanted a new rug, and I wanted to see if it would match my flat before I bought it. That was the whole problem.
 
-There was no grand problem to solve. I was just having fun, so I kept going, and then I wanted other people to be able to make their own.
+Then I got [just a little carried away]({{ '/trying-new-things/digital-twin-apartment/' | relative_url }}). I went above and beyond, adding one creative idea after another just to see how far I could stretch it. I ended up with a 3D copy of my whole home, and now other people can make their own.
 
 ## 2. Today vs. with My Digital Home
 
