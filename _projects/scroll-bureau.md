@@ -11,6 +11,7 @@ thumbnail: /assets/media/scroll-bureau/thumb.svg
 card:
   status: "In closed testing on Google Play"
   colour: "#e3eeee"
+  screen: /assets/media/scroll-bureau/home-card.jpg  # An app screen, shown in a phone on the home page
 demo:
   video: /assets/media/scroll-bureau/demo.mp4
   poster: /assets/media/scroll-bureau/poster.jpg
