@@ -147,9 +147,9 @@ It started as a page inside Claude, which was perfect for playing with the idea.
 
 | Option | Pros | Cons | Decision |
 |---|---|---|---|
-| A. Share the Claude page | Nothing to build | Visitors can look, but not save or make their own | Where it started |
-| B. An invite-only website that installs like an app | One version for iPhone, Android and computers | I look after the sign-in and storage | **Chosen** |
-| C. Apps in the two stores | Easy to find | Two reviews and two sets of fees before I know if anyone wants it | Maybe later |
+| A. Claude page | Nothing to build | Visitors can look, but not save or make their own | Where it started |
+| B. Invite-only web app | Installs on iPhone and Android, and works on a computer | I look after the sign-in and storage | **Chosen** |
+| C. App stores | Easy to find | Two reviews and two sets of fees before I know if anyone wants it | Maybe later |
 
 ### Fewer buttons
 
