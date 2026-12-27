@@ -79,7 +79,7 @@
         dlg.querySelector('.demo-caption').textContent = b.dataset.caption;
       });
     }
-    clips.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.clip); play(); }); });
+    clips.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.clip); dlg.scrollTop = 0; play(); }); });
     /* The sidebar card opens the pop-up; a journey card's Watch button opens it at its own clip. */
     document.addEventListener('click', function (e) {
       var o = e.target.closest('[data-open-demo]');

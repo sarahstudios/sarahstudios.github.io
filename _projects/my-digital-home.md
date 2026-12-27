@@ -18,11 +18,20 @@ card:
   status: "Invite only"
   colour: "#e2e5f0"
 demo:
-  video: /assets/media/my-digital-home/tour.mp4
-  poster: /assets/media/my-digital-home/tour-poster.jpg
   wide: true
   made: "Come in with the code DEMO"
-  caption: "A day in my flat, in one walk: midday with the cat and a record, strawberries on a foggy balcony, then every room as it gets dark. This is the live website on a computer. It works on a phone too. Turn your sound on for the record."
+  clips:
+    - id: tour
+      title: "A day in my flat"
+      video: /assets/media/my-digital-home/tour.mp4
+      poster: /assets/media/my-digital-home/tour-poster.jpg
+      caption: "A day in my flat, in one walk: midday with the cat and a record, strawberries on a foggy balcony, then every room as it gets dark. This is the live website on a computer. It works on a phone too. Turn your sound on for the record."
+    - id: new-home
+      title: "Making a new home from a floorplan"
+      moment: "Moving somewhere new"
+      video: /assets/media/my-digital-home/new-home.mp4
+      poster: /assets/media/my-digital-home/new-home-poster.jpg
+      caption: "A floorplan becomes a home I can walk round. I add a garden, furnish every room with one button, put on a record and plant some flowers. Then it rains, and the lamps come on upstairs. Claude's part was done before filming, so you don't see the wait. Making your own home is invite only for now."
   live: "https://my-digital-home-web.vercel.app"
 journey:
   moments:
