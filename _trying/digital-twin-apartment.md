@@ -15,12 +15,19 @@ thumbnail: /assets/media/blog/digital-twin-apartment/living-room-stove.jpg
 media: /assets/media/blog/digital-twin-apartment/
 ---
 
+<aside class="post-update" aria-labelledby="its-finished">
+<div>
+<p class="post-update-when">Update, 27 December 2026</p>
+<p class="post-update-title" id="its-finished">It’s finished, and it has its own website!</p>
+<p>Come in and look round my flat. Type <strong>DEMO</strong> as the invite code.</p>
+</div>
+<p class="post-update-links"><a class="btn" href="https://my-digital-home-web.vercel.app">Visit My Digital Home</a> <a href="{{ '/projects/my-digital-home/' | relative_url }}">Read how I made it</a></p>
+</aside>
+
 <div class="post-opening">
 <div markdown="1">
 
 Dearest Reader,
-
-**Update, 27 December 2026:** it’s finished, and it has [its own website](https://my-digital-home-web.vercel.app)! Type **DEMO** as the invite code to come in and look round my flat.
 
 It started with a rug. It’s getting a bit worn, and I wanted to see if rugs I saw online would match my flat before I bought one.
 
