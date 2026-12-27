@@ -12,16 +12,16 @@ ai_summary: "Claude reads floorplans and room photos, draws your own furniture, 
 thumbnail: /assets/media/blog/digital-twin-apartment/living-room-stove.jpg
 card:
   featured: true
-  phone: /assets/media/my-digital-home/living-room-phone.jpg
+  film: /assets/media/my-digital-home/lamps.mp4
+  still: /assets/media/my-digital-home/lamps.jpg
   line: "A digital twin of your home: load your floorplan and photos, then play with it in 3D."
   status: "Invite only"
   colour: "#e2e5f0"
 demo:
-  wide: true
-  video: /assets/media/blog/digital-twin-apartment/full-tour.mp4
-  poster: /assets/media/blog/digital-twin-apartment/opening-poster.jpg
-  made: "A tour of the example home"
-  caption: "A tour of the example home, from morning to night. It's my own flat, and it's where the whole idea started."
+  video: /assets/media/my-digital-home/demo.mp4
+  poster: /assets/media/my-digital-home/living-room-phone.jpg
+  made: "Come in with the code DEMO"
+  caption: "Type DEMO, then come in and play. Lamps, cats, rain, a record player, a piano and strawberries for the balcony. This is the live website, filmed on a phone-sized screen."
   live: "https://my-digital-home-web.vercel.app"
 journey:
   moments:
