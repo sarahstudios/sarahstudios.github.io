@@ -433,6 +433,13 @@ blockquote.decision { border-left-color: #6b665e; background: #f1eee8; }
 blockquote.decision::before { content: "◆ Design decision"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5a564f; margin-bottom: 4px; }
 .cs-apk-note { font-size: .78rem; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
 
+/* A demo filmed sideways shows whole, without the phone around it */
+.demo-wide { width: min(960px, 92vw); max-width: none; }
+.demo-wide .demo-modal-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.demo-wide .demo-screen { margin-top: 12px; }
+.demo-wide video { width: 100%; height: auto; max-height: 65vh; border-radius: 12px; background: #111; }
+@media (max-width: 860px) { .demo-wide { padding: 32px 16px 20px; } }
+
 /* ── Blog posts: photos, videos and 3D models ─────── */
 .post-figure { margin: 1.4em 0 1.8em; }
 .post-figure img, .post-figure video { width: 100%; height: auto; border-radius: 10px; }
