@@ -81,7 +81,7 @@ layout: default
 <script>
   /* MoSCoW: colour the Priority column and add a filter bar above each requirements table. */
   (function () {
-    var KEYS = { must: 'Must', should: 'Should', could: 'Could', wont: "Won't", todo: 'To decide' };
+    var KEYS = { must: 'Must', should: 'Should', could: 'Could', wont: "Won't", todo: 'To decide', joy: 'Purely for joy' };
     function norm(t) {
       t = t.trim().toLowerCase().replace(/[’']/g, '').replace(/\*/g, '');
       if (t.indexOf('must') === 0) return 'must';
@@ -89,6 +89,7 @@ layout: default
       if (t.indexOf('could') === 0) return 'could';
       if (t.indexOf('wont') === 0 || t.indexOf('will not') === 0) return 'wont';
       if (t === '' || t.indexOf('todo') === 0 || t.indexOf('tbc') === 0) return 'todo';
+      if (t.indexOf('purely for joy') === 0) return 'joy';
       return null;
     }
     document.querySelectorAll('.paper-body table').forEach(function (table) {
@@ -96,7 +97,7 @@ layout: default
       var col = heads.indexOf('priority');
       if (col < 0) return;
       var rows = Array.prototype.filter.call(table.querySelectorAll('tbody tr'), function (tr) { return tr.children[col]; });
-      var counts = { must: 0, should: 0, could: 0, wont: 0, todo: 0 };
+      var counts = { must: 0, should: 0, could: 0, wont: 0, todo: 0, joy: 0 };
       rows.forEach(function (tr) {
         var cell = tr.children[col], key = norm(cell.textContent);
         if (!key) return;
@@ -106,7 +107,7 @@ layout: default
       var bar = document.createElement('div');
       bar.className = 'mo-filter'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter requirements by priority');
       var html = '<button type="button" class="on" data-f="all">All <span>' + rows.length + '</span></button>';
-      ['must', 'should', 'could', 'wont', 'todo'].forEach(function (k) {
+      ['must', 'should', 'could', 'wont', 'todo', 'joy'].forEach(function (k) {
         if (counts[k]) html += '<button type="button" data-f="' + k + '"><i class="mo-dot mo-' + k + '"></i>' + KEYS[k] + ' <span>' + counts[k] + '</span></button>';
       });
       bar.innerHTML = html;

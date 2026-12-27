@@ -318,7 +318,7 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
 .kh-card { background: #f6f1f6; border: 1px solid #e6d9e7; border-radius: 12px; padding: 14px 16px; }
 .kh-card p { margin: 0; }
 .kh-what { font-weight: 600; color: #4e2a50; margin-bottom: 4px !important; }
-.kh-what::before { content: "✋ "; }
+.kh-what::before { content: attr(data-mark) " "; }
 .kh-why { font-size: .9rem; color: #5a4a5b; }
 @media (max-width: 760px) {
   .journey-head { display: none; }
@@ -415,6 +415,7 @@ html { scroll-behavior: smooth; }
 .mo-could { background: #dcecec; color: #2a5458; }
 .mo-wont { background: #ebe8e3; color: #6b665e; }
 .mo-todo { background: transparent; color: #8a7200; border: 1px dashed #d9b400; }
+.mo-joy { background: #f5dcea; color: #8a2f63; }
 .mo-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .mo-filter button { font: inherit; font-size: .82rem; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--rule); background: var(--card); color: #3c3a36; cursor: pointer; transition: border-color .15s, background .15s; }
 .mo-filter button span { color: var(--muted); font-size: .76rem; }
@@ -422,7 +423,7 @@ html { scroll-behavior: smooth; }
 .mo-filter button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .mo-filter button.on span { color: #cfc8bd; }
 .mo-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.mo-dot.mo-must { background: #c4683f; } .mo-dot.mo-should { background: #d9a92e; } .mo-dot.mo-could { background: #4f8f93; } .mo-dot.mo-wont { background: #a9a398; } .mo-dot.mo-todo { background: #f1d55a; border: 0; }
+.mo-dot.mo-must { background: #c4683f; } .mo-dot.mo-should { background: #d9a92e; } .mo-dot.mo-could { background: #4f8f93; } .mo-dot.mo-wont { background: #a9a398; } .mo-dot.mo-todo { background: #f1d55a; border: 0; } .mo-dot.mo-joy { background: #cf6ba0; }
 .paper-body tr[hidden] { display: none; }
 .page-doc .paper-body table td:first-child { white-space: normal; }
 .page-doc .paper-body td a { white-space: nowrap; }

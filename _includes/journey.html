@@ -62,7 +62,7 @@
     <h3>Kept human, on purpose</h3>
     <div class="kh-grid">
       {% for k in j.keep_human %}
-      <div class="kh-card"><p class="kh-what">{{ k.what }}</p><p class="kh-why">{{ k.why }}</p></div>
+      <div class="kh-card"><p class="kh-what" data-mark="{{ j.human_mark | default: '✋' }}">{{ k.what }}</p><p class="kh-why">{{ k.why }}</p></div>
       {% endfor %}
     </div>
   </div>

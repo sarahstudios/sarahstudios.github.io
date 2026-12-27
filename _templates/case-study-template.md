@@ -35,6 +35,7 @@ journey:
         - { by: me, step: "What I still do myself." }
         - { by: ai, step: "What the AI does for me.", req: R-01 }   # req: the requirement this step delivers
         - { by: app, step: "What the app does with plain code." }
+  # human_mark: "🧡"               # optional: the emoji beside each one (✋ if left out)
   keep_human:                       # things you'd never hand to the AI
     - what: "Something I keep for myself"
       why: "Because it's enjoyable, personal, or I wouldn't be comfortable giving it to an AI."

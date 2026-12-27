@@ -26,27 +26,28 @@ journey:
       today: "I hold my phone up to the living room, squint, and hope the rug will match."
       steps:
         - { by: me, step: "I give it a link, a photo or a few words." }
-        - { by: ai, step: "It looks up the real size, and draws the item.", req: R-05 }
-        - { by: app, step: "It stands in my room at its true size, and I can compare it with what's there now.", req: R-06 }
+        - { by: ai, step: "It looks up the real size, and draws the item." }
+        - { by: app, step: "It stands in my room at its true size, and I can compare it with what's there now.", req: R-01 }
         - { by: me, step: "I decide whether I love it." }
     - moment: "Moving somewhere new"
       today: "I stare at a floorplan and try to imagine where the sofa would go."
       steps:
         - { by: me, step: "I add the floorplan, and the description from the listing." }
-        - { by: ai, step: "It reads the walls, doors, windows and sizes.", req: R-01 }
-        - { by: me, step: "I check the layout and fix anything it got wrong.", req: R-02 }
-        - { by: app, step: "It builds the home, and I walk in.", req: R-03 }
+        - { by: ai, step: "It reads the walls, doors, windows and sizes." }
+        - { by: me, step: "I check the layout and fix anything it got wrong." }
+        - { by: app, step: "It builds the home, and I walk in.", req: R-02 }
     - moment: "Making it look like mine"
       today: "Room planners give me a grey box and a catalogue of someone else's furniture."
       steps:
         - { by: me, step: "I add a few photos of each room." }
-        - { by: ai, step: "It lists what it sees, where it stands, and what it looks like.", req: R-04 }
-        - { by: app, step: "It puts everything in place, with backs to the walls and doorways kept clear.", req: R-04 }
+        - { by: ai, step: "It lists what it sees, where it stands, and what it looks like." }
+        - { by: app, step: "It puts everything in place, with backs to the walls and doorways kept clear.", req: R-02 }
     - moment: "Seeing it at another time of day"
       today: "I find out the new lamp is too bright once it's in the living room."
       steps:
         - { by: me, step: "I slide from morning to night, and switch the lamps on." }
-        - { by: app, step: "The light changes, inside and out. It can rain, too.", req: R-07 }
+        - { by: app, step: "The light changes, inside and out. It can rain, too.", req: R-02 }
+  human_mark: "🧡"
   keep_human:
     - what: "Choosing what goes in my home"
       why: "Pottering about and rearranging things is the fun part. There's a button that furnishes a room for you, but I'd rather do it myself."
@@ -97,14 +98,9 @@ architecture:
 
 ## 1. Problem statement from client (aka. Myself)
 
-I wanted a new rug. I wanted to see if it would match my flat before I bought it, and I got [just a little carried away]({{ '/trying-new-things/digital-twin-apartment/' | relative_url }}). I ended up with a 3D copy of my whole home, where I can switch on the lamps, run the taps, and try out furniture I haven't bought.
+I wanted a new rug, and I wanted to see if it would match my flat before I bought it. I got [just a little carried away]({{ '/trying-new-things/digital-twin-apartment/' | relative_url }}), and ended up with a 3D copy of my whole home.
 
-I had so much fun with it that I wanted other people to be able to make their own.
-
-I would say this is solved if:
-- Someone can go from a floorplan to walking around their own home, without me helping
-- They open it and it looks like *their* home, not a show home
-- They can try something at its real size before they spend money on it
+There was no grand problem to solve. I was just having fun, so I kept going, and then I wanted other people to be able to make their own.
 
 ## 2. Today vs. with My Digital Home
 
@@ -114,24 +110,12 @@ How the key moments change, and who does each step: the AI, plain app logic, or 
 
 ## 3. Requirements
 
-Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
+Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't. I had to add a category of my own.
 
-| ID | Requirement | Type | Priority |
-|---|---|---|---|
-| R-01 | Make a home from a floorplan, a written description, or both, including extra floors, gardens and outbuildings | Functional | Must |
-| R-02 | Check and correct the layout before it's built: move walls, add doors and windows, name and merge rooms | Functional | Must |
-| R-03 | Walk around the home on a phone, and use the lamps, taps and doors by tapping them | Functional | Must |
-| R-04 | Fill a room from photos, so it's recognisably the person's own | Functional | Must |
-| R-05 | Add an item from a link, a photo or a few words, at its real size | Functional | Must |
-| R-06 | Move, resize and recolour things, and compare a few options in the same spot | Functional | Must |
-| R-07 | See the home at any time of day, in different weather | Functional | Should |
-| R-08 | New colours, doors and actions are tried first, and only kept when you press Save | Functional | Should |
-| R-09 | Each person has their own invite, and can only open their own homes | Non-functional | Must |
-| R-10 | AI costs stay predictable: people use their own Claude key, or mine up to a monthly limit | Non-functional | Must |
-| R-11 | Photos are used to build the home, and aren't kept on the site afterwards | Non-functional | Must |
-| R-12 | It installs on both iPhone and Android | Non-functional | Should |
-| R-13 | Pets that roam around and nap on the sofa | Functional | Must, obviously |
-| R-14 | Shared chores, bills and home maintenance | Functional | Won't |
+| ID | Requirement | Priority |
+|---|---|---|
+| R-01 | See whether a new rug goes with my living room before I buy it | Must |
+| R-02 | Absolutely everything else: your own home from a floorplan, lamps that glow, rain on the windows, a record player that plays, cats and dogs that nap on the sofa, plants on the balcony, things that open, pour and steam when you tap them, and a box to teach your own things new tricks | Purely for joy |
 
 ## 4. Architecture
 
