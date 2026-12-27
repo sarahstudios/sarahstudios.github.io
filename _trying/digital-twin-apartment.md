@@ -10,6 +10,7 @@ tagline: "I wanted to see if a new rug would match my flat. I got a little carri
 feature: "Claude 3D Builds"
 summary: "I wanted to see if a new rug would match my flat. I got a little carried away, and now my whole home is in 3D."
 date: 2026-12-25
+updated: 2026-12-27
 thumbnail: /assets/media/blog/digital-twin-apartment/living-room-stove.jpg
 media: /assets/media/blog/digital-twin-apartment/
 ---
@@ -19,22 +20,24 @@ media: /assets/media/blog/digital-twin-apartment/
 
 Dearest Reader,
 
+**Update, 27 December 2026:** it’s finished, and it has [its own website](https://my-digital-home-web.vercel.app)! Type **DEMO** as the invite code to come in and look round my flat.
+
 It started with a rug. It’s getting a bit worn, and I wanted to see if rugs I saw online would match my flat before I bought one.
 
 I got just a little carried away, and well... I’ve essentially made a digital twin of my whole home.
 
 You can walk through it, switch on the lamps, run the taps and open the doors. You can pick up items and move around furniture. You can even add a pet, and it will roam around and take naps on the sofa.
 
-It’s very much a work in progress, so here’s what works so far, and all the places I’d like to take it.
+Here’s how it came together, and all the places I’d still like to take it.
 
 {% include post-video.html src="full-tour.mp4" sound=true poster="opening-poster.jpg" w="1280" h="720" alt="A tour of the 3D flat. The lamps come on one by one, seen from above. Then a walk through every room from morning to night: doors open, the shower and kitchen tap run, a cat gets petted, the TV comes on, the sun sets over the balcony, a lounge chair is moved around, and the lamps are switched on" caption="The full tour: every room, from morning to night." %}
 
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
-<a class="post-callout-play" href="https://claude.ai/artifact/3VYr2Bmy55xekxrsjnwUpT" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="853" height="640"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+<a class="post-callout-play" href="https://my-digital-home-web.vercel.app" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="853" height="640"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
 <p class="post-callout-title" id="try-it-yourself">Please try it yourself</p>
-<p>Tap things to use them. Press and hold to move them. Nothing you change is saved, so enjoy rearranging my furniture.</p>
-<p><a class="btn" href="https://claude.ai/artifact/3VYr2Bmy55xekxrsjnwUpT">Play with my flat</a></p>
+<p>Type <strong>DEMO</strong> as the invite code. Then tap things to use them, and press and hold to move them. Your changes stay on your own device, so enjoy rearranging my furniture.</p>
+<p><a class="btn" href="https://my-digital-home-web.vercel.app">Play with my flat</a></p>
 </aside>
 </div>
 
@@ -125,15 +128,11 @@ When I move things around, it shows the gaps on each side in centimetres. If a c
 <div class="post-columns">
 <div markdown="1">
 
-### My next project: make your own
+### Make your own (it’s done!)
 
-I’m going to turn this into my next project, so that anyone can make a digital twin of the place they live in. You’d load the things it needs, like your floorplan and photos, and it would build your home for you to play with.
+When I first wrote this, I wanted to turn it into something anyone could use to make a digital twin of the place they live in. Now I have! You add your floorplan, then photos of each room, and it builds your home for you to play with.
 
-I’m still working out:
-
-- How few photos and measurements it can manage with
-- How to help people fix a room that comes out slightly wrong
-- How to keep everyone’s home private to them
+Making your own is invite only for now, while I try it out with a few people. You can read [how it all works]({{ '/projects/my-digital-home/' | relative_url }}) on the project page.
 
 ### Moving house, minus the guesswork
 
