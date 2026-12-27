@@ -11,7 +11,7 @@
   {% if has_demo %}
   <button type="button" class="cs-demo" data-open-demo>
     <span class="cs-demo-thumb">{% if thumb %}<img src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}</span>
-    <span class="cs-demo-text"><strong>▶ Watch the demo{% if clips.size > 1 %}s{% endif %}</strong><small>{% if clips.size > 1 %}{{ clips.size }} clips, recorded{% else %}Recorded{% endif %} on a real device</small></span>
+    <span class="cs-demo-text"><strong>▶ Watch the demo{% if clips.size > 1 %}s{% endif %}</strong><small>{% if d.made %}{{ d.made }}{% else %}{% if clips.size > 1 %}{{ clips.size }} clips, recorded{% else %}Recorded{% endif %} on a real device{% endif %}</small></span>
   </button>
   {% else %}
   <div class="cs-demo cs-demo-soon">
