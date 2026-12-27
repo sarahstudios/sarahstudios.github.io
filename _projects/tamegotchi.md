@@ -1,7 +1,7 @@
 ---
 title: "Ta-me-gotchi"
 tagline: "A health and fitness tracker for yourself, inspired by the retro Tamagotchi UI, using an LLM for nutrition information and tailored plans."
-order: 4
+order: 5
 status: "App working on my phone · coach for friends in design"
 platform: "Claude skill and MCP server · Android app"
 revised: 2026-12-21

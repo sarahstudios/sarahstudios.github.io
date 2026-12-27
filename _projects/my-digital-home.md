@@ -1,7 +1,7 @@
 ---
 title: "My Digital Home"
 tagline: "A digital twin of your home: load your floorplan and photos, then play with it in 3D."
-order: 6
+order: 1
 status: "Working · invite only"
 platform: "Web app, installs on iPhone and Android"
 revised: 2026-12-27
@@ -11,6 +11,8 @@ ai_used: true
 ai_summary: "Claude reads floorplans and room photos, draws your own furniture, and works out the real size of things you're thinking of buying"
 thumbnail: /assets/media/blog/digital-twin-apartment/living-room-stove.jpg
 card:
+  featured: true
+  phone: /assets/media/my-digital-home/living-room-phone.jpg
   line: "A digital twin of your home: load your floorplan and photos, then play with it in 3D."
   status: "Invite only"
   colour: "#e2e5f0"

@@ -1,7 +1,7 @@
 ---
 title: "Bark"
 tagline: "Impromptu meet-ups with friends: see who's nearby and up for it, right now."
-order: 3
+order: 4
 status: "Web app live · Android and iPhone app in progress"
 platform: "Android and iPhone (Kotlin Multiplatform) · Web (PWA)"
 revised: 2026-12-21
