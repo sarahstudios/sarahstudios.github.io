@@ -4,8 +4,8 @@ tagline: "A digital twin of your home: load your floorplan and photos, then play
 order: 6
 status: "Working · invite only"
 platform: "Web app, installs on iPhone and Android"
-revised: 2026-12-26
-build_note: "The whole tool works, on the web and as an app on your phone. It's invite only while I try it out with a few people."
+revised: 2026-12-27
+build_note: "The whole tool works, on the web and as an app on your phone. Making your own home is invite only for now, but anyone can look round the example: open the live app and type DEMO as the invite code."
 stack: ["JavaScript", "three.js", "Claude API", "Vercel", "Vercel Blob", "PWA"]
 ai_used: true
 ai_summary: "Claude reads floorplans and room photos, draws your own furniture, and works out the real size of things you're thinking of buying"
@@ -114,7 +114,7 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't. I had to ad
 | ID | Requirement | Priority |
 |---|---|---|
 | R-01 | See whether a new rug goes with my living room before I buy it | Must |
-| R-02 | Absolutely everything else: your own home from a floorplan, lamps that glow, rain on the windows, a record player that plays, cats and dogs that nap on the sofa, plants on the balcony, things that open, pour and steam when you tap them, and a box to teach your own things new tricks | Purely for joy |
+| R-02 | Absolutely everything else:<span class="cell-list" role="list"><span role="listitem">Your own home, made from a floorplan</span><span role="listitem">Lamps that glow, from morning to night</span><span role="listitem">Rain on the windows</span><span role="listitem">A record player that plays</span><span role="listitem">Cats and dogs that nap on the sofa</span><span role="listitem">Plants on the balcony</span><span role="listitem">Things that open, pour and steam when you tap them</span><span role="listitem">A box to teach your own things new tricks</span></span> | Purely for joy |
 
 ## 4. Architecture
 
@@ -143,7 +143,7 @@ An early version had a button for everything you could do to a sofa, and it got 
 
 ## 6. AI integration
 
-> **Decision.** Claude does the looking, and code does the building. Claude reads the floorplan and photos and answers in a fixed format. Code then checks every size and position, and draws the home. Anyone invited can look round the example home. To make their own, they add their own Claude key, or I can let them use mine up to a monthly limit.
+> **Decision.** Claude does the looking, and code does the building. Claude reads the floorplan and photos and answers in a fixed format. Code then checks every size and position, and draws the home. Anyone can look round the example home with the code DEMO. To make their own, people need an invite, and they add their own Claude key, or I can let them use mine up to a monthly limit.
 {: .ai-decision }
 
 > **Where I deliberately didn't use AI.** Arranging the furniture. Claude is good at spotting what's in a photo, and less good at judging exactly where it stands. My first try had some very creative bathrooms. Now simple rules put backs against walls, chairs around tables, and nothing in front of a door.

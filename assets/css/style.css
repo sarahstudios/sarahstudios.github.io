@@ -424,6 +424,8 @@ html { scroll-behavior: smooth; }
 .mo-filter button.on span { color: #cfc8bd; }
 .mo-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .mo-dot.mo-must { background: #c4683f; } .mo-dot.mo-should { background: #d9a92e; } .mo-dot.mo-could { background: #4f8f93; } .mo-dot.mo-wont { background: #a9a398; } .mo-dot.mo-todo { background: #f1d55a; border: 0; } .mo-dot.mo-joy { background: #cf6ba0; }
+.cell-list { display: block; margin: 6px 0 2px; }  /* bullets inside a table cell, where Markdown can't make a list */
+.cell-list > span { display: list-item; list-style: disc; margin: 0 0 5px 1.1em; }
 .paper-body tr[hidden] { display: none; }
 .page-doc .paper-body table td:first-child { white-space: normal; }
 .page-doc .paper-body td a { white-space: nowrap; }
