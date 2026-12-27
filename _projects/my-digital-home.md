@@ -19,7 +19,7 @@ demo:
   poster: /assets/media/blog/digital-twin-apartment/opening-poster.jpg
   made: "A tour of the example home"
   caption: "A tour of the example home, from morning to night. It's my own flat, and it's where the whole idea started."
-  live: ""
+  live: "https://my-digital-home-web.vercel.app"
 journey:
   moments:
     - moment: "Buying something for the home"
@@ -127,7 +127,7 @@ Prioritised with MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this time).
 | R-07 | See the home at any time of day, in different weather | Functional | Should |
 | R-08 | New colours, doors and actions are tried first, and only kept when you press Save | Functional | Should |
 | R-09 | Each person has their own invite, and can only open their own homes | Non-functional | Must |
-| R-10 | AI costs stay predictable, with a monthly limit for each person | Non-functional | Must |
+| R-10 | AI costs stay predictable: people use their own Claude key, or mine up to a monthly limit | Non-functional | Must |
 | R-11 | Photos are used to build the home, and aren't kept on the site afterwards | Non-functional | Must |
 | R-12 | It installs on both iPhone and Android | Non-functional | Should |
 | R-13 | Pets that roam around and nap on the sofa | Functional | Must, obviously |
@@ -148,7 +148,7 @@ It started as a page inside Claude, which was perfect for playing with the idea.
 | Option | Pros | Cons | Decision |
 |---|---|---|---|
 | A. Share the Claude page | Nothing to build | Visitors can look, but not save or make their own | Where it started |
-| B. An invite-only website that installs like an app | One version for iPhone, Android and computers | I look after the sign-in, storage and AI costs | **Chosen** |
+| B. An invite-only website that installs like an app | One version for iPhone, Android and computers | I look after the sign-in and storage | **Chosen** |
 | C. Apps in the two stores | Easy to find | Two reviews and two sets of fees before I know if anyone wants it | Maybe later |
 
 ### Fewer buttons
@@ -160,7 +160,7 @@ An early version had a button for everything you could do to a sofa, and it got 
 
 ## 6. AI integration
 
-> **Decision.** Claude does the looking, and code does the building. Claude reads the floorplan and photos and answers in a fixed format. Code then checks every size and position, and draws the home. Each person has a monthly limit, or can bring their own Claude key.
+> **Decision.** Claude does the looking, and code does the building. Claude reads the floorplan and photos and answers in a fixed format. Code then checks every size and position, and draws the home. Anyone invited can look round the example home. To make their own, they add their own Claude key, or I can let them use mine up to a monthly limit.
 {: .ai-decision }
 
 > **Where I deliberately didn't use AI.** Arranging the furniture. Claude is good at spotting what's in a photo, and less good at judging exactly where it stands. My first try had some very creative bathrooms. Now simple rules put backs against walls, chairs around tables, and nothing in front of a door.
