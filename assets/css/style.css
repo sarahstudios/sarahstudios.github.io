@@ -461,16 +461,14 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
 .post-callout-play span { position: absolute; top: 30%; left: 50%; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; box-shadow: 0 4px 18px rgb(0 0 0 / .28); transform: translate(-50%, -50%); transition: transform .15s; }
 .post-callout-play:hover span { transform: translate(-50%, -50%) scale(1.08); }
 @media (prefers-reduced-motion: reduce) { .post-callout-play span { transition: none; } }
-/* News added to a post after it went up: dark and lamplit, so it stands apart from the letter below */
-.post-update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 36px; margin: 0 0 36px; padding: 24px clamp(20px, 4vw, 32px); border-radius: 16px; background: radial-gradient(circle at 100% 0, #6b4021, transparent 60%) #2a1f18; color: #f3e7d8; }
+/* News added to a post after it went up, in the same soft peach as the try-it card */
+.post-update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 36px; margin: 0 0 36px; padding: 24px clamp(20px, 4vw, 32px); border-radius: 16px; background: #f4e6dc; }
 .post-update p:last-child { margin-bottom: 0; }
-.post-update .post-update-when { margin-bottom: 6px; color: #f2b866; font-size: .85rem; font-weight: 600; }
-.post-update .post-update-title { margin-bottom: 6px; color: #fff; font: 600 clamp(1.35rem, 3vw, 1.6rem)/1.25 var(--serif); text-wrap: balance; }
-.post-update strong { padding: 2px 8px; border: 1px solid #f2b866; border-radius: 6px; color: #fff; letter-spacing: .06em; }
+.post-update .post-update-when { margin-bottom: 6px; color: #9a4421; font-size: .85rem; font-weight: 600; }
+.post-update .post-update-title { margin-bottom: 6px; font: 600 clamp(1.35rem, 3vw, 1.6rem)/1.25 var(--serif); text-wrap: balance; }
+.post-update strong { padding: 2px 8px; border-radius: 6px; background: var(--paper); letter-spacing: .06em; }
 .post-update-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.post-update a { color: #f3e7d8; }
-.post-update .btn { background: #f2b866; color: #2a1f18; font-weight: 600; }
-.post-update a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.post-update a:not(.btn) { color: var(--ink); }
 .post { --panel: #f3eee4; max-width: 1120px; margin: 0 auto; padding: 20px 24px 0; }
 .post-head { margin-bottom: 24px; }
 .post-head p { margin: 0 0 6px; }
