@@ -279,6 +279,12 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
 .demo-modal-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
 .demo-modal .cs-phone { width: min(260px, 60vw); max-height: 80vh; }
 .demo-modal-text h2 { margin: 0 0 8px; }
+/* A demo filmed on a computer screen: as wide as the window allows, with no phone around it. */
+.demo-wide { width: min(1180px, 94vw, calc((100vh - 210px) * 16 / 9)); max-width: none; padding: 44px 0 0; overflow: hidden auto; }
+.demo-wide .demo-modal-inner { display: block; text-align: left; }
+.demo-screen video { display: block; width: 100%; aspect-ratio: 16/9; background: #1d1511; }
+.demo-wide .demo-modal-text { padding: 20px 28px 24px; }
+.demo-wide .demo-close { top: 6px; right: 16px; }
 .demo-modal-text p { margin: 0; color: #4a4741; }
 .demo-clips { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 16px; }
 .demo-clips button, .jwatch { font: inherit; font-size: .88rem; color: var(--accent); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 12px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
@@ -292,7 +298,15 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
   .cs-side { display: flex; flex-direction: column; gap: 18px; }
   .cs-facts { margin-top: 0; }
   .demo-modal { padding: 24px 18px; }
+  .demo-wide { width: 100vw; border-radius: 14px; padding: 44px 0 0; }
+  .demo-wide .demo-modal-text { padding: 16px 18px 20px; }
   .demo-modal-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; }
+}
+
+/* A phone held sideways: the picture gets nearly all the height, and the words are a scroll away. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .demo-wide { width: min(96vw, calc((100vh - 60px) * 16 / 9)); max-height: 98vh; padding-top: 36px; }
+  .demo-wide .demo-close { top: 2px; }
 }
 
 /* ── Title sits above the text column only ────────── */
