@@ -16,6 +16,12 @@ card:
 demo:
   # One entry per clip. "moment" adds a Watch button to the journey card of that name.
   clips:
+    - id: closet
+      title: "Adding to my closet"
+      moment: "Knowing what I own"
+      video: /assets/media/threadbook/add-garment.mp4
+      poster: /assets/media/threadbook/add-garment-poster.jpg
+      caption: "I add a photo of a jacket and crop it. Claude names and tags it, and I check the tags. Then I review two pieces I added earlier, fill in their brand and price, and browse my closet by category. Slow parts are sped up, and my other photos are blurred."
     - id: outfit
       title: "Picking an outfit"
       moment: "Picking an outfit"
