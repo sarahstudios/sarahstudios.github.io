@@ -18,10 +18,11 @@ card:
   status: "Invite only"
   colour: "#e2e5f0"
 demo:
-  video: /assets/media/my-digital-home/demo.mp4
-  poster: /assets/media/my-digital-home/living-room-phone.jpg
+  video: /assets/media/my-digital-home/tour.mp4
+  poster: /assets/media/my-digital-home/tour-poster.jpg
+  wide: true
   made: "Come in with the code DEMO"
-  caption: "Type DEMO, then come in and play. Lamps, cats, rain, a record player, a piano and strawberries for the balcony. This is the live website, filmed on a phone-sized screen."
+  caption: "A day in my flat, in one walk: midday with the cat and a record, strawberries on a foggy balcony, then every room as it gets dark. This is the live website on a computer. It works on a phone too. Turn your sound on for the record."
   live: "https://my-digital-home-web.vercel.app"
 journey:
   moments:
