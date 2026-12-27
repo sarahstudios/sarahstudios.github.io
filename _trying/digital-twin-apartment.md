@@ -15,15 +15,6 @@ thumbnail: /assets/media/blog/digital-twin-apartment/living-room-stove.jpg
 media: /assets/media/blog/digital-twin-apartment/
 ---
 
-<aside class="post-update" aria-labelledby="its-finished">
-<div>
-<p class="post-update-when">Update, 27 December 2026</p>
-<p class="post-update-title" id="its-finished">It’s finished, and it has its own website!</p>
-<p>Come in and look round my flat. Type <strong>DEMO</strong> as the invite code.</p>
-</div>
-<p class="post-update-links"><a class="btn" href="https://my-digital-home-web.vercel.app">Visit My Digital Home</a> <a href="{{ '/projects/my-digital-home/' | relative_url }}">Read how I made it</a></p>
-</aside>
-
 <div class="post-opening">
 <div markdown="1">
 
@@ -42,9 +33,10 @@ Here’s how it came together, and all the places I’d still like to take it.
 </div>
 <aside class="post-callout" aria-labelledby="try-it-yourself">
 <a class="post-callout-play" href="https://my-digital-home-web.vercel.app" tabindex="-1" aria-hidden="true"><img src="{{ 'try-it-card.jpg' | prepend: page.media | relative_url }}" alt="" width="853" height="640"><span><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
-<p class="post-callout-title" id="try-it-yourself">Please try it yourself</p>
-<p>Type <strong>DEMO</strong> as the invite code. Then tap things to use them, and press and hold to move them. Your changes stay on your own device, so enjoy rearranging my furniture.</p>
-<p><a class="btn" href="https://my-digital-home-web.vercel.app">Play with my flat</a></p>
+<p class="post-callout-when">Update, 27 December 2026</p>
+<p class="post-callout-title" id="try-it-yourself">It’s finished! Please try it yourself</p>
+<p>My flat now has its own website. Type <strong>DEMO</strong> as the invite code. Then tap things to use them, and press and hold to move them. Your changes stay on your own device, so enjoy rearranging my furniture.</p>
+<p class="post-callout-links"><a class="btn" href="https://my-digital-home-web.vercel.app">Play with my flat</a> <a href="{{ '/projects/my-digital-home/' | relative_url }}">Read how I made it</a></p>
 </aside>
 </div>
 
