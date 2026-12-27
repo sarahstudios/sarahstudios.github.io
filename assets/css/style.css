@@ -318,7 +318,7 @@ button.cs-demo .cs-demo-text strong { color: var(--accent); }
 .kh-card { background: #f6f1f6; border: 1px solid #e6d9e7; border-radius: 12px; padding: 14px 16px; }
 .kh-card p { margin: 0; }
 .kh-what { font-weight: 600; color: #4e2a50; margin-bottom: 4px !important; }
-.kh-what::before { content: attr(data-mark) " "; }
+.kh-what::before { content: "🧡 "; }
 .kh-why { font-size: .9rem; color: #5a4a5b; }
 @media (max-width: 760px) {
   .journey-head { display: none; }

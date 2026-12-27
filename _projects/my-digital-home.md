@@ -47,7 +47,6 @@ journey:
       steps:
         - { by: me, step: "I slide from morning to night, and switch the lamps on." }
         - { by: app, step: "The light changes, inside and out. It can rain, too.", req: R-02 }
-  human_mark: "🧡"
   keep_human:
     - what: "Choosing what goes in my home"
       why: "Pottering about and rearranging things is the fun part. There's a button that furnishes a room for you, but I'd rather do it myself."
