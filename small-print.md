@@ -21,7 +21,7 @@ And one more: **simple, but designed to grow.** When an app needs a server, it g
 | {% include project-link.html slug="tamegotchi" name="Ta-me-gotchi" %} | [Your own Notion](#notion) | [Your own Claude](#inside-claude), with a coach skill and a small toolkit I host | Designed. Today's app keeps its data on my phone |
 | {% include project-link.html slug="threadbook" name="Threadbook" %} | [Cloud, private to you](#cloud-private) | [Your own Claude key](#byok): automatic tagging, and a [stylist agent](#tools) that suggests and rates outfits | Built. Android app to download |
 | {% include project-link.html slug="recipe-cabinet" name="Recipe Cabinet" %} | [Cloud, private until you share](#cloud-private) | Claude, called from the app's server | Designed |
-| {% include project-link.html slug="bark" name="Bark" %} | [Cloud, shared](#cloud-shared) | No AI | Web app live |
+| {% include project-link.html slug="bark" name="Bark" %} | [Cloud, shared](#cloud-shared) | No AI | Web app live. Android in closed testing |
 
 The questions I ask for each app are whether its data is **shared** between people, and whether it needs a **server** to work well. If neither is true, your data stays with you.
 
@@ -74,16 +74,16 @@ In Recipe Cabinet, a recipe will stay private until you choose to share it.
 
 **Best for:** apps where sharing between people is the point. **Used by:** Bark.
 
-Bark shares live availability between friends in real time, so it needs a server and a login. It's already built on a production-grade stack:
+Bark shares plans and availability between friends, so it needs a server and a login. It's already built on a production-grade stack:
 
 | Layer | Choice |
 |---|---|
-| App | React, Vite and TypeScript, installable on your phone as a PWA. An Android and iPhone version in Kotlin Multiplatform is in progress |
-| Hosting | Vercel, deploying from GitHub, with a global CDN |
-| Accounts and data | Supabase: sign-in, a Postgres database, and row-level security so friends only see what they're allowed to |
-| Live updates | Supabase Realtime, so friend requests appear instantly |
-| Notifications | One Supabase Edge Function, sending to web push, Firebase and Apple |
-| Maps and places | Google Places and Google Maps, with Apple MapKit on iPhone |
+| App | One Expo (React Native) and TypeScript codebase for Android and the web, with iPhone next |
+| Hosting | Vercel for the web version, deploying from GitHub, with a global CDN |
+| Accounts and data | Supabase: sign-in, a Postgres database, and row-level security so only the people invited can read a plan |
+| Live updates | Supabase Realtime, so a new friend appears as soon as they accept |
+| Notifications | One Supabase Edge Function, sending to phones through Expo Push and to browsers with web push |
+| Maps and places | Google Places and Google Maps, with Apple Maps on iPhone |
 
 It keeps as little as possible, for as short a time as possible. How it scales from here is [at the end of this page](#grow).
 
@@ -173,11 +173,11 @@ How it would scale from here, without starting again:
 
 | | Now: built | Growing: thousands | Big: hundreds of thousands |
 |---|---|---|---|
-| **Finding who's nearby** | Google location APIs | A geo index in the database, so nearby searches stay fast | Group people into map areas, so each search only checks nearby areas |
+| **Finding who's out** | Friends share a place they typed | A geo index in the database, so nearby searches stay fast | Group people into map areas, so each search only checks nearby areas |
 | **Live updates** | Supabase Realtime for friend requests | One live channel per friend group | Approximate location only; more "I'm free" check-ins, fewer live updates |
-| **Notifications** | Web push, Firebase and Apple, sent by a Supabase Edge Function | Queued and batched | A separate notification service, with limits per person |
-| **Privacy** | Friends only, enforced by row-level security | Old locations deleted automatically after a few hours | Approximate location by default; precise only when someone chooses to share it |
+| **Notifications** | Expo Push and web push, sent by a Supabase Edge Function | Queued and batched | A separate notification service, with limits per person |
+| **Privacy** | Plans are for invited people only, enforced by row-level security | Old locations deleted automatically after a few hours | Approximate location by default; precise only when someone chooses to share it |
 | **Cost** | Free tiers | Paid Supabase plan | Caching and read replicas; watch the cost per active user |
 
-> **Privacy is built in from the start.** Bark keeps the least location data, for the shortest time, visible only to the friends someone chose. As it grows, a scheduled job would delete old locations automatically, so nothing sensitive builds up.
+> **Privacy is built in from the start.** Bark never tracks where you are. A plan holds only the place you typed, for the friends you chose. As it grows, a scheduled job would delete old plans automatically, so nothing sensitive builds up.
 {: .decision }
