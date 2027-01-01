@@ -174,10 +174,10 @@ How it would scale from here, without starting again:
 | | Now: built | Growing: thousands | Big: hundreds of thousands |
 |---|---|---|---|
 | **Finding who's out** | Friends share a place they typed | A geo index in the database, so nearby searches stay fast | Group people into map areas, so each search only checks nearby areas |
-| **Live updates** | Supabase Realtime for friend requests | One live channel per friend group | Approximate location only; more "I'm free" check-ins, fewer live updates |
+| **Live updates** | Supabase Realtime for friend requests | One live channel per friend group | Approximate places only; more "I'm free" check-ins, fewer live updates |
 | **Notifications** | Expo Push and web push, sent by a Supabase Edge Function | Queued and batched | A separate notification service, with limits per person |
-| **Privacy** | Plans are for invited people only, enforced by row-level security | Old locations deleted automatically after a few hours | Approximate location by default; precise only when someone chooses to share it |
+| **Privacy** | Plans are for invited people only, enforced by row-level security | Old barks deleted automatically after a few hours | A bark shows just the area by default, and the exact place only when someone chooses to share it |
 | **Cost** | Free tiers | Paid Supabase plan | Caching and read replicas; watch the cost per active user |
 
-> **Privacy is built in from the start.** Bark never tracks where you are. A plan holds only the place you typed, for the friends you chose. As it grows, a scheduled job would delete old plans automatically, so nothing sensitive builds up.
+> **Privacy is built in from the start.** Bark never tracks where you are, and friends can't see your location. A plan holds only the place you typed, for the friends you chose. As it grows, a scheduled job would delete old plans automatically, so nothing sensitive builds up.
 {: .decision }
