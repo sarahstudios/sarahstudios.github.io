@@ -15,6 +15,7 @@ card:
   line: "Keeps my recipes and restyles them into giftable cards."
   status: "In design"
   colour: "#efe6d6"
+  living: recipe
 demo:
   gif: /assets/media/recipe-cabinet/demo.gif
 journey:

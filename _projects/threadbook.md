@@ -14,6 +14,7 @@ card:
   status: "Version 2 · Android"
   colour: "#f4e6dc"
   screen: /assets/media/threadbook/home-card.jpg  # An app screen, shown in a phone on the home page
+  living: outfit  # The outfit fills in, one piece at a time
 demo:
   # One entry per clip. "moment" adds a Watch button to the journey card of that name.
   clips:

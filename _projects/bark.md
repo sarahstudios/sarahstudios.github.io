@@ -14,6 +14,8 @@ card:
   status: "Web app live · Android in testing"
   colour: "#dfe0f3"
   screen: /assets/media/bark/whos-out.png  # An app screen, shown in a phone on the home page
+  living: friends  # The dogs turn up one by one
+  screen_empty: /assets/media/bark/whos-out-empty.png  # The same screen before anyone arrives
 demo:
   live: ""
   repo: ""

@@ -14,6 +14,10 @@ card:
   featured: true
   film: /assets/media/my-digital-home/lamps.mp4
   still: /assets/media/my-digital-home/lamps.jpg
+  living: film  # On the home page the lamps come on once, then stay on
+  film_once: /assets/media/my-digital-home/lamps-once.mp4
+  film_start: /assets/media/my-digital-home/lamps-off.jpg
+  film_end: /assets/media/my-digital-home/lamps-on.jpg
   line: "A digital twin of your home: load your floorplan and photos, then play with it in 3D."
   status: "Invite only"
   colour: "#e2e5f0"

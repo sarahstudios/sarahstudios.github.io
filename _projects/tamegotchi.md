@@ -15,6 +15,7 @@ card:
   line: "A health tracker for yourself, inspired by the retro Tamagotchi."
   status: "Working on my phone"
   colour: "#f3e3ea"
+  living: pet
 demo:
   video: /assets/media/pet-tracker/demo.mp4
 journey:
