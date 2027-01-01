@@ -4,7 +4,7 @@ tagline: "My virtual wardrobe, kept like a book: better outfits from what I own,
 order: 3
 status: "Version 2 · Android app to download, not on a store"
 platform: "Android"
-revised: 2026-12-24
+revised: 2026-12-27
 stack: ["Expo", "React Native", "TypeScript", "Supabase", "pgvector", "Claude API", "Vercel", "Google ML Kit", "EAS Build"]
 ai_used: true
 ai_summary: "Claude tags each garment in the background, and a stylist agent with tools suggests and rates outfits from what you own. Every request is traced and costed."
@@ -41,9 +41,9 @@ demo:
       video: /assets/media/threadbook/care-label.mp4
       poster: /assets/media/threadbook/care-label-poster.jpg
       caption: "I pick a photo of a jumper's care label and add its price. The app says whether the fabric is worth it, how it will feel and wear, and how to look after it. The wait is sped up, and my other photos are blurred."
-  apk: "https://github.com/sarahstudios/sarahstudios.github.io/releases/download/threadbook-v2.0/threadbook-v2.0.apk"
-  apk_sha256: "8de905574795cef8ea0a07d0b4e3f2852b6018d380b2b23f9219686bf865034e"
-  apk_note: "Version 2.0 for Android 7.0 and later. Allow installs from your browser when your phone asks. You add your own Claude API key once. It's stored encrypted on the server and never sent back to the phone, so no API key ships in the APK."
+  apk: "https://github.com/sarahstudios/sarahstudios.github.io/releases/download/threadbook-v2.1/threadbook-v2.1.apk"
+  apk_sha256: "6b8b1a1453ea4ed911fbfd9b56899b0187072ebe55804a229bd0d44b82f39d84"
+  apk_note: "Version 2.1 for Android 7.0 and later. Allow installs from your browser when your phone asks. You add your own Claude API key once. It's stored encrypted on the server and never sent back to the phone, so no API key ships in the APK."
 journey:
   moments:
     - moment: "Knowing what I own"
