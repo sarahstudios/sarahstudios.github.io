@@ -20,14 +20,11 @@ demo:
 journey:
   moments:
     - moment: "An hour to kill"
-      today: "I eat lunch alone near a client's office, not knowing a friend works next door."
+      today: "I eat lunch alone near a client's office. I don't know a friend works next door, and they don't know I'm free."
       steps:
         - { by: app, step: "I open Bark and see which friends are out, where they are and how long they're staying.", req: R-01 }
         - { by: me, step: "I tap \"On my way\" to join them, or send my own bark so others know I'm free." }
-    - moment: "Free and up for it"
-      today: "Nobody knows I'm free, so the moment passes."
-      steps:
-        - { by: app, step: "I send a bark for now. The friends I pick get a notification, and my dog appears on their home screen until time's up.", req: R-02 }
+        - { by: app, step: "The friends I pick get a notification, and my dog appears on their home screen until time's up.", req: R-02 }
         - { by: me, step: "They decide whether to come." }
     - moment: "Inviting different groups"
       today: "I message people one by one, or start an awkward new group chat for people who don't know each other."
