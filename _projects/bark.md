@@ -4,7 +4,7 @@ tagline: "Impromptu meet-ups with friends: see who's out and up for it, right no
 order: 4
 status: "Web app live · Android app in closed testing"
 platform: "Android · Web · iPhone next"
-revised: 2026-12-31
+revised: 2027-01-01
 build_note: "Bark is now one app, built once for Android and the web. The web version is live, and the Android app is in closed testing on Google Play. The same code is ready to try on iPhone next."
 stack: ["Expo", "React Native", "TypeScript", "Supabase", "Vercel", "Google Places", "Google Maps", "Expo Push", "Web Push"]
 ai_used: false
@@ -23,11 +23,11 @@ journey:
       today: "I eat lunch alone near a client's office, not knowing a friend works next door."
       steps:
         - { by: app, step: "I open Bark and see which friends are out, where they are and how long they're staying.", req: R-01 }
-        - { by: me, step: "I tap \"On my way\", or send a howl to say I'm free too." }
+        - { by: me, step: "I tap \"On my way\" to join them, or send my own bark so others know I'm free." }
     - moment: "Free and up for it"
       today: "Nobody knows I'm free, so the moment passes."
       steps:
-        - { by: app, step: "I send a howl. The friends I pick get a notification, and my dog appears on their home screen until time's up.", req: R-02 }
+        - { by: app, step: "I send a bark for now. The friends I pick get a notification, and my dog appears on their home screen until time's up.", req: R-02 }
         - { by: me, step: "They decide whether to come." }
     - moment: "Inviting different groups"
       today: "I message people one by one, or start an awkward new group chat for people who don't know each other."
@@ -45,15 +45,15 @@ architecture:
     - { id: cloud, kind: cloud, name: "Behind the scenes", what: "Bark’s online database and rules" }
     - { id: other, kind: other, name: "Outside services", what: "Google, Apple and Expo" }
   flows:
-    - title: "Howling: I’m free now"
+    - title: "Barking now: I’m free"
       steps:
         - { lane: you, do: "Say what you’re up to, where, and for how long. Pick who to tell." }
-        - { lane: app, do: "Saves the howl and its guest list.", tech: "Supabase client, signed-in request" }
+        - { lane: app, do: "Saves the bark and its guest list.", tech: "Supabase client, signed-in request" }
         - { lane: cloud, do: "Lets only the people you picked see it, and works out who wants a notification.", tech: "row-level security + Edge Function" }
         - { lane: other, do: "Deliver it to each friend’s phone or browser.", tech: "Expo Push via Firebase or Apple, web push" }
         - { lane: app, do: "Your dog appears on their home screen until time’s up." }
         - { lane: you, do: "Friends tap “On my way”, or leave it." }
-    - title: "Barking: a plan across friend groups"
+    - title: "Barking for later: a plan across friend groups"
       steps:
         - { lane: you, do: "Pick a day, a time and a place, then tick any mix of packs and friends." }
         - { lane: app, do: "Saves one plan, however many groups it goes to." }
@@ -135,7 +135,7 @@ architecture:
       here: "One sends every notification, and another deletes an account and everything attached to it."
     - name: "Row-level security"
       what: "Rules inside the database that decide which rows each person can see."
-      here: "Only the people you invited can read a bark or howl, whichever app or screen is asking."
+      here: "Only the people you invited can read a bark, whichever app or screen is asking."
     - name: "Push notification"
       what: "A message a server sends to a phone or browser, even when the app is closed."
       here: "Expo passes them to Firebase for Android and Apple for iPhone. Browsers have their own system, web push."
@@ -198,12 +198,12 @@ The same parts in more detail, for anyone who wants the technical version:
 | Maps | A map for each plan, opened with a tap. Google Maps on Android and web, Apple Maps on iPhone | No change |
 | Notifications | One Supabase function sends to phones through Expo Push, and to browsers with web push | No change |
 | Reminders and widget | Built into the phone app | More testing on real phones |
-| Privacy | Row-level security, so only invited people can read a bark or howl | A full review of those rules, and old plans deleted automatically |
+| Privacy | Row-level security, so only invited people can read a bark | A full review of those rules, and old plans deleted automatically |
 | Running it | Vercel publishes the web app from GitHub, and Expo's build service makes the Android app | Error monitoring, and tests that run on every change |
 
 ## 5. Solution design
 
-Bark has two ways to say "let's meet". A **howl** is for now: I'm out, or will be within the hour. A **bark** is a plan for later. Everything else in the app supports those two.
+Bark has one way to say "let's meet": send a **bark**. It can be for **now**, when I'm out or will be within the hour, or for **later**, when I'm making a plan. Everything else in the app supports that.
 
 ### What it looks like
 
@@ -211,8 +211,8 @@ These screens use made-up friends.
 
 <div class="app-screens">
 {% include post-image.html src="/assets/media/bark/whos-out.png" w="958" h="1535" alt="Bark home screen at night. Three pixel dogs sit in a row, with Sam's speech bubble saying Coffee by the river, and an On my way button" caption="<strong>Who's out.</strong> Each dog is a friend who is out, or about to be. The sky follows the real sun." %}
-{% include post-image.html src="/assets/media/bark/howl.png" w="958" h="1535" alt="The Howl form, with a speech bubble, Now or Later, how long for, where and who" caption="<strong>Howl.</strong> A few taps to say I'm free, where and for how long." %}
-{% include post-image.html src="/assets/media/bark/bark.png" w="958" h="1535" alt="The Bark form, drawn as a calendar page showing Saturday 2 January at 19:00" caption="<strong>Bark.</strong> A calendar page, so it never gets mistaken for a howl." %}
+{% include post-image.html src="/assets/media/bark/bark-now.png" w="958" h="1535" alt="The Bark form on its Now tab, with a speech bubble, sliders for when and how long, then where and who" caption="<strong>Bark now.</strong> A few taps to say I'm free, where and for how long." %}
+{% include post-image.html src="/assets/media/bark/bark-later.png" w="958" h="1535" alt="The Bark form on its Later tab, drawn as a calendar page showing Saturday 2 January at 19:00" caption="<strong>Bark for later.</strong> The same button, with a calendar page to pick the day." %}
 {% include post-image.html src="/assets/media/bark/who.png" w="958" h="1535" alt="A list headed Who's invited, with one pack and several friends ticked" caption="<strong>One guest list.</strong> Any mix of packs and single friends." %}
 {% include post-image.html src="/assets/media/bark/plans.png" w="958" h="1535" alt="A timeline of upcoming plans, with an I'm in button beside Bowling" caption="<strong>Plans.</strong> Everything coming up, on one timeline." %}
 {% include post-image.html src="/assets/media/bark/youre-in.png" w="958" h="1535" alt="A bowling plan showing two people going and a You're in stamp" caption="<strong>Who's going.</strong> One place for every answer, from every group." %}
@@ -220,10 +220,14 @@ These screens use made-up friends.
 
 ### From "nearby" to "out now"
 
-I first planned to show which friends were nearby, using live location. I built a distance setting, then took it out: it could hide a howl from a friend who would happily have travelled for it. Now everyone I pick sees my howl and where I am, and they judge the distance themselves.
+I first planned to show which friends were nearby, using live location. I built a distance setting, then took it out: it could hide a bark from a friend who would happily have travelled for it. Now everyone I pick sees my bark and where I am, and they judge the distance themselves.
 
-> **Design decision.** Bark never reads your phone's location. A howl shares a place you typed, with people you picked, for as long as you said. That covers the lunch near a client's office without anyone being tracked (R-01, R-03).
+> **Design decision.** Bark never reads your phone's location. A bark shares a place you typed, with people you picked, for as long as you said. That covers the lunch near a client's office without anyone being tracked (R-01, R-03).
 {: .decision }
+
+### One bark, not two
+
+Barks for right now used to have their own name and their own button. Friends found that confusing, so I merged them. Now there's one Bark button, and I choose Now or Later.
 
 ### One app instead of three
 
@@ -237,15 +241,15 @@ The backend stayed the same throughout. All three versions used the same account
 
 ### Low effort, on purpose
 
-- **Little to fill in.** A howl needs a place and someone to tell. The message is optional, and if you only have one pack, it's already picked.
+- **Little to fill in.** A bark needs a place and someone to tell. The message is optional, and if you only have one pack, it's already picked.
 - **Less on screen.** Friends who are out take the middle of the screen, and plans wait behind a single line.
-- **Two moods.** Howls are a speech bubble and a sky. Barks are a calendar page. You can tell which one you're sending without reading.
-- **A bark can become a howl.** Once a plan starts, whoever made it can turn it into a howl, to catch friends who are free after all.
-- **Cat mode.** Barks become meows, and howls become yowls. Not strictly a requirement.
+- **Two looks.** Now is a speech bubble from your dog. Later is a calendar page. You can tell which one you're sending without reading.
+- **Plans go live by themselves.** An hour before a plan starts, it joins the friends who are out on the home screen, to catch anyone who's free after all.
+- **Cat mode.** Barks become meows. Not strictly a requirement.
 
 <div class="app-screens app-screens-two">
 {% include post-image.html src="/assets/media/bark/on-your-way.png" w="958" h="1535" alt="Bark home screen in daylight, with a paw print stamped on the On your way button" caption="<strong>On my way.</strong> One tap, and a paw print to say it's done." %}
-{% include post-image.html src="/assets/media/bark/meow.png" w="958" h="1535" alt="The home screen in cat mode, titled Meow, with an orange cat marked You beside two dogs" caption="<strong>Cat mode.</strong> My own howl or yowl shows first, in orange." %}
+{% include post-image.html src="/assets/media/bark/meow.png" w="958" h="1535" alt="The home screen in cat mode, titled Meow, with an orange cat marked You beside two dogs" caption="<strong>Cat mode.</strong> My own pet always shows first, with my name tag in orange." %}
 </div>
 
 ### Leaning on other companies' services
