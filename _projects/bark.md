@@ -172,7 +172,7 @@ How those missed-meetup moments change with the app, and who does each step: pla
 |---|---|---|---|
 | R-01 | See which friends are nearby (Google location APIs) | Functional | Must |
 | R-02 | Get a notification when friends are up for meeting | Functional | Must |
-| R-03 | Only the friends I choose can see my location. It's approximate, and it expires | Non-functional | Must |
+| R-03 | Only the friends I choose can see the place I'm suggesting, and it expires | Non-functional | Must |
 | R-04 | AI that suggests who to meet | Functional | Won't |
 | R-05 | Send one invite to friends across different groups and see who is coming in one place | Functional | Must |
 | R-06 | If Google is down or over its quota, I can still type a place by hand | Non-functional | Should |
