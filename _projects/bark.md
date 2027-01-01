@@ -153,7 +153,7 @@ Last year, I was visiting a client's office in Holborn over multiple weeks for a
 
 I'd love a way for more impromptu meetups, especially in larger cities like London. There are certainly moments where I have had an hour to kill before I catch a train or attend an event, had a solo lunch whilst in the office, had a free evening after work. That is an opportunity to have a quick catch up, if others happened to be free or nearby.
 
-Arranging meetups also requires quite a bit of effort right now. I have to message individual people (unless there is a whatsapp group chat), but not all my friends are in the same friendship group, and I don't want to create a new whatsapp group chat to combine together people who don't know each other just for a small get together. I'd love to be able to send the same invite to different groups of friends, and then see all the responses of who is attending/ not attending. 
+Arranging meetups also requires quite a bit of effort right now. I have to message individual people (unless there is a whatsapp group chat), but not all my friends are in the same friendship group. I don't want to put them all in a new whatsapp group chat, where they'd get spammed by people they don't know, and have their numbers shared with them too. I'd love to be able to send the same invite to different groups of friends, and then see all the responses of who is attending/ not attending. 
 
 I'd consider my problem solved if:
 - I meet up with friends during my free moments, when previously I would have been alone
