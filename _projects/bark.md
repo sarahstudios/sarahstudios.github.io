@@ -242,12 +242,6 @@ The backend stayed the same throughout. All three versions used the same account
 - **Less on screen.** Friends who are out take the middle of the screen, and plans wait behind a single line.
 - **Two looks.** Now is a speech bubble from your dog. Later is a calendar page. You can tell which one you're sending without reading.
 - **Plans go live by themselves.** An hour before a plan starts, it joins the friends who are out on the home screen, to catch anyone who's free after all.
-- **Cat mode.** Barks become meows. Not strictly a requirement.
-
-<div class="app-screens app-screens-two">
-{% include post-image.html src="/assets/media/bark/on-your-way.png" w="958" h="1535" alt="Bark home screen in daylight, with a paw print stamped on the On your way button" caption="<strong>On my way.</strong> One tap, and a paw print to say it's done." %}
-{% include post-image.html src="/assets/media/bark/meow.png" w="958" h="1535" alt="The home screen in cat mode, titled Meow, with an orange cat marked You beside two dogs" caption="<strong>Cat mode.</strong> My own pet always shows first, with my name tag in orange." %}
-</div>
 
 ### Leaning on other companies' services
 
@@ -261,7 +255,56 @@ The backend stayed the same throughout. All three versions used the same account
 - **Replacing an app without losing its testers.** The Expo app keeps the Kotlin app's ID and signing key, so Google Play treats it as an update. It also removes the old app's notification registration, or every message would arrive twice.
 - **Deleting an account properly.** The function removes plans, packs, friendships and devices first, and the login last. If something fails halfway, you can still sign in and try again.
 
-## 6. AI integration
+## 6. Polish and delight
+
+Bark does its job without any of this. But it's an app for seeing friends, so I wanted it to feel like fun before anyone has even left the house.
+
+### A little world that's alive
+
+- **A moon that rises.** Bark used to open on one logo, then swap to another. Now a moon floats while the app loads, then climbs into the sky as the hills and dogs come up. In the daytime it turns into the sun on the way.
+- **A sky that keeps time.** The home screen changes from day to sunset to night with the real sun. Something passes by when you open it, too: a cloud in the day, a shooting star at night.
+- **Dogs with feelings.** Tap one and it hops. Say you're on your way and it jumps twice, with a heart. In the last few minutes of a bark it curls up and falls asleep, and wakes up if you say you're coming.
+
+<div class="app-screens">
+{% include post-image.html src="/assets/media/bark/moonrise.png" w="958" h="1535" alt="Bark opening at night: a large moon climbs the sky while two dogs pop up from behind the hill" caption="<strong>Moonrise.</strong> The moon climbs into place as Bark opens." %}
+{% include post-image.html src="/assets/media/bark/sunset.png" w="958" h="1535" alt="Bark home screen at sunset, with a plum and red sky, a low orange sun and a pink cloud" caption="<strong>Golden hour.</strong> The same screen as the sun goes down." %}
+{% include post-image.html src="/assets/media/bark/sleepy.png" w="958" h="1535" alt="Bark home screen at night. Sam has 4 minutes left, and two of the three dogs are lying down asleep" caption="<strong>Nearly home time.</strong> Sleepy dogs mean a bark is almost over." %}
+</div>
+
+### Small moments that say "it worked"
+
+- **Sending a bark for now.** A big moon comes up and your dog howls at it until the bark has really been sent. The animation is also the loading screen.
+- **Sending one for later.** The calendar page shrinks and drops into your plans, so you see where it went.
+- **Saying yes.** A paw print stamps the button.
+- **Making a friend.** Your two pets trot up and touch noses.
+- **A short buzz, never a bark.** Nobody wants their phone barking in a meeting! You can turn the buzz off too.
+
+<div class="app-screens">
+{% include post-image.html src="/assets/media/bark/howling.png" w="958" h="1535" alt="A grey pixel dog leans back and howls in front of a huge full moon" caption="<strong>Off it goes.</strong> My dog howls while the bark is being sent." %}
+{% include post-image.html src="/assets/media/bark/on-your-way.png" w="958" h="1535" alt="Bark home screen in daylight. A dog jumps with a heart beside it, and a paw print is stamped on the On your way button" caption="<strong>On my way.</strong> One tap gets a paw print, and a very happy dog." %}
+{% include post-image.html src="/assets/media/bark/plans-pull.png" w="958" h="1535" alt="The Plans timeline pulled halfway up over the home screen, with the dogs still showing above it" caption="<strong>Plans, pulled up.</strong> Swipe up from anywhere, or tap the line." %}
+</div>
+
+### Making it easier to use
+
+- **Swipe up for plans.** Plans used to open only with a tap. Swiping up felt more natural, so now both work.
+- **The same speech bubble.** Open a bark and the message sits above the dog, just like on the home screen.
+- **Sliders and a calendar page.** For now, I slide to when and how long. For later, I pick a day on a page that looks like a calendar.
+- **Your QR code is behind your pet.** Your pet keeps your friend code on its back. One tap and it turns around, ready for a friend to scan.
+- **One set of colours.** I took out the colour themes. The sky already changes the mood, and it's one less thing to choose.
+- **Calm when you need it.** Most animations play once and then stay still. If your phone is set to reduce motion, Bark skips them.
+
+### For the cat people
+
+Bark is clearly a dog app. That felt a little unfair, so there's a secret **cat mode**: your dog becomes a cat, barks become meows and packs become litters. It was never a requirement, but cat lovers have friends to meet too.
+
+It's hidden somewhere in the app, and I'm not saying where. See if you can find it!
+
+<div class="app-screens app-screens-two">
+{% include post-image.html src="/assets/media/bark/meow.png" w="958" h="1535" alt="The home screen in cat mode, titled Meow, with a cat marked You beside two dogs" caption="<strong>Cat mode.</strong> My cat, out with the dogs. Friends keep the pet they chose." %}
+</div>
+
+## 7. AI integration
 
 > **No AI in Bark.** The app answers two questions: who's out now, and what's coming up. Both are database lookups. The only part a model could add is suggesting who to meet, and that's the part I want to keep for myself. Leaving it out also means nobody's plans or places are ever sent to an AI provider.
 {: .not-ai }
