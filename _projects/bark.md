@@ -22,7 +22,7 @@ journey:
     - moment: "An hour to kill"
       today: "I eat lunch alone near a client's office. I don't know a friend works next door, and they don't know I'm free."
       steps:
-        - { by: app, step: "I open Bark and see which friends are out, where they are and how long they're staying.", req: R-01 }
+        - { by: app, step: "I open Bark and see which friends are out, the place they've named and how long they're staying.", req: R-01 }
         - { by: me, step: "I tap \"On my way\" to join them, or send my own bark so others know I'm free." }
         - { by: app, step: "The friends I pick get a notification, and my dog appears on their home screen until time's up.", req: R-02 }
         - { by: me, step: "They decide whether to come." }
@@ -33,8 +33,8 @@ journey:
   keep_human:
     - what: "Choosing who to meet"
       why: "Friendships aren't something to optimise. The app shows who's out; I decide who to see."
-    - what: "Sharing my location"
-      why: "Bark never tracks where I am. I type the place I want to share, and pick who sees it."
+    - what: "Saying where to meet"
+      why: "Friends never see my location. They see the place I type for a bark, and only if I pick them."
 architecture:
   lanes:
     - { id: you, kind: you, name: "You and friends", what: "What people do" }
@@ -195,7 +195,7 @@ The same parts in more detail, for anyone who wants the technical version:
 | Maps | A map for each plan, opened with a tap. Google Maps on Android and web, Apple Maps on iPhone | No change |
 | Notifications | One Supabase function sends to phones through Expo Push, and to browsers with web push | No change |
 | Reminders and widget | Built into the phone app | More testing on real phones |
-| Privacy | Row-level security, so only invited people can read a bark | A full review of those rules, and old plans deleted automatically |
+| Privacy | Row-level security, so only invited people can read a bark, and only you can read your own saved location | A full review of those rules, and old plans deleted automatically |
 | Running it | Vercel publishes the web app from GitHub, and Expo's build service makes the Android app | Error monitoring, and tests that run on every change |
 
 ## 5. Solution design
@@ -207,7 +207,7 @@ Bark has one way to say "let's meet": send a **bark**. It can be for **now**, wh
 These screens use made-up friends.
 
 <div class="app-screens">
-{% include post-image.html src="/assets/media/bark/whos-out.png" w="958" h="1535" alt="Bark home screen at night. Three pixel dogs sit in a row, with Sam's speech bubble saying Coffee by the river, and an On my way button" caption="<strong>Who's out.</strong> Each dog is a friend who is out, or about to be. The sky follows the real sun." %}
+{% include post-image.html src="/assets/media/bark/whos-out.png" w="958" h="1535" alt="Bark home screen at night. Three pixel dogs sit in a row, with Sam's speech bubble saying Coffee by the river, and an On my way button" caption="<strong>Who's out.</strong> Each dog is a friend who is out, or about to be. The sky follows the sun where I am, from a location only I can see." %}
 {% include post-image.html src="/assets/media/bark/bark-now.png" w="958" h="1535" alt="The Bark form on its Now tab, with a speech bubble, sliders for when and how long, then where and who" caption="<strong>Bark now.</strong> A few taps to say I'm free, where and for how long." %}
 {% include post-image.html src="/assets/media/bark/bark-later.png" w="958" h="1535" alt="The Bark form on its Later tab, drawn as a calendar page showing Saturday 2 January at 19:00" caption="<strong>Bark for later.</strong> The same button, with a calendar page to pick the day." %}
 {% include post-image.html src="/assets/media/bark/who.png" w="958" h="1535" alt="A list headed Who's invited, with one pack and several friends ticked" caption="<strong>One guest list.</strong> Any mix of packs and single friends." %}
@@ -217,9 +217,9 @@ These screens use made-up friends.
 
 ### From "nearby" to "out now"
 
-I first planned to show which friends were nearby, using live location. I built a distance setting, then took it out: it could hide a bark from a friend who would happily have travelled for it. Now everyone I pick sees my bark and where I am, and they judge the distance themselves.
+I first planned to show which friends were nearby, using live location. I built a distance setting, then took it out: it could hide a bark from a friend who would happily have travelled for it. Now everyone I pick sees my bark and the place I typed, and they judge the distance themselves.
 
-> **Design decision.** Bark never reads your phone's location. A bark shares a place you typed, with people you picked, for as long as you said. That covers the lunch near a client's office without anyone being tracked (R-01, R-03).
+> **Design decision.** Friends can't see your location, and Bark never reads it from your phone. A bark shares a place you typed, with people you picked, for as long as you said. You can also type in where you are, but only you can see that. Bark uses it for one thing: matching the app's background to your sunrise, day, sunset or night. That covers the lunch near a client's office without anyone being tracked (R-01, R-03).
 {: .decision }
 
 ### One bark, not two
