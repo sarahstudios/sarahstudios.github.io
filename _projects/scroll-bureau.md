@@ -12,6 +12,8 @@ card:
   status: "In closed testing on Google Play"
   colour: "#e3eeee"
   screen: /assets/media/scroll-bureau/home-card.jpg  # An app screen, shown in a phone on the home page
+  living: count  # The total counts up to the one in the screenshot
+  total: 140.46
 demo:
   video: /assets/media/scroll-bureau/demo.mp4
   poster: /assets/media/scroll-bureau/poster.jpg

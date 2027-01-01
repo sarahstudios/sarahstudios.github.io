@@ -47,9 +47,58 @@ coming_next: ""
     {% endif %}
   </div>
 
+  {% comment %} Living pictures start from their opening state only when they can play {% endcomment %}
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('will-live');
+  </script>
   <section class="tiles" id="projects" aria-label="Projects">
     {% assign projects = site.projects | sort: "order" %}
     {% for p in projects %}{% if p.card.featured %}{% include tile.html p=p %}{% endif %}{% endfor %}
     {% for p in projects %}{% unless p.card.featured %}{% include tile.html p=p %}{% endunless %}{% endfor %}
   </section>
 </div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono&text=%C2%A3.0123456789&display=swap">
+<script>
+  /* Each project picture comes to life once per visit, when about half of it is on screen, then stays still. */
+  (function () {
+    if (!document.documentElement.classList.contains('will-live')) return;
+    var KEY = 'living-seen', seen = [], next = 0;
+    try { seen = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) {}
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    async function uncover(el) {
+      for (const c of el.querySelectorAll('.living-cover')) { c.style.opacity = 0; await wait(480); }
+    }
+    function count(el) {
+      var n = el.querySelector('.living-count'), bar = el.querySelector('.living-bar'), from = performance.now();
+      (function step(now) {
+        var p = Math.min(1, Math.max(0, (now - from) / 2200)), q = 1 - Math.pow(1 - p, 3);
+        n.textContent = '£' + (n.dataset.total * q).toFixed(2);
+        bar.style.transform = 'scaleX(' + Math.max(0, 1 - q * 1.25) + ')';
+        if (p < 1) requestAnimationFrame(step); else n.style.opacity = 0;
+      })(from);
+    }
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(async function (entry) {
+        if (!entry.isIntersecting) return;
+        watch.unobserve(entry.target);
+        var el = entry.target.querySelector('[data-living]'), kind = el.dataset.living;
+        seen.push(kind);
+        try { sessionStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
+        /* Cards side by side take turns, so two never start together */
+        var now = performance.now(), start = Math.max(now + 300, next);
+        next = start + 1400;
+        await wait(start - now);
+        entry.target.classList.add('played');
+        if (kind === 'film') el.play().catch(function () { el.poster = el.dataset.end; });
+        if (kind === 'count') count(el);
+        if (kind === 'outfit' || kind === 'friends') uncover(el);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('.tiles [data-living]').forEach(function (el) {
+      var picture = el.closest('.tile-picture'), done = seen.includes(el.dataset.living);
+      if (done) { picture.classList.add('finished'); return; }
+      if (el.dataset.start) { el.dataset.end = el.poster; el.poster = el.dataset.start; }
+      watch.observe(picture);
+    });
+  })();
+</script>

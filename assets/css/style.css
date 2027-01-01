@@ -685,6 +685,32 @@ blockquote.decision::before { content: "◆ Design decision"; display: block; fo
   .case-top-picture.has-phone { height: 270px; }
 }
 
+/* ── Living pictures on the home page ────────────
+   Each plays once per visit. The starting state only applies under .will-live, which a script adds,
+   so without scripts, or with reduced motion, every picture is simply finished. */
+.living { position: relative; container-type: inline-size; }
+.living-cover, .living-count, .living-bar { display: none; position: absolute; }
+i.living-cover { width: 38.2%; height: 24.9%; background: #eeeadf; }
+.tile-screen .tile-phone img.living-cover { position: absolute; inset: 0; height: 100%; }
+.living-count { left: 5%; right: 5%; top: 19%; height: 8.2%; place-items: center; background: #0d0c07; color: #ffb44f; font: 400 13.3cqw/1 "Noto Sans Mono", var(--mono); }
+.living-bar { left: 4.9%; right: 4.9%; top: 36.1%; height: 1.65%; border-radius: 2cqw; background: #2b2320; transform-origin: 100% 50%; }
+.tile-picture > svg { display: block; width: 100%; height: auto; aspect-ratio: 16/10; }
+.living-pet, .living-fill { transform-box: fill-box; }
+.living-pet { transform-origin: 50% 100%; }
+.living-fill { transform-origin: 0 50%; }
+.tile-screen .tile-phone img.living-cover { display: none; }
+.will-live .tile-screen .tile-phone .living-cover, .will-live .living-bar { display: block; }
+.will-live .living-count { display: grid; }
+.will-live .living-cover, .will-live .living-count { transition: opacity .7s ease; }
+.will-live .living-pet { transform: scaleY(.8); }
+.will-live .living-fill { transform: scaleX(.2); transition: transform 1.4s steps(7); }
+.will-live .living-note { transform: translateY(44px); transition: transform 1.3s cubic-bezier(.3, .7, .2, 1); }
+.will-live .played .living-pet { transform: none; animation: living-hop .5s steps(2) .4s 3; }
+.will-live .played .living-fill, .will-live .played .living-note { transform: none; }
+.will-live .tile-screen .finished .tile-phone .living-cover, .will-live .finished .living-count, .will-live .finished .living-bar { display: none; }
+.will-live .finished .living-pet, .will-live .finished .living-fill, .will-live .finished .living-note { transform: none; transition: none; animation: none; }
+@keyframes living-hop { 50% { transform: translateY(-6px); } }
+
 /* Page-to-page motion is turned on in _layouts/default.html, ahead of the fonts, so a slow font can't cancel it */
 ::view-transition-group(.card), ::view-transition-group(.card-picture), ::view-transition-group(.card-title) { animation-duration: .55s; animation-timing-function: cubic-bezier(.3, .75, .2, 1); }
 ::view-transition-group(.card) { overflow: clip; border-radius: 16px; }

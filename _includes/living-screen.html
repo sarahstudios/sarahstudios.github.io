@@ -1,0 +1,16 @@
+{% comment %}
+  An app screen that fills in. The finished screen is the real picture; covers sit on top and fade away.
+  Cover positions are percentages of that picture, so a new screenshot needs new ones.
+{% endcomment %}
+<div class="living" data-living="{{ include.card.living }}">
+  <img src="{{ include.card.screen | relative_url }}" alt="">
+  {% case include.card.living %}
+  {% when "count" %}
+  <b class="living-count" data-total="{{ include.card.total }}" aria-hidden="true">£0.00</b><i class="living-bar"></i>
+  {% when "outfit" %}
+  <i class="living-cover" style="left:12%;top:8.8%"></i><i class="living-cover" style="left:50%;top:8.8%"></i><i class="living-cover" style="left:12%;top:32.8%"></i><i class="living-cover" style="left:50%;top:32.8%"></i>
+  {% when "friends" %}
+  {% assign shapes = "42.1% 65% 35.2% 0|42.1% 34.5% 35.2% 35%|42.1% 0 35.2% 65.5%|25% 0 57.9% 0" | split: "|" %}
+  {% for shape in shapes %}<img class="living-cover" src="{{ include.card.screen_empty | relative_url }}" alt="" style="clip-path:inset({{ shape }})">{% endfor %}
+  {% endcase %}
+</div>
