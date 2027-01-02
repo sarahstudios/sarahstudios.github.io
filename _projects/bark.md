@@ -26,16 +26,17 @@ journey:
       steps:
         - { by: me, step: "I send a bark to see if anyone is around to join me." }
         - { by: app, step: "The friends I pick get a notification, and my dog appears on their home screen until time's up.", req: R-02 }
-        - { by: me, step: "They decide whether to come." }
+        - { by: me, who: "My friends", step: "They decide whether to come." }
     - moment: "Free after work"
       today: "I have no plans, and don't know if any friends have something on that I could join."
       steps:
-        - { by: app, step: "I open Bark and see which friends are out, and what I'm invited to this evening.", req: R-01 }
+        - { by: app, step: "Bark shows me which friends are out, and what I'm invited to this evening.", req: R-01 }
         - { by: me, step: "I pick one and tap \"On my way\" or \"I'm in\" to drop in." }
     - moment: "Inviting different groups"
       today: "I message people one by one, or start an awkward new group chat for people who don't know each other."
       steps:
-        - { by: app, step: "I send one bark to any mix of packs and friends, and see who's coming in one place.", req: R-05 }
+        - { by: me, step: "I send one bark to any mix of packs and friends." }
+        - { by: app, step: "Bark shows who's coming, all in one place.", req: R-05 }
   keep_human:
     - what: "Choosing who to meet"
       why: "Friendships aren't something to optimise. The app shows who's out; I decide who to see."
