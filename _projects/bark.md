@@ -4,7 +4,7 @@ tagline: "Impromptu meet-ups with friends: see who's out and up for it, right no
 order: 4
 status: "Web app live · Android app in closed testing"
 platform: "Android · Web · iPhone next"
-revised: 2027-01-01
+revised: 2027-01-02
 build_note: "Bark is now one app, built once for Android and the web. The web version is live, and the Android app is in closed testing on Google Play. The same code is ready to try on iPhone next."
 stack: ["Expo", "React Native", "TypeScript", "Supabase", "Vercel", "Google Places", "Google Maps", "Expo Push", "Web Push"]
 ai_used: false
@@ -177,13 +177,14 @@ How those missed-meetup moments change with the app, and who does each step: pla
 
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-01 | See which friends are nearby (Google location APIs) | Functional | Must |
+| R-01 | See which of my friends are out and up for meeting right now, however far away they are | Functional | Must |
 | R-02 | Get a notification when friends are up for meeting | Functional | Must |
 | R-03 | Only the friends I choose can see the place I'm suggesting, and it expires | Non-functional | Must |
 | R-04 | AI that suggests who to meet | Functional | Won't |
 | R-05 | Send one invite to friends across different groups and see who is coming in one place | Functional | Must |
 | R-06 | If Google is down or over its quota, I can still type a place by hand | Non-functional | Should |
 | R-07 | Know what each meet-up costs in map and place lookups, and get an alert before it gets expensive | Non-functional | Should |
+| R-08 | My own location only changes the colours of the sky, and nobody else can see it | Non-functional | Should |
 
 ## 4. Architecture
 
@@ -226,7 +227,7 @@ These screens use made-up friends.
 
 I first planned to show which friends were nearby, using live location. I built a distance setting, then took it out: it could hide a bark from a friend who would happily have travelled for it. Now everyone I pick sees my bark and the place I typed, and they judge the distance themselves.
 
-> **Design decision.** Friends can't see your location, and Bark never reads it from your phone. A bark shares a place you typed, with people you picked, for as long as you said. You can also type in where you are, but only you can see that. Bark uses it for one thing: matching the app's background to your sunrise, day, sunset or night. That covers the lunch near a client's office without anyone being tracked (R-01, R-03).
+> **Design decision.** Friends can't see your location, and Bark never reads it from your phone. A bark shares a place you typed, with people you picked, for as long as you said. You can also type in where you are, but only you can see that. Bark uses it for one thing: matching the app's background to your sunrise, day, sunset or night. That covers the lunch near a client's office without anyone being tracked (R-01, R-03, R-08).
 {: .decision }
 
 ### One bark, not two
