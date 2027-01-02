@@ -153,10 +153,6 @@ An early version had a button for everything you could do to a sofa, and it got 
 > **Design decision.** New colours, doors and actions are only a preview until you press Save. Colour pickers are easy to nudge on a phone, so I wanted a safe way to play, with Undo afterwards.
 {: .decision }
 
-### Added for delight
-
-Changing the time of day doesn't solve a problem. I added it to delight the people who use it. Slide from morning to night and the light changes colour, inside and out, and the shadows move. Then switch the lamps on, or make it rain.
-
 ## 6. AI integration
 
 > **Decision.** Claude does the looking, and code does the building. Claude reads the floorplan and photos and answers in a fixed format. Code then checks every size and position, and draws the home. Anyone can look round the example home with the code DEMO. To make their own, people need an invite, and they add their own Claude key, or I can let them use mine up to a monthly limit.
