@@ -4,7 +4,7 @@ tagline: "A digital twin of your home: load your floorplan and photos, then play
 order: 1
 status: "Working · invite only"
 platform: "Web app, installs on iPhone and Android"
-revised: 2026-12-27
+revised: 2027-01-02
 build_note: "The whole tool works, on the web and as an app on your phone. Making your own home is invite only for now, but anyone can look round the example: open the live app and type DEMO as the invite code."
 stack: ["JavaScript", "three.js", "Claude API", "Vercel", "Vercel Blob", "PWA"]
 ai_used: true
@@ -59,11 +59,6 @@ journey:
         - { by: me, step: "I add a few photos of each room." }
         - { by: ai, step: "It lists what it sees, where it stands, and what it looks like." }
         - { by: app, step: "It puts everything in place, with backs to the walls and doorways kept clear.", req: R-02 }
-    - moment: "Seeing it at another time of day"
-      today: "I find out the new lamp is too bright once it's in the living room."
-      steps:
-        - { by: me, step: "I slide from morning to night, and switch the lamps on." }
-        - { by: app, step: "The light changes, inside and out. It can rain, too.", req: R-02 }
   keep_human:
     - what: "Choosing what goes in my home"
       why: "Pottering about and rearranging things is the fun part. There's a button that furnishes a room for you, but I'd rather do it myself."
